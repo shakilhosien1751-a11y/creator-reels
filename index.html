@@ -1,725 +1,1123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exclusive Reels</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rosh - Reduce! | scandales.lovable.app</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-main: #090609;
+      --bg-surface: #140c13;
+      --bg-card: #1b1019;
+      --bg-card-hover: #241522;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(244, 63, 122, 0.35);
+      --text-primary: #ffffff;
+      --text-secondary: #b8a8b5;
+      --text-muted: #7c6b79;
+      --accent: #ff2e74;
+      --accent-soft: rgba(255, 46, 116, 0.16);
+      --live-red: #ff1e56;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background: #070709;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #050305;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
-    .app-shell {
+
+    /* Mobile Frame */
+    .mobile-app {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       min-height: 100vh;
-      background: #0d0c10;
-      padding-bottom: 95px;
+      background: radial-gradient(circle at top center, #260d1d 0%, var(--bg-main) 42%);
       position: relative;
+      padding-bottom: calc(var(--nav-height) + 28px);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
     }
-    .top-bar {
+
+    /* Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(13, 12, 16, 0.95);
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(9, 6, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
     }
+
     .icon-btn {
-      background: #1e1d24;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
       cursor: pointer;
       font-size: 16px;
+      transition: 0.2s ease;
     }
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #e93d6b;
+
+    .icon-btn:active {
+      transform: scale(0.94);
     }
-    .pills-row {
+
+    .brand-logo {
       display: flex;
-      gap: 8px;
-      padding: 12px 16px;
-      overflow-x: auto;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+      color: var(--accent);
     }
-    .pill-btn {
-      background: #1e1d24;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+
+    .domain-pill {
+      font-size: 10px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      max-width: 125px;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .pill-btn.active {
-      background: #e93d6b;
+
+    /* Sections */
+    .section {
+      padding: 18px 16px 6px;
     }
-    .grid-wrap {
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff2e74, #9b1c55);
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 0 16px;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(255, 46, 116, 0.28);
     }
-    .card {
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .badge-hot {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: #ff6b9d;
+      border: 1px solid var(--border-accent);
+    }
+
+    .badge-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-left: 44px;
+    }
+
+    /* Featured Horizontal Carousel */
+    .featured-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .featured-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .featured-card {
+      flex: 0 0 46%;
+      scroll-snap-align: start;
       position: relative;
-      aspect-ratio: 3 / 4.3;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background: #17161c;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      aspect-ratio: 3 / 4.5;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       cursor: pointer;
     }
-    .card img {
+
+    .featured-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .card-overlay {
+
+    .card-gradient {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.15) 55%, transparent);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 10px;
+      background: linear-gradient(
+        to top,
+        rgba(7, 4, 7, 0.94) 0%,
+        rgba(7, 4, 7, 0.28) 48%,
+        rgba(7, 4, 7, 0.12) 100%
+      );
+      pointer-events: none;
     }
+
+    .live-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--live-red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(255, 30, 86, 0.45);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .card-overlay-info {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+    }
+
     .card-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       line-height: 1.3;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .card-views {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
-    .play-circle {
+
+    .view-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e6dce4;
+    }
+
+    .action-chip-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Search & Filter Controls */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
       position: absolute;
+      left: 13px;
       top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sort-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* 2-Column Discover Grid */
+    .discover-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3 / 4.3;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .grid-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .center-play-btn {
+      position: absolute;
+      top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 44px;
       height: 44px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #e93d6b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: #fff;
+      z-index: 2;
       pointer-events: none;
     }
-    .customize-fab {
+
+    /* Bottom Navigation */
+    .bottom-nav {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 40;
-      background: #e93d6b;
-      color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(0, 0, 0, 0.85);
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-box {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 100%;
       max-width: 430px;
-      max-height: 90vh;
-      background: #17161c;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      height: var(--nav-height);
+      background: rgba(13, 8, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
     }
-    .modal-head {
-      padding: 12px 16px;
-      background: #0d0c10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .modal-body {
-      padding: 12px 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .upload-box {
-      background: #0d0c10;
-      border: 1px dashed rgba(233, 61, 107, 0.55);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #e5e7eb;
-    }
-    .input-box, .select-box {
-      width: 100%;
-      background: #0d0c10;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .card-editor-item {
-      background: #0d0c10;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .row-flex {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .thumb-preview {
-      width: 44px;
-      height: 56px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      flex-shrink: 0;
-    }
-    .btn-sm {
-      background: #272530;
-      color: #ffffff;
+
+    .nav-item {
+      background: none;
       border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-block;
     }
-    .btn-pink {
-      background: #e93d6b;
-      color: #ffffff;
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    /* Admin Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .admin-panel {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      background: #130b12;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border-accent);
+      padding: 18px 16px 32px;
+      overflow-y: auto;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .admin-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .admin-card-editor {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .admin-input, .admin-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: #0b060a;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      flex: 1;
     }
-    .modal-foot {
-      padding: 12px 14px;
-      background: #0d0c10;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      gap: 8px;
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .status-note {
-      font-size: 11px;
-      color: #fda4af;
-      min-height: 16px;
+
+    .btn-danger {
+      background: rgba(255, 30, 86, 0.16);
+      color: #ff6b8b;
+      border: 1px solid rgba(255, 30, 86, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #241221;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 80;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="top-bar">
-      <button type="button" class="icon-btn" id="openCustomizeTop" title="Customize">☰</button>
-      <div class="brand-title">Exclusive Reels</div>
-      <button type="button" class="icon-btn" id="openCustomizeLink" title="Customize">✏️</button>
-    </div>
+  <div class="mobile-app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button class="icon-btn" id="openAdminTop" title="Admin Panel">☰</button>
+      <div class="brand-logo">
+        <span>♥</span>
+        <span>Rosh</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="domain-pill" title="scandales.lovable.app">scandales.lovable.app</span>
+        <button class="icon-btn" id="quickSearchBtn" title="Search">🔍</button>
+      </div>
+    </header>
 
-    <div class="pills-row" id="categoryBar">
-      <button type="button" class="pill-btn active" data-cat="all">All</button>
-      <button type="button" class="pill-btn" data-cat="hot">🔥 Hot</button>
-      <button type="button" class="pill-btn" data-cat="popular">⭐ Popular</button>
-      <button type="button" class="pill-btn" data-cat="new">✨ New</button>
-    </div>
+    <!-- Featured Section -->
+    <section class="section" id="featuredSection">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon">🔥</div>
+          <h2 class="section-title">Featured</h2>
+          <span class="badge-hot">✦ HOT</span>
+        </div>
+      </div>
+      <p class="section-subtitle">Today's trending picks curated for you</p>
+      <div class="featured-carousel" id="featuredCarousel"></div>
+    </section>
 
-    <div class="grid-wrap" id="cardsGrid"></div>
+    <!-- Discover Section -->
+    <section class="section" id="discoverSection">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon" style="background: linear-gradient(135deg, #ff2e74, #d946ef);">📈</div>
+          <h2 class="section-title">Discover</h2>
+          <span class="badge-count" id="totalCountBadge">⊞ ALL</span>
+        </div>
+      </div>
+      <p class="section-subtitle">Explore all content</p>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search videos..." />
+      </div>
+
+      <div class="filter-row">
+        <select class="sort-select" id="sortSelect">
+          <option value="default">Most...</option>
+          <option value="views-desc">Highest Views</option>
+          <option value="views-asc">Lowest Views</option>
+          <option value="title-asc">Title (A-Z)</option>
+        </select>
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="All">All</button>
+        <button class="cat-pill" data-cat="Hot">🔥 Hot</button>
+        <button class="cat-pill" data-cat="Popular">★ Popular</button>
+        <button class="cat-pill" data-cat="New">✨ New</button>
+      </div>
+
+      <div class="discover-grid" id="discoverGrid"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="navHome">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" id="navTrending">
+        <span>🔥</span>
+        <span>Trending</span>
+      </button>
+      <button class="nav-item" id="navAdmin">
+        <span>👤</span>
+        <span>Admin</span>
+      </button>
+    </nav>
   </div>
 
-  <button type="button" class="customize-fab" id="customizeFabBtn">✏️ Customize</button>
-
-  <div class="modal-backdrop" id="customModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <strong id="modalTitleText">Customize Cards (0)</strong>
-        <button type="button" class="btn-sm" id="closeModalBtn">✕</button>
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>⚙️ Admin Panel</h2>
+        <button class="btn-secondary" id="closeAdminBtn">✕ Close</button>
       </div>
 
-      <div class="modal-body">
-        <div class="upload-box">
-          <label class="btn-sm" style="background:#e93d6b;" for="multiPhotoInput">
-            📁 Upload 15–20 Photos at Once
-          </label>
-          <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" />
-          <div style="font-size:10px;color:#9ca3af;margin-top:5px;">
-            Select multiple images from phone/gallery (auto-compressed for 20+ cards)
-          </div>
-          <div class="status-note" id="uploadStatus"></div>
-        </div>
-
-        <div class="row-flex">
-          <button type="button" class="btn-sm" id="addNewCardBtn">+ Add 1 Card</button>
-          <button type="button" class="btn-sm" id="addFiveCardsBtn">+ Add 5 Cards</button>
-          <input type="text" class="input-box" id="allViewsInput" placeholder="Views for all (e.g. 0)" style="flex:1;min-width:110px;" />
-          <button type="button" class="btn-sm" id="applyAllViewsBtn">Apply</button>
-        </div>
-
-        <div id="editorList"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button class="btn-primary" id="addItemBtn">+ New Card</button>
+        <button class="btn-secondary" id="zeroAllViewsBtn">Reset All Views to 0</button>
+        <button class="btn-secondary" id="exportJsonBtn">Export JSON</button>
+        <button class="btn-secondary" id="resetDefaultBtn">Default Data</button>
       </div>
 
-      <div class="modal-foot">
-        <button type="button" class="btn-sm" id="resetAllBtn">Reset</button>
-        <button type="button" class="btn-pink" id="saveAllBtn">✅ Save & Apply</button>
-      </div>
+      <div id="adminItemsList"></div>
     </div>
   </div>
+
+  <div class="toast" id="toastMsg"></div>
 
   <script>
-    (function () {
-      var STORAGE_KEY = "reels_20_photos_v1";
+    const STORAGE_KEY = "rosh_scandales_lovable_data_v1";
 
-      var SAMPLE_IMAGES = [
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
-      ];
-
-      var CATS = ["hot", "popular", "new"];
-
-      function buildDefaultCards(count) {
-        var list = [];
-        for (var i = 0; i < count; i++) {
-          list.push({
-            id: i + 1,
-            title: "Reel #" + (i + 1),
-            views: "0",
-            cat: CATS[i % CATS.length],
-            link: "",
-            image: SAMPLE_IMAGES[i % SAMPLE_IMAGES.length]
-          });
-        }
-        return { cards: list };
+    const DEFAULT_ITEMS = [
+      {
+        id: "1",
+        title: "Shy to dance outside, but I...",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/1",
+        section: "featured",
+        category: "Hot",
+        thumbnail: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "2",
+        title: "Viral",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/2",
+        section: "featured",
+        category: "Hot",
+        thumbnail: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "3",
+        title: "Lost In Your Eyes ✨❤️",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/3",
+        section: "featured",
+        category: "Popular",
+        thumbnail: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "4",
+        title: "Mere nasib hain ki nahi 💋",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/4",
+        section: "featured",
+        category: "New",
+        thumbnail: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "5",
+        title: "outfit cowok berwarna 🍁🔥...",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/5",
+        section: "featured",
+        category: "Hot",
+        thumbnail: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "6",
+        title: "You Make My Heart Melt 😍🔥",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/6",
+        section: "featured",
+        category: "Popular",
+        thumbnail: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "7",
+        title: "▶ Watch me",
+        views: 0,
+        buttonLabel: "WATCH",
+        buttonColor: "#ff2e74",
+        link: "https://scandales.lovable.app/watch/7",
+        section: "discover",
+        category: "Hot",
+        thumbnail: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "8",
+        title: "Shy to dance outside, but I don't...",
+        views: 0,
+        buttonLabel: "PLAY",
+        buttonColor: "#e11d48",
+        link: "https://scandales.lovable.app/watch/8",
+        section: "discover",
+        category: "New",
+        thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "9",
+        title: "TikTok",
+        views: 0,
+        buttonLabel: "OPEN",
+        buttonColor: "#db2777",
+        link: "https://scandales.lovable.app/watch/9",
+        section: "discover",
+        category: "Popular",
+        thumbnail: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "10",
+        title: "outfit cowok berwarna 🍁🔥...",
+        views: 0,
+        buttonLabel: "JOIN",
+        buttonColor: "#ff2e74",
+        link: "https://scandales.lovable.app/watch/10",
+        section: "discover",
+        category: "Hot",
+        thumbnail: "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "11",
+        title: "Moody✨💫✨ 🖤",
+        views: 0,
+        buttonLabel: "WATCH",
+        buttonColor: "#9333ea",
+        link: "https://scandales.lovable.app/watch/11",
+        section: "discover",
+        category: "New",
+        thumbnail: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "12",
+        title: "Just You And Me 🌙 💕",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/watch/12",
+        section: "discover",
+        category: "Popular",
+        thumbnail: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
       }
+    ];
 
-      var DEFAULT_STATE = buildDefaultCards(16);
+    let items = loadItems();
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sortMode = "default";
 
-      function cloneDefault() {
-        return {
-          cards: DEFAULT_STATE.cards.map(function (c) {
-            return {
-              id: c.id,
-              title: c.title,
-              views: c.views,
-              cat: c.cat,
-              link: c.link,
-              image: c.image
-            };
-          })
-        };
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function formatViews(num) {
+      const n = Number(num) || 0;
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function openItemLink(item) {
+      if (!item.link) {
+        showToast("এই আইটেমের কোনো লিংক সেট করা নেই");
+        return;
       }
+      window.open(item.link, "_blank", "noopener,noreferrer");
+    }
 
-      function loadData() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return cloneDefault();
-          var parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
-            return cloneDefault();
-          }
-          return {
-            cards: parsed.cards.map(function (c, idx) {
-              return {
-                id: c.id || Date.now() + idx,
-                title: typeof c.title === "string" ? c.title : "Reel #" + (idx + 1),
-                views: typeof c.views === "string" ? c.views : "0",
-                cat: CATS.indexOf(c.cat) >= 0 ? c.cat : CATS[idx % CATS.length],
-                link: typeof c.link === "string" ? c.link : "",
-                image: typeof c.image === "string" && c.image.trim() ? c.image.trim() : SAMPLE_IMAGES[idx % SAMPLE_IMAGES.length]
-              };
-            })
-          };
-        } catch (err) {
-          return cloneDefault();
-        }
-      }
+    function renderApp() {
+      const featuredCarousel = document.getElementById("featuredCarousel");
+      const discoverGrid = document.getElementById("discoverGrid");
+      const totalBadge = document.getElementById("totalCountBadge");
 
-      function saveData(data) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          return true;
-        } catch (err) {
-          return false;
-        }
-      }
+      const featuredItems = items.filter((i) => i.section === "featured");
+      featuredCarousel.innerHTML = featuredItems
+        .map(
+          (item) => `
+          <div class="featured-card" onclick="handleCardClick('${item.id}')">
+            <img src="${item.thumbnail}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <div class="card-gradient"></div>
+            <span class="live-pill" style="background:${item.buttonColor || '#ff1e56'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
+              <span class="live-dot"></span>
+              ${escapeHtml(item.buttonLabel || "LIVE")}
+            </span>
+            <div class="card-overlay-info">
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              <div class="card-meta-row">
+                <span class="view-badge">👁 <span>${formatViews(item.views)}</span></span>
+                <button class="action-chip-btn" style="background:${item.buttonColor || '#ff2e74'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
+                  ${escapeHtml(item.buttonLabel || "GO")}
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
 
-      function compressImageFile(file) {
-        return new Promise(function (resolve, reject) {
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var maxSide = 540;
-              var w = img.width;
-              var h = img.height;
-              if (w > h && w > maxSide) {
-                h = Math.round((h * maxSide) / w);
-                w = maxSide;
-              } else if (h >= w && h > maxSide) {
-                w = Math.round((w * maxSide) / h);
-                h = maxSide;
-              }
-              var canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              var ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL("image/jpeg", 0.72));
-            };
-            img.onerror = reject;
-            img.src = ev.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      var state = loadData();
-      var activeCat = "all";
-
-      var gridEl = document.getElementById("cardsGrid");
-      var modalEl = document.getElementById("customModal");
-      var modalTitleEl = document.getElementById("modalTitleText");
-      var editorListEl = document.getElementById("editorList");
-      var allViewsInputEl = document.getElementById("allViewsInput");
-      var uploadStatusEl = document.getElementById("uploadStatus");
-
-      function renderCards() {
-        var visibleCards = state.cards.filter(function (c) {
-          return activeCat === "all" || c.cat === activeCat;
-        });
-
-        gridEl.innerHTML = "";
-        visibleCards.forEach(function (card) {
-          var article = document.createElement("div");
-          article.className = "card";
-
-          var img = document.createElement("img");
-          img.src = card.image;
-          img.alt = card.title;
-
-          var play = document.createElement("div");
-          play.className = "play-circle";
-          play.textContent = "▶";
-
-          var overlay = document.createElement("div");
-          overlay.className = "card-overlay";
-
-          var title = document.createElement("div");
-          title.className = "card-title";
-          title.textContent = card.title;
-
-          var views = document.createElement("div");
-          views.className = "card-views";
-          views.textContent = "👁 " + card.views;
-
-          overlay.appendChild(title);
-          overlay.appendChild(views);
-          article.appendChild(img);
-          article.appendChild(play);
-          article.appendChild(overlay);
-
-          article.addEventListener("click", function () {
-            var targetUrl = (card.link || "").trim();
-            if (targetUrl) {
-              window.open(targetUrl, "_blank", "noopener,noreferrer");
-            }
-          });
-
-          gridEl.appendChild(article);
-        });
-      }
-
-      function renderEditor() {
-        modalTitleEl.textContent = "Customize Cards (" + state.cards.length + ")";
-        editorListEl.innerHTML = "";
-
-        state.cards.forEach(function (card, index) {
-          var box = document.createElement("div");
-          box.className = "card-editor-item";
-
-          var topRow = document.createElement("div");
-          topRow.className = "row-flex";
-
-          var thumb = document.createElement("img");
-          thumb.className = "thumb-preview";
-          thumb.src = card.image;
-          thumb.alt = card.title;
-
-          var label = document.createElement("strong");
-          label.style.fontSize = "12px";
-          label.style.flex = "1";
-          label.textContent = "Card #" + (index + 1);
-
-          var photoLbl = document.createElement("label");
-          photoLbl.className = "btn-sm";
-          photoLbl.textContent = "Photo";
-
-          var singleFile = document.createElement("input");
-          singleFile.type = "file";
-          singleFile.accept = "image/*";
-          singleFile.style.display = "none";
-          singleFile.addEventListener("change", async function (ev) {
-            var file = ev.target.files && ev.target.files[0];
-            if (!file) return;
-            try {
-              state.cards[index].image = await compressImageFile(file);
-              renderEditor();
-            } catch (err) {}
-          });
-          photoLbl.appendChild(singleFile);
-
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-sm";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", function () {
-            if (state.cards.length <= 1) return;
-            state.cards.splice(index, 1);
-            renderEditor();
-          });
-
-          topRow.appendChild(thumb);
-          topRow.appendChild(label);
-          topRow.appendChild(photoLbl);
-          topRow.appendChild(delBtn);
-
-          var titleInput = document.createElement("input");
-          titleInput.type = "text";
-          titleInput.className = "input-box";
-          titleInput.placeholder = "Card title";
-          titleInput.value = card.title;
-          titleInput.addEventListener("input", function () {
-            state.cards[index].title = titleInput.value;
-          });
-
-          var linkInput = document.createElement("input");
-          linkInput.type = "text";
-          linkInput.className = "input-box";
-          linkInput.placeholder = "Direct link for Card #" + (index + 1);
-          linkInput.value = card.link || "";
-          linkInput.addEventListener("input", function () {
-            state.cards[index].link = linkInput.value;
-          });
-
-          var metaRow = document.createElement("div");
-          metaRow.className = "row-flex";
-
-          var viewsInput = document.createElement("input");
-          viewsInput.type = "text";
-          viewsInput.className = "input-box";
-          viewsInput.placeholder = "Views (e.g. 0)";
-          viewsInput.value = card.views;
-          viewsInput.style.flex = "1";
-          viewsInput.addEventListener("input", function () {
-            state.cards[index].views = viewsInput.value;
-          });
-
-          var catSelect = document.createElement("select");
-          catSelect.className = "select-box";
-          catSelect.style.width = "105px";
-          CATS.forEach(function (optVal) {
-            var opt = document.createElement("option");
-            opt.value = optVal;
-            opt.textContent = optVal;
-            if (card.cat === optVal) opt.selected = true;
-            catSelect.appendChild(opt);
-          });
-          catSelect.addEventListener("change", function () {
-            state.cards[index].cat = catSelect.value;
-          });
-
-          metaRow.appendChild(viewsInput);
-          metaRow.appendChild(catSelect);
-
-          var imgInput = document.createElement("input");
-          imgInput.type = "text";
-          imgInput.className = "input-box";
-          imgInput.placeholder = "Image URL (or upload photo)";
-          imgInput.value = card.image;
-          imgInput.addEventListener("input", function () {
-            state.cards[index].image = imgInput.value;
-          });
-
-          box.appendChild(topRow);
-          box.appendChild(titleInput);
-          box.appendChild(linkInput);
-          box.appendChild(metaRow);
-          box.appendChild(imgInput);
-          editorListEl.appendChild(box);
-        });
-      }
-
-      function openCustomizeModal() {
-        uploadStatusEl.textContent = "";
-        renderEditor();
-        modalEl.classList.add("open");
-      }
-
-      function closeCustomizeModal() {
-        modalEl.classList.remove("open");
-      }
-
-      document.getElementById("customizeFabBtn").addEventListener("click", openCustomizeModal);
-      document.getElementById("openCustomizeTop").addEventListener("click", openCustomizeModal);
-      document.getElementById("openCustomizeLink").addEventListener("click", openCustomizeModal);
-      document.getElementById("closeModalBtn").addEventListener("click", closeCustomizeModal);
-
-      function addCards(num) {
-        for (var k = 0; k < num; k++) {
-          var nextNum = state.cards.length + 1;
-          state.cards.push({
-            id: Date.now() + nextNum + k,
-            title: "Reel #" + nextNum,
-            views: "0",
-            cat: CATS[(nextNum - 1) % CATS.length],
-            link: "",
-            image: SAMPLE_IMAGES[(nextNum - 1) % SAMPLE_IMAGES.length]
-          });
-        }
-        renderEditor();
-      }
-
-      document.getElementById("addNewCardBtn").addEventListener("click", function () {
-        addCards(1);
+      let filtered = items.filter((item) => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
       });
 
-      document.getElementById("addFiveCardsBtn").addEventListener("click", function () {
-        addCards(5);
-      });
+      if (sortMode === "views-desc") {
+        filtered.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+      } else if (sortMode === "views-asc") {
+        filtered.sort((a, b) => (Number(a.views) || 0) - (Number(b.views) || 0));
+      } else if (sortMode === "title-asc") {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      }
 
-      document.getElementById("multiPhotoInput").addEventListener("change", async function (ev) {
-        var files = Array.prototype.slice.call(ev.target.files || []);
-        if (!files.length) return;
-        uploadStatusEl.textContent = "Processing " + files.length + " photos...";
-        var uploaded = [];
-        for (var i = 0; i < files.length; i++) {
-          try {
-            var compressed = await compressImageFile(files[i]);
-            uploaded.push({
-              id: Date.now() + i,
-              title: "Reel #" + (i + 1),
-              views: "0",
-              cat: CATS[i % CATS.length],
-              link: "",
-              image: compressed
-            });
-          } catch (err) {}
-        }
-        if (uploaded.length) {
-          state.cards = uploaded;
-          uploadStatusEl.textContent = uploaded.length + " photos loaded! Add links & tap Save & Apply.";
-          renderEditor();
-        } else {
-          uploadStatusEl.textContent = "Could not load selected photos.";
-        }
-      });
+      totalBadge.textContent = `⊞ ${activeCategory.toUpperCase()} (${filtered.length})`;
 
-      document.getElementById("applyAllViewsBtn").addEventListener("click", function () {
-        var val = allViewsInputEl.value.trim();
-        if (!val) return;
-        state.cards.forEach(function (c) {
-          c.views = val;
-        });
-        renderEditor();
-      });
+      discoverGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="grid-card" onclick="handleCardClick('${item.id}')">
+            <img src="${item.thumbnail}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <div class="card-gradient"></div>
+            <div class="center-play-btn">▶</div>
+            <div class="card-overlay-info">
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              <div class="card-meta-row">
+                <span class="view-badge">👁 <span>${formatViews(item.views)}</span></span>
+                <button class="action-chip-btn" style="background:${item.buttonColor || '#ff2e74'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
+                  ${escapeHtml(item.buttonLabel || "WATCH")}
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
 
-      document.getElementById("saveAllBtn").addEventListener("click", function () {
-        var ok = saveData(state);
-        if (!ok) {
-          uploadStatusEl.textContent = "Storage limit reached. Try uploading fewer or smaller photos.";
-          return;
-        }
-        renderCards();
-        closeCustomizeModal();
-      });
+    window.handleCardClick = function (id) {
+      const item = items.find((i) => i.id === id);
+      if (!item) return;
+      openItemLink(item);
+    };
 
-      document.getElementById("resetAllBtn").addEventListener("click", function () {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {}
-        state = cloneDefault();
-        saveData(state);
-        uploadStatusEl.textContent = "";
-        renderCards();
-        renderEditor();
-      });
+    window.handleButtonClick = function (id) {
+      const item = items.find((i) => i.id === id);
+      if (!item) return;
+      openItemLink(item);
+    };
 
-      document.querySelectorAll("#categoryBar .pill-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          activeCat = btn.getAttribute("data-cat") || "all";
-          document.querySelectorAll("#categoryBar .pill-btn").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          renderCards();
-        });
-      });
+    function renderAdminList() {
+      const container = document.getElementById("adminItemsList");
+      container.innerHTML = items
+        .map(
+          (item, idx) => `
+          <div class="admin-card-editor">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px;">#${idx + 1} — ${escapeHtml(item.title)}</strong>
+              <button class="btn-danger" onclick="deleteAdminItem('${item.id}')">Delete</button>
+            </div>
 
-      renderCards();
-    })();
+            <label class="field-label">Title</label>
+            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="updateField('${item.id}', 'title', this.value)" />
+
+            <div class="admin-grid-2">
+              <div>
+                <label class="field-label">Custom Views (0 বা যেকোনো সংখ্যা)</label>
+                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="updateField('${item.id}', 'views', Number(this.value))" />
+              </div>
+              <div>
+                <label class="field-label">Button Text</label>
+                <input class="admin-input" type="text" value="${escapeAttr(item.buttonLabel || 'LIVE')}" onchange="updateField('${item.id}', 'buttonLabel', this.value)" />
+              </div>
+            </div>
+
+            <div class="admin-grid-2">
+              <div>
+                <label class="field-label">Button Color</label>
+                <input class="admin-input" type="color" value="${item.buttonColor || '#ff1e56'}" onchange="updateField('${item.id}', 'buttonColor', this.value)" />
+              </div>
+              <div>
+                <label class="field-label">Section & Category</label>
+                <select class="admin-select" onchange="updateField('${item.id}', 'category', this.value)">
+                  <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
+                  <option value="Popular" ${item.category === "Popular" ? "selected" : ""}>Popular</option>
+                  <option value="New" ${item.category === "New" ? "selected" : ""}>New</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="field-label">Separate Link (প্রতিটি কার্ড/বাটনের আলাদা লিংক)</label>
+            <input class="admin-input" type="url" placeholder="https://..." value="${escapeAttr(item.link || '')}" onchange="updateField('${item.id}', 'link', this.value)" />
+
+            <label class="field-label">Thumbnail Image URL</label>
+            <input class="admin-input" type="url" placeholder="https://..." value="${escapeAttr(item.thumbnail || '')}" onchange="updateField('${item.id}', 'thumbnail', this.value)" />
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.updateField = function (id, key, val) {
+      const target = items.find((i) => i.id === id);
+      if (!target) return;
+      target[key] = val;
+      saveItems();
+      renderApp();
+      showToast("আপডেট সেভ হয়েছে");
+    };
+
+    window.deleteAdminItem = function (id) {
+      items = items.filter((i) => i.id !== id);
+      saveItems();
+      renderApp();
+      renderAdminList();
+      showToast("কার্ড ডিলিট করা হয়েছে");
+    };
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str = "") {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // Events
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdminTop").onclick = () => {
+      renderAdminList();
+      adminModal.classList.add("open");
+    };
+    document.getElementById("navAdmin").onclick = () => {
+      renderAdminList();
+      adminModal.classList.add("open");
+    };
+    document.getElementById("closeAdminBtn").onclick = () => {
+      adminModal.classList.remove("open");
+    };
+    adminModal.onclick = (e) => {
+      if (e.target === adminModal) adminModal.classList.remove("open");
+    };
+
+    document.getElementById("addItemBtn").onclick = () => {
+      const newCard = {
+        id: String(Date.now()),
+        title: "New Live Stream",
+        views: 0,
+        buttonLabel: "LIVE",
+        buttonColor: "#ff1e56",
+        link: "https://scandales.lovable.app/live/new",
+        section: "discover",
+        category: "New",
+        thumbnail: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+      };
+      items.unshift(newCard);
+      saveItems();
+      renderApp();
+      renderAdminList();
+      showToast("নতুন কার্ড যুক্ত হয়েছে");
+    };
+
+    document.getElementById("zeroAllViewsBtn").onclick = () => {
+      items = items.map((i) => ({ ...i, views: 0 }));
+      saveItems();
+      renderApp();
+      renderAdminList();
+      showToast("সব ভিউ 0 করা হয়েছে");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "scandales-config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON ডাউনলোড হয়েছে");
+    };
+
+    document.getElementById("resetDefaultBtn").onclick = () => {
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      saveItems();
+      renderApp();
+      renderAdminList();
+      showToast("ডিফল্ট ডেটা রিসেট হয়েছে");
+    };
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderApp();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderApp();
+    });
+
+    document.getElementById("categoryPills").addEventListener("click", (e) => {
+      const pill = e.target.closest(".cat-pill");
+      if (!pill) return;
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCategory = pill.dataset.cat;
+      renderApp();
+    });
+
+    document.getElementById("navHome").onclick = () => {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      document.getElementById("navHome").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("navTrending").onclick = () => {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      document.getElementById("navTrending").classList.add("active");
+      document.getElementById("featuredSection").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("quickSearchBtn").onclick = () => {
+      document.getElementById("discoverSection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("searchInput").focus(), 300);
+    };
+
+    renderApp();
   </script>
 </body>
 </html>

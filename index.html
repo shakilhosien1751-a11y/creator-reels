@@ -90,9 +90,9 @@
     .filter-row::-webkit-scrollbar { display: none; }
 
     .chip {
-      padding: 7px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       background: #23111a;
       color: #e6d3dc;
@@ -429,14 +429,6 @@
       cursor: pointer;
     }
 
-    .change-pass-banner {
-      background: rgba(244, 37, 106, 0.12);
-      border: 1px solid rgba(244, 37, 106, 0.45);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
     .item-list {
       margin-top: 10px;
       max-height: 260px;
@@ -500,7 +492,6 @@
       padding-top: 12px;
     }
 
-    /* Dedicated Card Edit Box inside Modal */
     .card-editor-box {
       display: none;
       background: #24101b;
@@ -540,12 +531,11 @@
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Chips with Secret/Exclusive Vibe Emojis -->
+    <!-- Top Headlines: হট গার্লস, হট, নিউ -->
     <div class="filter-row">
-      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
-      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🤫🔥 Secret Hot</button>
-      <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">🔒💃 Private Clips</button>
-      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">👁️‍🗨️▶ Hidden Reels</button>
+      <button type="button" class="chip active" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">হট গার্লস</button>
+      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">হট</button>
+      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">নিউ</button>
     </div>
 
     <div class="top-banner-wrap" id="topBannerWrap" onclick="openBannerTarget()">
@@ -572,7 +562,7 @@
       </div>
       <div class="nav-item" id="navHot" onclick="setBottomTab('Hot')">
         <svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
-        <span>🤫 Secret</span>
+        <span>হট</span>
       </div>
       <div class="nav-item" id="navProfile" onclick="setBottomTab('Profile')">
         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
@@ -589,41 +579,28 @@
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
+      <!-- Password Gate ONLY before unlock -->
       <div id="passGateBox">
         <label>প্রোফাইল ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
         <input type="password" id="adminPassInput" autocomplete="off" placeholder="Enter Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
-        <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock & Change Password</button>
+        <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock Panel</button>
         <div class="msg-box" id="gateMsg"></div>
       </div>
 
+      <!-- Unlocked Admin Panel: Zero password fields or password text inside -->
       <div id="adminControlsBox" style="display:none;">
-        <!-- Clean Password Box: Clears immediately on typing/focus so no old password stays visible -->
-        <div class="change-pass-banner">
-          <strong style="font-size:13.5px; color:#ff7aa8;">🔐 Change Password (পাসওয়ার্ড কাস্টমাইজ করুন)</strong>
-          <label style="margin-top:8px;">নতুন কাস্টম পাসওয়ার্ড লিখুন (টাইপ করলে আগের লেখা ক্লিন থাকবে):</label>
-          <input
-            type="text"
-            id="setupNewPass"
-            autocomplete="off"
-            placeholder="আপনার নতুন পাসওয়ার্ড লিখুন"
-            onfocus="clearPassInputOnce()"
-          />
-          <button type="button" class="btn-blue" onclick="saveNewPassword()">Update Password & Continue</button>
-          <div class="msg-box" id="passUpdateMsg"></div>
-        </div>
-
         <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
 
         <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
         <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
 
-        <label>১. Secret Hot বাটন লিংক (ওপরের 🤫🔥 Secret Hot বাটন)</label>
-        <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
-
-        <label>২. Private Clips বাটন লিংক (ওপরের 🔒💃 Private Clips বাটন)</label>
+        <label>১. হট গার্লস বাটন লিংক</label>
         <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
 
-        <label>৩. Hidden Reels বাটন লিংক (ওপরের 👁️‍🗨️▶ Hidden Reels বাটন)</label>
+        <label>২. হট বাটন লিংক</label>
+        <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
+
+        <label>৩. নিউ বাটন লিংক</label>
         <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
 
         <label>৪. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
@@ -637,8 +614,8 @@
           <div>
             <label>Default Card Tag</label>
             <select id="cfgDefaultCat">
-              <option value="Hot">Hot</option>
               <option value="HotGirls">HotGirls</option>
+              <option value="Hot">Hot</option>
               <option value="NewVideo">NewVideo</option>
             </select>
           </div>
@@ -679,7 +656,6 @@
             <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
           </div>
 
-          <!-- Combined Edit Form for Selected Card: Title + Adsterra Link + Views + Tag -->
           <div class="card-editor-box" id="cardEditorBox">
             <strong style="font-size:13px; color:#ff8cb3;" id="editingCardBadge">কার্ড এডিট করুন</strong>
             <label>Card Title (টাইটেল কাস্টমাইজ করুন)</label>
@@ -696,8 +672,8 @@
               <div>
                 <label>Category Tag</label>
                 <select id="editCardCatInput">
-                  <option value="Hot">Hot</option>
                   <option value="HotGirls">HotGirls</option>
+                  <option value="Hot">Hot</option>
                   <option value="NewVideo">NewVideo</option>
                 </select>
               </div>
@@ -733,9 +709,8 @@
 
   let heartClickCount = 0;
   let heartClickTimer = null;
-  let activeCategory = "All";
+  let activeCategory = "HotGirls";
   let editingCardIndex = null;
-  let passInputClearedOnce = false;
 
   function makePlaceholder(bgHex, label) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14090f"/></linearGradient></defs><rect width="540" height="960" fill="url(#g)"/><text x="50%" y="22%" fill="rgba(255,255,255,0.28)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
@@ -744,7 +719,7 @@
 
   function buildDefault20Cards() {
     const palette = ["#3b3f46", "#8c5e58", "#5b4238", "#9c721c", "#2d3b4e", "#6d3b52", "#3e5446", "#7a4436", "#4b3b63", "#85523b"];
-    const tags = ["Hot", "HotGirls", "NewVideo"];
+    const tags = ["HotGirls", "Hot", "NewVideo"];
     const arr = [];
     for (let i = 1; i <= 20; i++) {
       arr.push({
@@ -859,9 +834,9 @@
     document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
     if (tab === "Home") {
       document.getElementById("navHome").classList.add("active");
-      activeCategory = "All";
+      activeCategory = "HotGirls";
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      document.getElementById("chipAll").classList.add("active");
+      document.getElementById("chipHotGirls").classList.add("active");
       renderCards();
     } else if (tab === "Hot") {
       document.getElementById("navHot").classList.add("active");
@@ -912,7 +887,7 @@
     const visibleList = state.cards.slice(0, MAX_CARDS);
 
     const filtered = visibleList.filter((c) => {
-      const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
+      const catMatch = !activeCategory || (c.cat || "HotGirls") === activeCategory;
       const textMatch = !query || (c.title || "").toLowerCase().includes(query);
       return catMatch && textMatch;
     });
@@ -971,22 +946,7 @@
     }
   }
 
-  function setSavedPass(newPass) {
-    try {
-      localStorage.setItem(AUTH_KEY, newPass);
-    } catch (e) {}
-    window.__customAdminPass = newPass;
-  }
-
-  function clearPassInputOnce() {
-    if (!passInputClearedOnce) {
-      document.getElementById("setupNewPass").value = "";
-      passInputClearedOnce = true;
-    }
-  }
-
   function openProfilePanel() {
-    passInputClearedOnce = false;
     document.getElementById("adminPassInput").value = "";
     document.getElementById("gateMsg").textContent = "";
     document.getElementById("passGateBox").style.display = "block";
@@ -1004,35 +964,19 @@
     const typed = document.getElementById("adminPassInput").value.trim();
     const activePass = window.__customAdminPass || getSavedPass();
     if (typed === activePass) {
-      passInputClearedOnce = false;
+      document.getElementById("adminPassInput").value = "";
       document.getElementById("passGateBox").style.display = "none";
       document.getElementById("adminControlsBox").style.display = "block";
-      document.getElementById("setupNewPass").value = "";
-      document.getElementById("passUpdateMsg").textContent = "পাসওয়ার্ড আনলক হয়েছে! চাইলে ওপরে নতুন পাসওয়ার্ড কাস্টমাইজ করুন।";
       syncPanelInputs();
     } else {
       document.getElementById("gateMsg").textContent = "পাসওয়ার্ড ভুল হয়েছে! ডিফল্ট পাসওয়ার্ড 1234 দিয়ে চেষ্টা করুন।";
     }
   }
 
-  function saveNewPassword() {
-    const passEl = document.getElementById("setupNewPass");
-    const np = passEl.value.trim();
-    if (!np) {
-      document.getElementById("passUpdateMsg").textContent = "আগে নতুন পাসওয়ার্ড লিখুন।";
-      return;
-    }
-    setSavedPass(np);
-    // Keep the field completely clean after saving
-    passEl.value = "";
-    passInputClearedOnce = false;
-    document.getElementById("passUpdateMsg").textContent = "নতুন পাসওয়ার্ড সেভ হয়েছে এবং বক্সটি ক্লিন রাখা হয়েছে!";
-  }
-
   function syncPanelInputs() {
     document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
-    document.getElementById("cfgHotLink").value = state.hotLink || "";
     document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
+    document.getElementById("cfgHotLink").value = state.hotLink || "";
     document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
     document.getElementById("cfgNextLink").value = state.nextLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
@@ -1043,8 +987,8 @@
 
   async function saveAllLinksAndSettings() {
     state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
-    state.hotLink = document.getElementById("cfgHotLink").value.trim();
     state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
+    state.hotLink = document.getElementById("cfgHotLink").value.trim();
     state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
     state.nextLink = document.getElementById("cfgNextLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
@@ -1133,7 +1077,7 @@
     const batch = files.slice(0, remaining);
     const baseTitle = document.getElementById("newCardTitle").value.trim() || "Watch Full Video";
     const baseViews = document.getElementById("newCardViews").value.trim() || "145K";
-    const baseCat = document.getElementById("cfgDefaultCat").value || "Hot";
+    const baseCat = document.getElementById("cfgDefaultCat").value || "HotGirls";
     const baseLink = document.getElementById("newCardLink").value.trim();
 
     let done = 0;
@@ -1201,7 +1145,7 @@
     document.getElementById("editCardTitleInput").value = c.title || "";
     document.getElementById("editCardLinkInput").value = c.link || "";
     document.getElementById("editCardViewsInput").value = c.views || "145K";
-    document.getElementById("editCardCatInput").value = c.cat || "Hot";
+    document.getElementById("editCardCatInput").value = c.cat || "HotGirls";
     const editor = document.getElementById("cardEditorBox");
     editor.style.display = "block";
     editor.scrollIntoView({ behavior: "smooth", block: "nearest" });

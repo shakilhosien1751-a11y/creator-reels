@@ -31,7 +31,6 @@
       position: relative;
     }
 
-    /* Top Header with Menu, Secret Heart Trigger (5 Clicks), Search */
     .top-header {
       display: flex;
       align-items: center;
@@ -80,7 +79,6 @@
       transform: scale(1.24);
     }
 
-    /* Top Action Chips: All, Hot, Hot Girls, New Video */
     .filter-row {
       display: flex;
       align-items: center;
@@ -92,9 +90,9 @@
     .filter-row::-webkit-scrollbar { display: none; }
 
     .chip {
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       background: #23111a;
       color: #e6d3dc;
@@ -112,7 +110,6 @@
       box-shadow: 0 4px 14px rgba(244, 37, 106, 0.35);
     }
 
-    /* Optional Animated Top Banner Strip (Supports Images & GIFs) */
     .top-banner-wrap {
       display: none;
       margin: 0 14px 12px;
@@ -144,7 +141,6 @@
       border-radius: 99px;
     }
 
-    /* 2-Column 9:16 Portrait Card Grid (Full 20 Cards Shown at Once) */
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -183,7 +179,6 @@
       pointer-events: none;
     }
 
-    /* Auto Center White Play Button with Colored Triangle */
     .center-play {
       position: absolute;
       top: 50%;
@@ -233,7 +228,6 @@
       gap: 5px;
     }
 
-    /* Pagination-Style Next Bar on Left Side: [ Next ➔ ]  1  2  3  4 */
     .pagination-wrap {
       padding: 20px 14px 16px;
       display: flex;
@@ -257,17 +251,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.13s ease, background 0.13s ease;
     }
 
     .page-pill.active-num {
       background: #361726;
       border-color: var(--accent);
       color: #ffffff;
-    }
-
-    .page-pill:active {
-      transform: scale(0.95);
     }
 
     .next-main-btn {
@@ -285,14 +274,8 @@
       gap: 6px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(244, 37, 106, 0.4);
-      transition: transform 0.13s ease;
     }
 
-    .next-main-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Bottom Navigation Bar (Home, Hot, Profile) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -332,7 +315,6 @@
       fill: currentColor;
     }
 
-    /* Profile / Admin Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -447,19 +429,6 @@
       cursor: pointer;
     }
 
-    .btn-ghost {
-      width: 100%;
-      padding: 10px;
-      margin-top: 8px;
-      background: #26121c;
-      color: #ffd6e5;
-      border: 1px solid rgba(244, 37, 106, 0.4);
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .change-pass-banner {
       background: rgba(244, 37, 106, 0.12);
       border: 1px solid rgba(244, 37, 106, 0.45);
@@ -470,7 +439,7 @@
 
     .item-list {
       margin-top: 10px;
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -530,11 +499,20 @@
       margin-top: 16px;
       padding-top: 12px;
     }
+
+    /* Dedicated Card Edit Box inside Modal */
+    .card-editor-box {
+      display: none;
+      background: #24101b;
+      border: 1px solid rgba(244, 37, 106, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header: Menu, Secret Heart (5 Clicks), Search -->
     <header class="top-header">
       <button type="button" class="icon-box" onclick="openProfilePanel()" title="Menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -544,7 +522,6 @@
         </svg>
       </button>
 
-      <!-- Secret 5-Click Heart Button -->
       <div class="heart-trigger" id="secretHeartBtn" aria-label="Heart">
         <svg viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -559,29 +536,25 @@
       </button>
     </header>
 
-    <!-- Search Bar -->
     <div id="searchWrap" style="display:none; padding: 0 14px 8px;">
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Buttons: All, Hot, Hot Girls, New Video -->
+    <!-- Top Chips with Secret/Exclusive Vibe Emojis -->
     <div class="filter-row">
       <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
-      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
-      <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">💃 Hot Girls</button>
-      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
+      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🤫🔥 Secret Hot</button>
+      <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">🔒💃 Private Clips</button>
+      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">👁️‍🗨️▶ Hidden Reels</button>
     </div>
 
-    <!-- Optional Animated Top Banner (Supports Images & GIFs) -->
     <div class="top-banner-wrap" id="topBannerWrap" onclick="openBannerTarget()">
       <img id="topBannerImg" src="" alt="Banner" />
       <div class="banner-tag" id="topBannerTag">FEATURED</div>
     </div>
 
-    <!-- 2-Column 9:16 Cards Grid (Displays All 20 Images/GIFs on First Screen Feed) -->
     <main class="grid-2col" id="cardsGrid"></main>
 
-    <!-- Pagination-Style Next Bar on Left Side: [ Next ➔ ]  1  2  3  4 -->
     <div class="pagination-wrap">
       <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
         <span>Next ➔</span>
@@ -592,7 +565,6 @@
       <button type="button" class="page-pill" onclick="openNextAdsterra()">4</button>
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <div class="nav-item active" id="navHome" onclick="setBottomTab('Home')">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -600,7 +572,7 @@
       </div>
       <div class="nav-item" id="navHot" onclick="setBottomTab('Hot')">
         <svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
-        <span>Hot</span>
+        <span>🤫 Secret</span>
       </div>
       <div class="nav-item" id="navProfile" onclick="setBottomTab('Profile')">
         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
@@ -617,20 +589,25 @@
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
-      <!-- Step 1: Enter 1234 (or current password) -->
       <div id="passGateBox">
         <label>প্রোফাইল ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
-        <input type="password" id="adminPassInput" placeholder="Enter Password (1234)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <input type="password" id="adminPassInput" autocomplete="off" placeholder="Enter Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
         <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock & Change Password</button>
         <div class="msg-box" id="gateMsg"></div>
       </div>
 
-      <!-- Step 2: Unlocked -> Instant Change Password Box + Full Customize Panel -->
       <div id="adminControlsBox" style="display:none;">
+        <!-- Clean Password Box: Clears immediately on typing/focus so no old password stays visible -->
         <div class="change-pass-banner">
           <strong style="font-size:13.5px; color:#ff7aa8;">🔐 Change Password (পাসওয়ার্ড কাস্টমাইজ করুন)</strong>
-          <label style="margin-top:8px;">নতুন কাস্টম পাসওয়ার্ড লিখুন:</label>
-          <input type="text" id="setupNewPass" placeholder="আপনার নতুন পাসওয়ার্ড লিখুন" />
+          <label style="margin-top:8px;">নতুন কাস্টম পাসওয়ার্ড লিখুন (টাইপ করলে আগের লেখা ক্লিন থাকবে):</label>
+          <input
+            type="text"
+            id="setupNewPass"
+            autocomplete="off"
+            placeholder="আপনার নতুন পাসওয়ার্ড লিখুন"
+            onfocus="clearPassInputOnce()"
+          />
           <button type="button" class="btn-blue" onclick="saveNewPassword()">Update Password & Continue</button>
           <div class="msg-box" id="passUpdateMsg"></div>
         </div>
@@ -640,13 +617,13 @@
         <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
         <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
 
-        <label>১. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
+        <label>১. Secret Hot বাটন লিংক (ওপরের 🤫🔥 Secret Hot বাটন)</label>
         <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
 
-        <label>২. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
+        <label>২. Private Clips বাটন লিংক (ওপরের 🔒💃 Private Clips বাটন)</label>
         <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
 
-        <label>৩. New Video বাটন লিংক (ওপরের New Video বাটন)</label>
+        <label>৩. Hidden Reels বাটন লিংক (ওপরের 👁️‍🗨️▶ Hidden Reels বাটন)</label>
         <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
 
         <label>৪. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
@@ -661,15 +638,14 @@
             <label>Default Card Tag</label>
             <select id="cfgDefaultCat">
               <option value="Hot">Hot</option>
-              <option value="HotGirls">Hot Girls</option>
-              <option value="NewVideo">New Video</option>
+              <option value="HotGirls">HotGirls</option>
+              <option value="NewVideo">NewVideo</option>
             </select>
           </div>
         </div>
 
         <button type="button" class="btn-pink" onclick="saveAllLinksAndSettings()">Save All Links & Settings</button>
 
-        <!-- Top Animated Banner (Image or GIF) -->
         <div class="divider">
           <strong style="font-size:13px; color:#ff8cb3;">Top Animated Banner (Image / GIF)</strong>
           <label>ব্যানার ছবি বা GIF সিলেক্ট করুন</label>
@@ -679,9 +655,8 @@
           <button type="button" class="btn-blue" onclick="saveBannerLink()">Update Banner Link</button>
         </div>
 
-        <!-- Upload Up to 20 Images / GIFs at Once -->
         <div class="divider">
-          <strong style="font-size:13px; color:#ff8cb3;">একসাথে ২০টি ইমেজ / GIF আপলোড (Auto 9:16 + Play Button)</strong>
+          <strong style="font-size:13px; color:#ff8cb3;">একসাথে ২০টি ইমেজ / GIF আপলোড ও Edit</strong>
           <label>গ্যালারি থেকে একসাথে ২০টি পর্যন্ত ছবি বা GIF সিলেক্ট করুন</label>
           <input type="file" id="mediaUploadInput" accept="image/*,.gif,video/*" multiple onchange="handleMediaUpload(this.files)" />
 
@@ -704,10 +679,39 @@
             <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
           </div>
 
+          <!-- Combined Edit Form for Selected Card: Title + Adsterra Link + Views + Tag -->
+          <div class="card-editor-box" id="cardEditorBox">
+            <strong style="font-size:13px; color:#ff8cb3;" id="editingCardBadge">কার্ড এডিট করুন</strong>
+            <label>Card Title (টাইটেল কাস্টমাইজ করুন)</label>
+            <input type="text" id="editCardTitleInput" placeholder="নতুন টাইটেল লিখুন" />
+
+            <label>Adsterra Link (এই কার্ডের অ্যাড লিংক দিন)</label>
+            <input type="url" id="editCardLinkInput" placeholder="https://your-adsterra-link.com" />
+
+            <div class="row-2">
+              <div>
+                <label>Views</label>
+                <input type="text" id="editCardViewsInput" placeholder="145K" />
+              </div>
+              <div>
+                <label>Category Tag</label>
+                <select id="editCardCatInput">
+                  <option value="Hot">Hot</option>
+                  <option value="HotGirls">HotGirls</option>
+                  <option value="NewVideo">NewVideo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2" style="margin-top:8px;">
+              <button type="button" class="btn-pink" style="margin-top:0;" onclick="saveEditedCard()">Save Card & Link</button>
+              <button type="button" class="btn-close" style="padding:11px;" onclick="cancelCardEdit()">Cancel</button>
+            </div>
+          </div>
+
           <div class="item-list" id="adminCardList"></div>
         </div>
 
-        <!-- Shareable Custom Link -->
         <div class="divider">
           <strong style="font-size:13px; color:#ff8cb3;">Shareable Link Generator</strong>
           <button type="button" class="btn-blue" onclick="makeShareLink()">Generate Custom Link</button>
@@ -730,6 +734,8 @@
   let heartClickCount = 0;
   let heartClickTimer = null;
   let activeCategory = "All";
+  let editingCardIndex = null;
+  let passInputClearedOnce = false;
 
   function makePlaceholder(bgHex, label) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14090f"/></linearGradient></defs><rect width="540" height="960" fill="url(#g)"/><text x="50%" y="22%" fill="rgba(255,255,255,0.28)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
@@ -821,7 +827,6 @@
     }
   }
 
-  // Handle Top Buttons: All, Hot, Hot Girls, New Video
   function handleTopBtn(type, el) {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
@@ -843,7 +848,6 @@
     renderCards();
   }
 
-  // Next & Page Number Buttons -> Opens Adsterra Link directly
   function openNextAdsterra() {
     const target = (state.nextLink && state.nextLink.trim()) || state.defaultLink;
     if (target) {
@@ -906,7 +910,6 @@
     grid.innerHTML = "";
 
     const visibleList = state.cards.slice(0, MAX_CARDS);
-    document.getElementById("chipAll").textContent = "All";
 
     const filtered = visibleList.filter((c) => {
       const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
@@ -949,7 +952,6 @@
     });
   }
 
-  // Secret 5-Click Listener on Top Heart Icon
   document.getElementById("secretHeartBtn").addEventListener("click", () => {
     heartClickCount++;
     clearTimeout(heartClickTimer);
@@ -976,7 +978,15 @@
     window.__customAdminPass = newPass;
   }
 
+  function clearPassInputOnce() {
+    if (!passInputClearedOnce) {
+      document.getElementById("setupNewPass").value = "";
+      passInputClearedOnce = true;
+    }
+  }
+
   function openProfilePanel() {
+    passInputClearedOnce = false;
     document.getElementById("adminPassInput").value = "";
     document.getElementById("gateMsg").textContent = "";
     document.getElementById("passGateBox").style.display = "block";
@@ -986,6 +996,7 @@
   }
 
   function closeAdminModal() {
+    cancelCardEdit();
     document.getElementById("adminModal").style.display = "none";
   }
 
@@ -993,6 +1004,7 @@
     const typed = document.getElementById("adminPassInput").value.trim();
     const activePass = window.__customAdminPass || getSavedPass();
     if (typed === activePass) {
+      passInputClearedOnce = false;
       document.getElementById("passGateBox").style.display = "none";
       document.getElementById("adminControlsBox").style.display = "block";
       document.getElementById("setupNewPass").value = "";
@@ -1004,14 +1016,17 @@
   }
 
   function saveNewPassword() {
-    const np = document.getElementById("setupNewPass").value.trim();
+    const passEl = document.getElementById("setupNewPass");
+    const np = passEl.value.trim();
     if (!np) {
       document.getElementById("passUpdateMsg").textContent = "আগে নতুন পাসওয়ার্ড লিখুন।";
       return;
     }
     setSavedPass(np);
-    document.getElementById("setupNewPass").value = "";
-    document.getElementById("passUpdateMsg").textContent = `নতুন পাসওয়ার্ড "${np}" সেভ হয়েছে! পরের বার এই পাসওয়ার্ড দিয়ে ঢুকবেন।`;
+    // Keep the field completely clean after saving
+    passEl.value = "";
+    passInputClearedOnce = false;
+    document.getElementById("passUpdateMsg").textContent = "নতুন পাসওয়ার্ড সেভ হয়েছে এবং বক্সটি ক্লিন রাখা হয়েছে!";
   }
 
   function syncPanelInputs() {
@@ -1022,6 +1037,7 @@
     document.getElementById("cfgNextLink").value = state.nextLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
+    cancelCardEdit();
     renderAdminCardList();
   }
 
@@ -1148,6 +1164,7 @@
 
   async function clearAllCards() {
     state.cards = [];
+    cancelCardEdit();
     await saveState();
     renderCards();
     renderAdminCardList();
@@ -1162,11 +1179,12 @@
       const row = document.createElement("div");
       row.className = "item-row";
       const thumb = c.type === "video" ? makePlaceholder("#2a1520", "VID") : c.src;
+      const linkBadge = c.link ? " • Custom Link Set" : "";
       row.innerHTML = `
         <img src="${thumb}" alt="item" />
         <div class="item-meta">
           <div style="font-weight:700;">#${idx + 1} ${escapeHtml(c.title)}</div>
-          <div style="color:#b89aa8;">${escapeHtml(c.cat)} • ${escapeHtml(c.views)} views</div>
+          <div style="color:#b89aa8;">${escapeHtml(c.cat)} • ${escapeHtml(c.views)} views${linkBadge}</div>
         </div>
         <button type="button" class="mini-btn" style="background:#2563eb;" onclick="editCard(${idx})">Edit</button>
         <button type="button" class="mini-btn" style="background:#dc2626;" onclick="deleteCard(${idx})">X</button>
@@ -1175,25 +1193,43 @@
     });
   }
 
-  async function editCard(idx) {
+  function editCard(idx) {
     const c = state.cards[idx];
     if (!c) return;
-    const t = prompt("Card Title:", c.title);
-    if (t !== null) c.title = t;
-    const v = prompt("Views Count:", c.views);
-    if (v !== null) c.views = v;
-    const cat = prompt("Tag (Hot / HotGirls / NewVideo):", c.cat || "Hot");
-    if (cat !== null && ["Hot", "HotGirls", "NewVideo"].includes(cat)) c.cat = cat;
-    const lk = prompt("Card Adsterra Link (empty = default link):", c.link || "");
-    if (lk !== null) c.link = lk.trim();
+    editingCardIndex = idx;
+    document.getElementById("editingCardBadge").textContent = `কার্ড #${idx + 1} কাস্টমাইজ (Title + Adsterra Link)`;
+    document.getElementById("editCardTitleInput").value = c.title || "";
+    document.getElementById("editCardLinkInput").value = c.link || "";
+    document.getElementById("editCardViewsInput").value = c.views || "145K";
+    document.getElementById("editCardCatInput").value = c.cat || "Hot";
+    const editor = document.getElementById("cardEditorBox");
+    editor.style.display = "block";
+    editor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function saveEditedCard() {
+    if (editingCardIndex === null || !state.cards[editingCardIndex]) return;
+    const c = state.cards[editingCardIndex];
+    c.title = document.getElementById("editCardTitleInput").value.trim() || c.title;
+    c.link = document.getElementById("editCardLinkInput").value.trim();
+    c.views = document.getElementById("editCardViewsInput").value.trim() || c.views;
+    c.cat = document.getElementById("editCardCatInput").value || c.cat;
 
     await saveState();
     renderCards();
     renderAdminCardList();
+    setAdminMsg(`কার্ড #${editingCardIndex + 1} এর টাইটেল ও অ্যাডস্টেরা লিংক সেভ হয়েছে!`);
+    cancelCardEdit();
+  }
+
+  function cancelCardEdit() {
+    editingCardIndex = null;
+    document.getElementById("cardEditorBox").style.display = "none";
   }
 
   async function deleteCard(idx) {
     state.cards.splice(idx, 1);
+    if (editingCardIndex === idx) cancelCardEdit();
     await saveState();
     renderCards();
     renderAdminCardList();

@@ -19,7 +19,7 @@
       max-width: 440px;
       min-height: 100vh;
       background: #0d0c10;
-      padding-bottom: 90px;
+      padding-bottom: 95px;
       position: relative;
     }
     .top-bar {
@@ -151,15 +151,15 @@
       background: rgba(0, 0, 0, 0.85);
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-backdrop.open {
       display: flex;
     }
     .modal-box {
       width: 100%;
-      max-width: 420px;
-      max-height: 88vh;
+      max-width: 430px;
+      max-height: 90vh;
       background: #17161c;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
@@ -176,19 +176,26 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .modal-body {
-      padding: 14px 16px;
+      padding: 12px 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
+    }
+    .upload-box {
+      background: #0d0c10;
+      border: 1px dashed rgba(233, 61, 107, 0.55);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
     }
     .field-label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      margin-bottom: 5px;
-      color: #f3f4f6;
+      margin-bottom: 4px;
+      color: #e5e7eb;
     }
     .input-box, .select-box {
       width: 100%;
@@ -196,7 +203,7 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-size: 12px;
     }
     .card-editor-item {
@@ -206,12 +213,21 @@
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .row-flex {
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
+    }
+    .thumb-preview {
+      width: 44px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
     }
     .btn-sm {
       background: #272530;
@@ -222,6 +238,7 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-block;
     }
     .btn-pink {
       background: #e93d6b;
@@ -235,11 +252,16 @@
       flex: 1;
     }
     .modal-foot {
-      padding: 12px 16px;
+      padding: 12px 14px;
       background: #0d0c10;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       gap: 8px;
+    }
+    .status-note {
+      font-size: 11px;
+      color: #fda4af;
+      min-height: 16px;
     }
   </style>
 </head>
@@ -248,7 +270,7 @@
     <div class="top-bar">
       <button type="button" class="icon-btn" id="openCustomizeTop" title="Customize">☰</button>
       <div class="brand-title">Exclusive Reels</div>
-      <button type="button" class="icon-btn" id="openCustomizeLink" title="Ad Link">🔗</button>
+      <button type="button" class="icon-btn" id="openCustomizeLink" title="Customize">✏️</button>
     </div>
 
     <div class="pills-row" id="categoryBar">
@@ -266,20 +288,27 @@
   <div class="modal-backdrop" id="customModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Customize Page</strong>
+        <strong id="modalTitleText">Customize Cards (0)</strong>
         <button type="button" class="btn-sm" id="closeModalBtn">✕</button>
       </div>
 
       <div class="modal-body">
-        <div>
-          <label class="field-label" for="directAdInput">Direct Ad Link</label>
-          <input type="text" class="input-box" id="directAdInput" placeholder="https://example.com" />
+        <div class="upload-box">
+          <label class="btn-sm" style="background:#e93d6b;" for="multiPhotoInput">
+            📁 Upload 15–20 Photos at Once
+          </label>
+          <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" />
+          <div style="font-size:10px;color:#9ca3af;margin-top:5px;">
+            Select multiple images from phone/gallery (auto-compressed for 20+ cards)
+          </div>
+          <div class="status-note" id="uploadStatus"></div>
         </div>
 
         <div class="row-flex">
-          <button type="button" class="btn-sm" id="addNewCardBtn">+ Add Card</button>
-          <input type="text" class="input-box" id="allViewsInput" placeholder="Set views for all (e.g. 0 or 5K)" style="flex:1;" />
-          <button type="button" class="btn-sm" id="applyAllViewsBtn">Apply Views</button>
+          <button type="button" class="btn-sm" id="addNewCardBtn">+ Add 1 Card</button>
+          <button type="button" class="btn-sm" id="addFiveCardsBtn">+ Add 5 Cards</button>
+          <input type="text" class="input-box" id="allViewsInput" placeholder="Views for all (e.g. 0)" style="flex:1;min-width:110px;" />
+          <button type="button" class="btn-sm" id="applyAllViewsBtn">Apply</button>
         </div>
 
         <div id="editorList"></div>
@@ -294,66 +323,50 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "reels_simple_v1";
+      var STORAGE_KEY = "reels_20_photos_v1";
 
-      var DEFAULT_STATE = {
-        adLink: "https://example.com",
-        cards: [
-          {
-            id: 1,
-            title: "Watch me",
+      var SAMPLE_IMAGES = [
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
+      ];
+
+      var CATS = ["hot", "popular", "new"];
+
+      function buildDefaultCards(count) {
+        var list = [];
+        for (var i = 0; i < count; i++) {
+          list.push({
+            id: i + 1,
+            title: "Reel #" + (i + 1),
             views: "0",
-            cat: "hot",
-            image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            id: 2,
-            title: "Shy to dance outside",
-            views: "0",
-            cat: "popular",
-            image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            id: 3,
-            title: "TikTok clip",
-            views: "0",
-            cat: "hot",
-            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            id: 4,
-            title: "Outfit style",
-            views: "0",
-            cat: "new",
-            image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            id: 5,
-            title: "Late night reel",
-            views: "0",
-            cat: "popular",
-            image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            id: 6,
-            title: "Exclusive video",
-            views: "0",
-            cat: "new",
-            image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
-          }
-        ]
-      };
+            cat: CATS[i % CATS.length],
+            link: "",
+            image: SAMPLE_IMAGES[i % SAMPLE_IMAGES.length]
+          });
+        }
+        return { cards: list };
+      }
+
+      var DEFAULT_STATE = buildDefaultCards(16);
 
       function cloneDefault() {
         return {
-          adLink: DEFAULT_STATE.adLink,
-          cards: DEFAULT_STATE.cards.map(function (item) {
+          cards: DEFAULT_STATE.cards.map(function (c) {
             return {
-              id: item.id,
-              title: item.title,
-              views: item.views,
-              cat: item.cat,
-              image: item.image
+              id: c.id,
+              title: c.title,
+              views: c.views,
+              cat: c.cat,
+              link: c.link,
+              image: c.image
             };
           })
         };
@@ -368,8 +381,16 @@
             return cloneDefault();
           }
           return {
-            adLink: typeof parsed.adLink === "string" && parsed.adLink.trim() ? parsed.adLink.trim() : DEFAULT_STATE.adLink,
-            cards: parsed.cards
+            cards: parsed.cards.map(function (c, idx) {
+              return {
+                id: c.id || Date.now() + idx,
+                title: typeof c.title === "string" ? c.title : "Reel #" + (idx + 1),
+                views: typeof c.views === "string" ? c.views : "0",
+                cat: CATS.indexOf(c.cat) >= 0 ? c.cat : CATS[idx % CATS.length],
+                link: typeof c.link === "string" ? c.link : "",
+                image: typeof c.image === "string" && c.image.trim() ? c.image.trim() : SAMPLE_IMAGES[idx % SAMPLE_IMAGES.length]
+              };
+            })
           };
         } catch (err) {
           return cloneDefault();
@@ -379,7 +400,41 @@
       function saveData(data) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (err) {}
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxSide = 540;
+              var w = img.width;
+              var h = img.height;
+              if (w > h && w > maxSide) {
+                h = Math.round((h * maxSide) / w);
+                w = maxSide;
+              } else if (h >= w && h > maxSide) {
+                w = Math.round((w * maxSide) / h);
+                h = maxSide;
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
       }
 
       var state = loadData();
@@ -387,9 +442,10 @@
 
       var gridEl = document.getElementById("cardsGrid");
       var modalEl = document.getElementById("customModal");
-      var adInputEl = document.getElementById("directAdInput");
+      var modalTitleEl = document.getElementById("modalTitleText");
       var editorListEl = document.getElementById("editorList");
       var allViewsInputEl = document.getElementById("allViewsInput");
+      var uploadStatusEl = document.getElementById("uploadStatus");
 
       function renderCards() {
         var visibleCards = state.cards.filter(function (c) {
@@ -427,9 +483,9 @@
           article.appendChild(overlay);
 
           article.addEventListener("click", function () {
-            var link = (state.adLink || "").trim();
-            if (link) {
-              window.open(link, "_blank", "noopener,noreferrer");
+            var targetUrl = (card.link || "").trim();
+            if (targetUrl) {
+              window.open(targetUrl, "_blank", "noopener,noreferrer");
             }
           });
 
@@ -438,7 +494,7 @@
       }
 
       function renderEditor() {
-        adInputEl.value = state.adLink || "";
+        modalTitleEl.textContent = "Customize Cards (" + state.cards.length + ")";
         editorListEl.innerHTML = "";
 
         state.cards.forEach(function (card, index) {
@@ -448,10 +504,33 @@
           var topRow = document.createElement("div");
           topRow.className = "row-flex";
 
+          var thumb = document.createElement("img");
+          thumb.className = "thumb-preview";
+          thumb.src = card.image;
+          thumb.alt = card.title;
+
           var label = document.createElement("strong");
           label.style.fontSize = "12px";
           label.style.flex = "1";
           label.textContent = "Card #" + (index + 1);
+
+          var photoLbl = document.createElement("label");
+          photoLbl.className = "btn-sm";
+          photoLbl.textContent = "Photo";
+
+          var singleFile = document.createElement("input");
+          singleFile.type = "file";
+          singleFile.accept = "image/*";
+          singleFile.style.display = "none";
+          singleFile.addEventListener("change", async function (ev) {
+            var file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            try {
+              state.cards[index].image = await compressImageFile(file);
+              renderEditor();
+            } catch (err) {}
+          });
+          photoLbl.appendChild(singleFile);
 
           var delBtn = document.createElement("button");
           delBtn.type = "button";
@@ -463,16 +542,27 @@
             renderEditor();
           });
 
+          topRow.appendChild(thumb);
           topRow.appendChild(label);
+          topRow.appendChild(photoLbl);
           topRow.appendChild(delBtn);
 
           var titleInput = document.createElement("input");
           titleInput.type = "text";
           titleInput.className = "input-box";
-          titleInput.placeholder = "Title";
+          titleInput.placeholder = "Card title";
           titleInput.value = card.title;
           titleInput.addEventListener("input", function () {
             state.cards[index].title = titleInput.value;
+          });
+
+          var linkInput = document.createElement("input");
+          linkInput.type = "text";
+          linkInput.className = "input-box";
+          linkInput.placeholder = "Direct link for Card #" + (index + 1);
+          linkInput.value = card.link || "";
+          linkInput.addEventListener("input", function () {
+            state.cards[index].link = linkInput.value;
           });
 
           var metaRow = document.createElement("div");
@@ -481,7 +571,7 @@
           var viewsInput = document.createElement("input");
           viewsInput.type = "text";
           viewsInput.className = "input-box";
-          viewsInput.placeholder = "Views";
+          viewsInput.placeholder = "Views (e.g. 0)";
           viewsInput.value = card.views;
           viewsInput.style.flex = "1";
           viewsInput.addEventListener("input", function () {
@@ -490,8 +580,8 @@
 
           var catSelect = document.createElement("select");
           catSelect.className = "select-box";
-          catSelect.style.width = "110px";
-          ["hot", "popular", "new"].forEach(function (optVal) {
+          catSelect.style.width = "105px";
+          CATS.forEach(function (optVal) {
             var opt = document.createElement("option");
             opt.value = optVal;
             opt.textContent = optVal;
@@ -508,7 +598,7 @@
           var imgInput = document.createElement("input");
           imgInput.type = "text";
           imgInput.className = "input-box";
-          imgInput.placeholder = "Image URL";
+          imgInput.placeholder = "Image URL (or upload photo)";
           imgInput.value = card.image;
           imgInput.addEventListener("input", function () {
             state.cards[index].image = imgInput.value;
@@ -516,6 +606,7 @@
 
           box.appendChild(topRow);
           box.appendChild(titleInput);
+          box.appendChild(linkInput);
           box.appendChild(metaRow);
           box.appendChild(imgInput);
           editorListEl.appendChild(box);
@@ -523,6 +614,7 @@
       }
 
       function openCustomizeModal() {
+        uploadStatusEl.textContent = "";
         renderEditor();
         modalEl.classList.add("open");
       }
@@ -536,15 +628,54 @@
       document.getElementById("openCustomizeLink").addEventListener("click", openCustomizeModal);
       document.getElementById("closeModalBtn").addEventListener("click", closeCustomizeModal);
 
-      document.getElementById("addNewCardBtn").addEventListener("click", function () {
-        state.cards.push({
-          id: Date.now(),
-          title: "New Card " + (state.cards.length + 1),
-          views: "0",
-          cat: "new",
-          image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80"
-        });
+      function addCards(num) {
+        for (var k = 0; k < num; k++) {
+          var nextNum = state.cards.length + 1;
+          state.cards.push({
+            id: Date.now() + nextNum + k,
+            title: "Reel #" + nextNum,
+            views: "0",
+            cat: CATS[(nextNum - 1) % CATS.length],
+            link: "",
+            image: SAMPLE_IMAGES[(nextNum - 1) % SAMPLE_IMAGES.length]
+          });
+        }
         renderEditor();
+      }
+
+      document.getElementById("addNewCardBtn").addEventListener("click", function () {
+        addCards(1);
+      });
+
+      document.getElementById("addFiveCardsBtn").addEventListener("click", function () {
+        addCards(5);
+      });
+
+      document.getElementById("multiPhotoInput").addEventListener("change", async function (ev) {
+        var files = Array.prototype.slice.call(ev.target.files || []);
+        if (!files.length) return;
+        uploadStatusEl.textContent = "Processing " + files.length + " photos...";
+        var uploaded = [];
+        for (var i = 0; i < files.length; i++) {
+          try {
+            var compressed = await compressImageFile(files[i]);
+            uploaded.push({
+              id: Date.now() + i,
+              title: "Reel #" + (i + 1),
+              views: "0",
+              cat: CATS[i % CATS.length],
+              link: "",
+              image: compressed
+            });
+          } catch (err) {}
+        }
+        if (uploaded.length) {
+          state.cards = uploaded;
+          uploadStatusEl.textContent = uploaded.length + " photos loaded! Add links & tap Save & Apply.";
+          renderEditor();
+        } else {
+          uploadStatusEl.textContent = "Could not load selected photos.";
+        }
       });
 
       document.getElementById("applyAllViewsBtn").addEventListener("click", function () {
@@ -557,8 +688,11 @@
       });
 
       document.getElementById("saveAllBtn").addEventListener("click", function () {
-        state.adLink = adInputEl.value.trim() || DEFAULT_STATE.adLink;
-        saveData(state);
+        var ok = saveData(state);
+        if (!ok) {
+          uploadStatusEl.textContent = "Storage limit reached. Try uploading fewer or smaller photos.";
+          return;
+        }
         renderCards();
         closeCustomizeModal();
       });
@@ -569,6 +703,7 @@
         } catch (err) {}
         state = cloneDefault();
         saveData(state);
+        uploadStatusEl.textContent = "";
         renderCards();
         renderEditor();
       });

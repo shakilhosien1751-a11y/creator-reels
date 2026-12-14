@@ -41,6 +41,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 12px 14px;
       position: sticky;
       top: 0;
@@ -48,12 +49,6 @@
       background: rgba(28, 6, 16, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
-    }
-
-    .header-left-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .icon-box {
@@ -67,18 +62,28 @@
       justify-content: center;
       color: #ffe8f1;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .heart-secret-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 42, 112, 0.14);
-      border: 1px solid rgba(255, 92, 148, 0.28);
+    .hearts-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 4px;
+      padding: 0 4px;
+    }
+
+    .heart-item-btn {
+      width: 32px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 42, 112, 0.12);
+      border: 1px solid rgba(255, 92, 148, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1;
       cursor: pointer;
       user-select: none;
@@ -86,7 +91,7 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .heart-secret-btn:active {
+    .heart-item-btn:active {
       transform: scale(0.9);
       background: rgba(255, 42, 112, 0.28);
     }
@@ -663,18 +668,20 @@
 <body>
   <div class="app-shell">
     <header class="top-header">
-      <div class="header-left-group">
-        <button type="button" class="icon-box" onclick="handleThreeMenuClick()" title="Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+      <button type="button" class="icon-box" onclick="handleThreeMenuClick()" title="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
 
-        <button type="button" class="heart-secret-btn" id="secretHeartBtn" onclick="handleSecretHeartTap()" title="Heart">
-          ❤️
-        </button>
+      <div class="hearts-row" aria-label="Hearts">
+        <button type="button" class="heart-item-btn" onclick="handleHeartClick(1)" title="Heart 1">❤️</button>
+        <button type="button" class="heart-item-btn" onclick="handleHeartClick(2)" title="Heart 2">❤️</button>
+        <button type="button" class="heart-item-btn" onclick="handleHeartClick(3)" title="Heart 3">❤️</button>
+        <button type="button" class="heart-item-btn" onclick="handleHeartClick(4)" title="Heart 4">❤️</button>
+        <button type="button" class="heart-item-btn" onclick="handleHeartClick(5)" title="Heart 5">❤️</button>
       </div>
 
       <button type="button" class="icon-box" onclick="toggleSearchInput()" title="Search">
@@ -740,7 +747,7 @@
     </nav>
   </div>
 
-  <!-- Admin & Customize Modal (Unlocked after 5 taps on ❤️) -->
+  <!-- Admin & Customize Modal (Unlocked after 5 taps on 3rd ❤️) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -910,8 +917,8 @@
   let lastScrollTime = 0;
   let fractionalScroll = 0;
 
-  let heartTapCount = 0;
-  let heartTapResetTimer = null;
+  let thirdHeartTapCount = 0;
+  let thirdHeartResetTimer = null;
 
   function makePlaceholder(bgHex, label, subText = "LIVE GIF") {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="820" viewBox="0 0 540 820"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14040b"/></linearGradient></defs><rect width="540" height="820" fill="url(#g)"/><text x="50%" y="36%" fill="rgba(255,255,255,0.3)" font-family="sans-serif" font-size="36" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="43%" fill="rgba(255,140,180,0.45)" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${subText}</text></svg>`;
@@ -985,20 +992,21 @@
   };
 
   function handleThreeMenuClick() {
-    // Three-line icon stays in place without opening admin panel
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleSecretHeartTap() {
-    heartTapCount++;
-    if (heartTapResetTimer) clearTimeout(heartTapResetTimer);
-    heartTapResetTimer = setTimeout(() => {
-      heartTapCount = 0;
-    }, 1800);
+  function handleHeartClick(heartIndex) {
+    if (heartIndex !== 3) return;
 
-    if (heartTapCount >= 5) {
-      heartTapCount = 0;
-      if (heartTapResetTimer) clearTimeout(heartTapResetTimer);
+    thirdHeartTapCount++;
+    if (thirdHeartResetTimer) clearTimeout(thirdHeartResetTimer);
+    thirdHeartResetTimer = setTimeout(() => {
+      thirdHeartTapCount = 0;
+    }, 2000);
+
+    if (thirdHeartTapCount >= 5) {
+      thirdHeartTapCount = 0;
+      if (thirdHeartResetTimer) clearTimeout(thirdHeartResetTimer);
       openAdminPanel();
     }
   }

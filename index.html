@@ -80,7 +80,7 @@
       transform: scale(1.24);
     }
 
-    /* Top Action Chips: All, Hot, New, New Video, Hot Girls */
+    /* Top Action Chips: All, Hot, Hot Girls, New Video */
     .filter-row {
       display: flex;
       align-items: center;
@@ -233,7 +233,7 @@
       gap: 5px;
     }
 
-    /* Pagination-Style Next Bar on Left Side: [ Next 2/20 ➔ ]  1  2  3  4 */
+    /* Pagination-Style Next Bar on Left Side: [ Next ➔ ]  1  2  3  4 */
     .pagination-wrap {
       padding: 20px 14px 16px;
       display: flex;
@@ -272,7 +272,7 @@
 
     .next-main-btn {
       height: 40px;
-      padding: 0 16px;
+      padding: 0 18px;
       border-radius: 11px;
       border: none;
       background: linear-gradient(135deg, #f4256a 0%, #d81b5b 100%);
@@ -282,7 +282,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(244, 37, 106, 0.4);
       transition: transform 0.13s ease;
@@ -290,17 +290,6 @@
 
     .next-main-btn:active {
       transform: scale(0.96);
-    }
-
-    .next-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 11px;
-      font-weight: 800;
     }
 
     /* Bottom Navigation Bar (Home, Hot, Profile) */
@@ -554,16 +543,15 @@
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Buttons: All (clean label), Hot, New, New Video, Hot Girls -->
+    <!-- Top Buttons: All, Hot, Hot Girls (replaced New), New Video -->
     <div class="filter-row">
       <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
       <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
-      <button type="button" class="chip" id="chipNew" onclick="handleTopBtn('New', this)">✨ New</button>
-      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
       <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">💃 Hot Girls</button>
+      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
     </div>
 
-    <!-- Optional Animated Top Banner (Supports Image or GIF) -->
+    <!-- Optional Animated Top Banner (Supports Images & GIFs) -->
     <div class="top-banner-wrap" id="topBannerWrap" onclick="openBannerTarget()">
       <img id="topBannerImg" src="" alt="Banner" />
       <div class="banner-tag" id="topBannerTag">FEATURED</div>
@@ -572,11 +560,10 @@
     <!-- 2-Column 9:16 Cards Grid (Displays All 20 Images/GIFs on First Screen Feed) -->
     <main class="grid-2col" id="cardsGrid"></main>
 
-    <!-- Pagination-Style Next Bar on Left Side: [ Next 2/20 ➔ ]  1  2  3  4 -->
+    <!-- Pagination-Style Next Bar on Left Side: [ Next ➔ ]  1  2  3  4 -->
     <div class="pagination-wrap">
       <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
-        <span>Next</span>
-        <span class="next-icon-badge">2/20 ➔</span>
+        <span>Next ➔</span>
       </button>
       <button type="button" class="page-pill active-num" onclick="openNextAdsterra()">1</button>
       <button type="button" class="page-pill" onclick="openNextAdsterra()">2</button>
@@ -633,16 +620,13 @@
         <label>১. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
         <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
 
-        <label>২. New বাটন লিংক (ওপরের New বাটন)</label>
-        <input type="url" id="cfgNewLink" placeholder="https://adsterra-link-for-new.com" />
+        <label>২. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
+        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
 
         <label>৩. New Video বাটন লিংক (ওপরের New Video বাটন)</label>
         <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
 
-        <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
-        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
-
-        <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
+        <label>৪. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
         <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
 
         <div class="row-2">
@@ -654,9 +638,8 @@
             <label>Default Card Tag</label>
             <select id="cfgDefaultCat">
               <option value="Hot">Hot</option>
-              <option value="New">New</option>
-              <option value="NewVideo">New Video</option>
               <option value="HotGirls">Hot Girls</option>
+              <option value="NewVideo">New Video</option>
             </select>
           </div>
         </div>
@@ -732,7 +715,7 @@
 
   function buildDefault20Cards() {
     const palette = ["#3b3f46", "#8c5e58", "#5b4238", "#9c721c", "#2d3b4e", "#6d3b52", "#3e5446", "#7a4436", "#4b3b63", "#85523b"];
-    const tags = ["Hot", "New", "NewVideo", "HotGirls"];
+    const tags = ["Hot", "HotGirls", "NewVideo"];
     const arr = [];
     for (let i = 1; i <= 20; i++) {
       arr.push({
@@ -752,9 +735,8 @@
     triangleColor: "#f4256a",
     defaultLink: "https://example.com",
     hotLink: "",
-    newLink: "",
-    newVideoLink: "",
     hotGirlsLink: "",
+    newVideoLink: "",
     nextLink: "",
     banner: {
       img: "",
@@ -816,7 +798,7 @@
     }
   }
 
-  // Handle Top Buttons: All, Hot, New, New Video, Hot Girls
+  // Handle Top Buttons: All, Hot, Hot Girls, New Video
   function handleTopBtn(type, el) {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
@@ -825,16 +807,12 @@
       window.location.href = state.hotLink.trim();
       return;
     }
-    if (type === "New" && state.newLink && state.newLink.trim()) {
-      window.location.href = state.newLink.trim();
+    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
+      window.location.href = state.hotGirlsLink.trim();
       return;
     }
     if (type === "NewVideo" && state.newVideoLink && state.newVideoLink.trim()) {
       window.location.href = state.newVideoLink.trim();
-      return;
-    }
-    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
-      window.location.href = state.hotGirlsLink.trim();
       return;
     }
 
@@ -998,9 +976,8 @@
   function syncPanelInputs() {
     document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
     document.getElementById("cfgHotLink").value = state.hotLink || "";
-    document.getElementById("cfgNewLink").value = state.newLink || "";
-    document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
     document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
+    document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
     document.getElementById("cfgNextLink").value = state.nextLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
@@ -1010,9 +987,8 @@
   async function saveAllLinksAndSettings() {
     state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
     state.hotLink = document.getElementById("cfgHotLink").value.trim();
-    state.newLink = document.getElementById("cfgNewLink").value.trim();
-    state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
     state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
+    state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
     state.nextLink = document.getElementById("cfgNextLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
     await saveState();
@@ -1165,8 +1141,8 @@
     if (t !== null) c.title = t;
     const v = prompt("Views Count:", c.views);
     if (v !== null) c.views = v;
-    const cat = prompt("Tag (Hot / New / NewVideo / HotGirls):", c.cat || "Hot");
-    if (cat !== null && ["Hot", "New", "NewVideo", "HotGirls"].includes(cat)) c.cat = cat;
+    const cat = prompt("Tag (Hot / HotGirls / NewVideo):", c.cat || "Hot");
+    if (cat !== null && ["Hot", "HotGirls", "NewVideo"].includes(cat)) c.cat = cat;
     const lk = prompt("Card Adsterra Link (empty = default link):", c.link || "");
     if (lk !== null) c.link = lk.trim();
 

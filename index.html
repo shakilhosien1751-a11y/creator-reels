@@ -87,7 +87,7 @@
     .error-msg {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5; font-size: 0.82rem;
+      color: #fca5a5; font-size: 0.82rem; word-break: break-word;
     }
     .error-msg.show { display: block; }
   </style>
@@ -361,7 +361,7 @@
       submitBtn.textContent = '⏳ লিংক তৈরি হচ্ছে, অপেক্ষা করুন...';
 
       try {
-        const imageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+        const imageBase64 = canvas.toDataURL('image/jpeg', 0.78);
         const res = await fetch('/api/create', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -374,7 +374,14 @@
           })
         });
 
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error(`সার্ভার (${res.status}) JSON ফেরত দেয়নি। api/create.js ফাইল বা Vercel Redeploy চেক করুন। রেসপন্স: ${rawText.slice(0, 120)}`);
+        }
+
         if (!res.ok) {
           throw new Error(data.error || 'লিংক তৈরি করতে সমস্যা হয়েছে');
         }

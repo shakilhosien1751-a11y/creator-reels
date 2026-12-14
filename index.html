@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Creator Studio - 9:16 Video & 5s Adsterra Redirect</title>
+  <title>9:16 Reels Link Studio (Admin)</title>
   <style>
     :root {
       --bg: #090d16;
@@ -17,140 +17,86 @@
       --success: #10b981;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 14px;
-      padding-bottom: 44px;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 50px; }
     .app { max-width: 480px; margin: 0 auto; }
     .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding: 12px 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px;
     }
     .top-bar h1 { margin: 0; font-size: 1rem; font-weight: 700; }
     .badge {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 8px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
-    .preview-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+    .preview-box, .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px; margin-bottom: 14px;
     }
     .preview-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;
     }
     .frame-916 {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 600px;
-      margin: 0 auto;
-      background: #000;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #374151;
+      width: 100%; aspect-ratio: 9 / 16; max-height: 580px;
+      margin: 0 auto; background: #000; border-radius: 14px;
+      overflow: hidden; border: 2px solid #374151;
     }
-    canvas#studioCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
+    canvas#studioCanvas { width: 100%; height: 100%; display: block; }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 0.96rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      margin: 0 0 12px; font-size: 0.96rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
     .field { margin-bottom: 12px; }
-    label {
-      display: block;
-      font-size: 0.84rem;
-      color: #d1d5db;
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    input[type="text"], input[type="url"], select, input[type="range"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: #fff;
-      font-size: 0.92rem;
+    label { display: block; font-size: 0.84rem; color: #d1d5db; margin-bottom: 6px; font-weight: 500; }
+    input[type="text"], input[type="url"], input[type="password"], select, input[type="range"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: #fff; font-size: 0.92rem;
     }
     input[type="range"] { padding: 4px 0; accent-color: var(--accent); }
     input[type="file"] {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1.5px dashed #4b5563;
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 0.84rem;
+      width: 100%; padding: 10px; border-radius: 10px;
+      border: 1.5px dashed #4b5563; background: var(--bg);
+      color: var(--muted); font-size: 0.84rem;
     }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #e5e7eb;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: #e5e7eb; padding: 5px 10px; border-radius: 8px;
+      font-size: 0.78rem; cursor: pointer;
     }
     .btn {
-      width: 100%;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 11px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
+      width: 100%; padding: 13px 14px; border: none; border-radius: 11px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 8px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #052e16; }
     .btn-dark { background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
-    .help {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-top: 10px;
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result-box {
+      display: none; margin-top: 14px; background: #061813;
+      border: 1px solid #10b981; border-radius: 12px; padding: 12px;
     }
+    .result-box.show { display: block; }
+    .link-out {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #047857;
+      background: #022c22; color: #6ee7b7; font-size: 0.84rem; margin: 8px 0;
+    }
+    .error-msg {
+      display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
+      background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5; font-size: 0.82rem;
+    }
+    .error-msg.show { display: block; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
-      <h1>Creator Studio (Admin Only)</h1>
-      <span class="badge">5s Redirect</span>
+      <h1>9:16 Reels Link Generator</h1>
+      <span class="badge">LIVE AUTO-LINK</span>
     </div>
 
     <div class="preview-box">
@@ -159,14 +105,14 @@
         <span id="imgStatus">ছবি সিলেক্ট করুন</span>
       </div>
       <div class="frame-916">
-        <canvas id="studioCanvas" width="1080" height="1920"></canvas>
+        <canvas id="studioCanvas" width="720" height="1280"></canvas>
       </div>
     </div>
 
     <div class="card">
       <h2>১. ছবি ও ভিডিও সময়</h2>
       <div class="field">
-        <label>গ্যালারি থেকে ৯:১৬ ছবি সিলেক্ট করুন</label>
+        <label>গ্যালারি থেকে ছবি সিলেক্ট করুন</label>
         <input type="file" id="mainImgInput" accept="image/*" />
       </div>
       <div class="field">
@@ -199,7 +145,7 @@
         </div>
         <div class="field">
           <label>সাইজ</label>
-          <input type="range" id="playScale" min="54" max="160" step="2" value="98" />
+          <input type="range" id="playScale" min="40" max="120" step="2" value="72" />
         </div>
       </div>
       <div class="field">
@@ -209,7 +155,7 @@
     </div>
 
     <div class="card">
-      <h2>৩. Adsterra লিংক ও অডিয়েন্স পেজ তৈরি</h2>
+      <h2>৩. Adsterra লিংক ও সাবমিট</h2>
       <div class="field">
         <label>Adsterra ডাইরেক্ট লিংক</label>
         <input type="url" id="adLinkInput" placeholder="https://www.effectivegatecpm.com/..." required />
@@ -218,22 +164,27 @@
         <label>ফেসবুক প্রিভিউ টাইটেল</label>
         <input type="text" id="ogTitleInput" value="Watch Full Video ▶️" />
       </div>
-      <div class="field">
-        <label>রিডাইরেক্ট সময় (সেকেন্ড)</label>
-        <select id="delaySec">
-          <option value="5" selected>৫ সেকেন্ড পর অটো রিডাইরেক্ট</option>
-          <option value="0">সাথে সাথে রিডাইরেক্ট (0s)</option>
-        </select>
+      <div class="two-col">
+        <div class="field">
+          <label>রিডাইরেক্ট সময়</label>
+          <select id="delaySec">
+            <option value="5" selected>৫ সেকেন্ড পর</option>
+            <option value="0">সাথে সাথে (0s)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>অ্যাডমিন পাসওয়ার্ড</label>
+          <input type="password" id="adminPass" placeholder="আপনার পাসওয়ার্ড" />
+        </div>
       </div>
 
-      <button type="button" class="btn btn-success" id="buildAudienceIndexBtn">🚀 অডিয়েন্সের জন্য ক্লিন index.html ডাউনলোড করুন</button>
-      <button type="button" class="btn btn-dark" id="savePngBtn">📥 শুধু ৯:১৬ ছবি ডাউনলোড করুন (PNG)</button>
+      <button type="button" class="btn btn-success" id="submitBtn">🚀 সাবমিট করে ফেসবুক লিংক তৈরি করুন</button>
+      <div class="error-msg" id="errorBox"></div>
 
-      <div class="help">
-        <strong>ব্যবহারের নিয়ম:</strong><br/>
-        ১. উপরে সব সেট করে সবুজ বাটনে চাপলে একটি ক্লিন <strong>index.html</strong> ডাউনলোড হবে (এতে কোনো এডিটর বা সেটিংস থাকবে না)।<br/>
-        ২. সেই <strong>index.html</strong> ফাইলটি GitHub-এ আপলোড করে Vercel-এ ডিপ্লয় করুন।<br/>
-        ৩. Vercel-এর লিংক ফেসবুকে পোস্ট করলে আপনার দেওয়া ছবি প্রিভিউ দেখাবে, এবং অডিয়েন্স ক্লিক করলে ৫ সেকেন্ডের মধ্যে সরাসরি আপনার Adsterra লিংকে চলে যাবে।
+      <div class="result-box" id="resultBox">
+        <strong style="color:#34d399; font-size:0.9rem;">✅ নতুন ফেসবুক লিংক তৈরি হয়েছে!</strong>
+        <input type="text" class="link-out" id="generatedLink" readonly />
+        <button type="button" class="btn btn-dark" id="copyBtn">📋 লিংক কপি করুন</button>
       </div>
     </div>
   </div>
@@ -241,7 +192,6 @@
   <script>
     const canvas = document.getElementById('studioCanvas');
     const ctx = canvas.getContext('2d');
-
     const mainImgInput = document.getElementById('mainImgInput');
     const durationVal = document.getElementById('durationVal');
     const zoomVal = document.getElementById('zoomVal');
@@ -251,7 +201,13 @@
     const adLinkInput = document.getElementById('adLinkInput');
     const ogTitleInput = document.getElementById('ogTitleInput');
     const delaySec = document.getElementById('delaySec');
+    const adminPass = document.getElementById('adminPass');
     const imgStatus = document.getElementById('imgStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorBox = document.getElementById('errorBox');
+    const resultBox = document.getElementById('resultBox');
+    const generatedLink = document.getElementById('generatedLink');
+    const copyBtn = document.getElementById('copyBtn');
 
     let bgImg = null;
     let customPlayImg = null;
@@ -271,7 +227,7 @@
     }
 
     function render() {
-      const W = 1080, H = 1920;
+      const W = 720, H = 1280;
       canvas.width = W;
       canvas.height = H;
 
@@ -286,13 +242,13 @@
         ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
       } else {
         ctx.fillStyle = '#9ca3af';
-        ctx.font = '600 40px sans-serif';
+        ctx.font = '600 28px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('গ্যালারি থেকে ছবি সিলেক্ট করুন', W / 2, H / 2 - 140);
+        ctx.fillText('গ্যালারি থেকে ছবি সিলেক্ট করুন', W / 2, H / 2 - 105);
       }
 
       const cx = W / 2, cy = H / 2;
-      const sz = parseInt(playScale.value, 10) || 98;
+      const sz = parseInt(playScale.value, 10) || 72;
       const mode = playType.value;
 
       if (mode === 'custom' && customPlayImg) {
@@ -311,7 +267,7 @@
           ctx.arc(cx, cy, sz, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
           ctx.fill();
-          ctx.lineWidth = 8;
+          ctx.lineWidth = 6;
           ctx.strokeStyle = '#38bdf8';
           ctx.stroke();
         } else {
@@ -319,7 +275,7 @@
           ctx.arc(cx, cy, sz, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
           ctx.fill();
-          ctx.lineWidth = 7;
+          ctx.lineWidth = 5;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
           ctx.stroke();
         }
@@ -337,17 +293,17 @@
       const dur = durationVal.value.trim();
       if (dur) {
         ctx.save();
-        ctx.font = '700 42px sans-serif';
+        ctx.font = '700 28px sans-serif';
         const tw = ctx.measureText(dur).width;
-        const bw = tw + 48, bh = 66;
-        const bx = W - bw - 36, by = H - bh - 54;
-        roundRect(ctx, bx, by, bw, bh, 12);
+        const bw = tw + 34, bh = 46;
+        const bx = W - bw - 24, by = H - bh - 36;
+        roundRect(ctx, bx, by, bw, bh, 10);
         ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(dur, bx + bw / 2, by + bh / 2 + 2);
+        ctx.fillText(dur, bx + bw / 2, by + bh / 2 + 1);
         ctx.restore();
       }
     }
@@ -385,115 +341,60 @@
       el.addEventListener('change', render);
     });
 
-    document.getElementById('savePngBtn').addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.download = 'video-9x16.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    });
+    submitBtn.addEventListener('click', async () => {
+      errorBox.classList.remove('show');
+      resultBox.classList.remove('show');
 
-    document.getElementById('buildAudienceIndexBtn').addEventListener('click', () => {
-      const targetUrl = adLinkInput.value.trim();
-      if (!targetUrl) {
-        alert('আগে আপনার Adsterra লিংকটি দিন।');
+      if (!bgImg) {
+        errorBox.textContent = 'আগে গ্যালারি থেকে একটি ছবি সিলেক্ট করুন।';
+        errorBox.classList.add('show');
         return;
       }
-      const safeUrl = targetUrl.replace(/"/g, '&quot;');
-      const safeTitle = (ogTitleInput.value.trim() || 'Watch Video').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const seconds = parseInt(delaySec.value, 10) || 0;
-      const imgData = canvas.toDataURL('image/jpeg', 0.85);
+      const targetUrl = adLinkInput.value.trim();
+      if (!targetUrl) {
+        errorBox.textContent = 'আপনার Adsterra ডাইরেক্ট লিংকটি দিন।';
+        errorBox.classList.add('show');
+        return;
+      }
 
-      const audienceHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${safeTitle}</title>
-  <meta property="og:type" content="video.other" />
-  <meta property="og:title" content="${safeTitle}" />
-  <meta property="og:image" content="${imgData}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${safeTitle}" />
-  <meta name="twitter:image" content="${imgData}" />
-  ${seconds > 0 ? `<meta http-equiv="refresh" content="${seconds};url=${safeUrl}" />` : ''}
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #000;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .wrap {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      max-width: 540px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    a.full-link {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .timer-pill {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 10;
-    }
-  </style>
-</head>
-<body>
-  ${seconds > 0 ? `<div class="timer-pill" id="cd">${seconds}s</div>` : ''}
-  <div class="wrap">
-    <a class="full-link" href="${safeUrl}">
-      <img src="${imgData}" alt="${safeTitle}" />
-    </a>
-  </div>
-  <script>
-    const dest = "${safeUrl}";
-    const waitSec = ${seconds};
-    if (waitSec <= 0) {
-      window.location.replace(dest);
-    } else {
-      let left = waitSec;
-      const cdEl = document.getElementById('cd');
-      const iv = setInterval(() => {
-        left -= 1;
-        if (cdEl && left >= 0) cdEl.textContent = left + 's';
-        if (left <= 0) {
-          clearInterval(iv);
-          window.location.replace(dest);
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ লিংক তৈরি হচ্ছে, অপেক্ষা করুন...';
+
+      try {
+        const imageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+        const res = await fetch('/api/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64,
+            targetUrl,
+            title: ogTitleInput.value.trim() || 'Watch Full Video ▶️',
+            delay: parseInt(delaySec.value, 10) || 0,
+            password: adminPass.value
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'লিংক তৈরি করতে সমস্যা হয়েছে');
         }
-      }, 1000);
-    }
-  <\/script>
-</body>
-</html>`;
 
-      const blob = new Blob([audienceHtml], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.download = 'index.html';
-      a.href = URL.createObjectURL(blob);
-      a.click();
+        generatedLink.value = data.shareUrl;
+        resultBox.classList.add('show');
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.add('show');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🚀 সাবমিট করে ফেসবুক লিংক তৈরি করুন';
+      }
+    });
+
+    copyBtn.addEventListener('click', () => {
+      generatedLink.select();
+      navigator.clipboard?.writeText(generatedLink.value);
+      copyBtn.textContent = '✅ কপি হয়েছে!';
+      setTimeout(() => { copyBtn.textContent = '📋 লিংক কপি করুন'; }, 1800);
     });
 
     render();

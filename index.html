@@ -19,7 +19,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       overflow-x: hidden;
     }
 
@@ -144,7 +144,7 @@
       border-radius: 99px;
     }
 
-    /* 2-Column 9:16 Portrait Card Grid (Up to 20 Images/GIFs) */
+    /* 2-Column 9:16 Portrait Card Grid (Full 20 Cards Shown at Once) */
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -233,44 +233,74 @@
       gap: 5px;
     }
 
-    /* Bottom Action Buttons: Next + See More (Each with Custom Adsterra Link) */
-    .bottom-cta-wrap {
-      padding: 18px 14px 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .cta-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
+    /* Pagination-Style Next Bar (1 2 3 4 ... Next -> All open Adsterra Link) */
+    .pagination-wrap {
+      padding: 20px 14px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      letter-spacing: 0.2px;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .cta-btn:active {
-      transform: scale(0.97);
+    .page-pill {
+      min-width: 38px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: #24111b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f3dce6;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.13s ease, background 0.13s ease;
     }
 
-    .btn-next {
+    .page-pill.active-num {
+      background: #361726;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .page-pill:active {
+      transform: scale(0.95);
+    }
+
+    .next-main-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 11px;
+      border: none;
       background: linear-gradient(135deg, #f4256a 0%, #d81b5b 100%);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(244, 37, 106, 0.38);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(244, 37, 106, 0.4);
+      transition: transform 0.13s ease;
     }
 
-    .btn-seemore {
-      background: #27131e;
-      color: #ffffff;
-      border: 1px solid rgba(244, 37, 106, 0.55);
+    .next-main-btn:active {
+      transform: scale(0.96);
+    }
+
+    .next-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
     /* Bottom Navigation Bar (Home, Hot, Profile) */
@@ -430,7 +460,7 @@
 
     .item-list {
       margin-top: 10px;
-      max-height: 230px;
+      max-height: 250px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -526,7 +556,7 @@
 
     <!-- Top Buttons with Dedicated Adsterra Links: All, Hot, New, New Video -->
     <div class="filter-row">
-      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
+      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All (20)</button>
       <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
       <button type="button" class="chip" id="chipNew" onclick="handleTopBtn('New', this)">✨ New</button>
       <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
@@ -538,13 +568,19 @@
       <div class="banner-tag" id="topBannerTag">FEATURED</div>
     </div>
 
-    <!-- 2-Column 9:16 Cards Grid (Up to 20 Images/GIFs) -->
+    <!-- 2-Column 9:16 Cards Grid (Displays All 20 Images/GIFs on First Screen Feed) -->
     <main class="grid-2col" id="cardsGrid"></main>
 
-    <!-- Bottom Action Buttons: Next + See More -->
-    <div class="bottom-cta-wrap">
-      <button type="button" class="cta-btn btn-next" onclick="openCustomBtnLink('nextLink')">Next ➔</button>
-      <button type="button" class="cta-btn btn-seemore" onclick="openCustomBtnLink('seeMoreLink')">See More ▾</button>
+    <!-- Pagination-Style Next Bar: 1  2  3  4  [ Next ➔ ] (Opens Adsterra Link) -->
+    <div class="pagination-wrap">
+      <button type="button" class="page-pill active-num" onclick="openNextAdsterra()">1</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">2</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">3</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">4</button>
+      <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
+        <span>Next</span>
+        <span class="next-icon-badge">2/20 ➔</span>
+      </button>
     </div>
 
     <!-- Bottom Navigation -->
@@ -568,7 +604,7 @@
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Secret Admin Panel</h3>
+        <h3>Secret Admin Panel (20-Slot Studio)</h3>
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
@@ -588,7 +624,7 @@
 
       <!-- Unlocked Admin Controls -->
       <div id="adminControlsBox" style="display:none;">
-        <strong style="font-size:13px; color:#ff8cb3;">৫টি বাটন ও ডিফল্ট অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
+        <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
 
         <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
         <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
@@ -602,11 +638,8 @@
         <label>৩. New Video বাটন লিংক (ওপরের New Video বাটন)</label>
         <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
 
-        <label>৪. Next বাটন লিংক (নিচের Next বাটন)</label>
+        <label>৪. Next ও পেজ নম্বর (1 2 3 4 Next) বাটন লিংক</label>
         <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
-
-        <label>৫. See More বাটন লিংক (নিচের See More বাটন)</label>
-        <input type="url" id="cfgSeeMoreLink" placeholder="https://adsterra-link-for-see-more.com" />
 
         <div class="row-2">
           <div>
@@ -635,10 +668,10 @@
           <button type="button" class="btn-blue" onclick="saveBannerLink()">Update Banner Link</button>
         </div>
 
-        <!-- Upload Up to 20 Images / GIFs / Videos (9:16 Cut + Auto Play Button) -->
+        <!-- Upload Up to 20 Images / GIFs at Once -->
         <div class="divider">
-          <strong style="font-size:13px; color:#ff8cb3;">২০টি ইমেজ / GIF আপলোড (Auto 9:16 + Auto Play Button)</strong>
-          <label>একসাথে বা আলাদাভাবে সর্বোচ্চ ২০টি ছবি/GIF সিলেক্ট করুন</label>
+          <strong style="font-size:13px; color:#ff8cb3;">একসাথে ২০টি ইমেজ / GIF আপলোড (Auto 9:16 + Play Button)</strong>
+          <label>গ্যালারি থেকে একসাথে ২০টি পর্যন্ত ছবি বা GIF সিলেক্ট করুন</label>
           <input type="file" id="mediaUploadInput" accept="image/*,.gif,video/*" multiple onchange="handleMediaUpload(this.files)" />
 
           <div class="row-2">
@@ -653,7 +686,12 @@
           </div>
 
           <label>Individual Card Link (খালি রাখলে Default Link কাজ করবে)</label>
-          <input type="url" id="newCardLink" placeholder="Optional custom link for this card" />
+          <input type="url" id="newCardLink" placeholder="Optional custom link for this batch" />
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span style="font-size:12px; color:#d5bcc7;" id="slotCounterLabel">মোট কার্ড: 20 / 20</span>
+            <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
+          </div>
 
           <div class="item-list" id="adminCardList"></div>
         </div>
@@ -673,13 +711,37 @@
   </div>
 
 <script>
-  const DATA_KEY = "heart_feed_portal_v2";
+  const DB_NAME = "HeartFeedStudioDB";
+  const STORE_NAME = "appStateStore";
   const AUTH_KEY = "heart_feed_admin_pass";
   const MAX_CARDS = 20;
 
   let heartClickCount = 0;
   let heartClickTimer = null;
   let activeCategory = "All";
+
+  function makePlaceholder(bgHex, label) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14090f"/></linearGradient></defs><rect width="540" height="960" fill="url(#g)"/><text x="50%" y="22%" fill="rgba(255,255,255,0.28)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  function buildDefault20Cards() {
+    const palette = ["#3b3f46", "#8c5e58", "#5b4238", "#9c721c", "#2d3b4e", "#6d3b52", "#3e5446", "#7a4436", "#4b3b63", "#85523b"];
+    const tags = ["Hot", "New", "NewVideo"];
+    const arr = [];
+    for (let i = 1; i <= 20; i++) {
+      arr.push({
+        id: i,
+        title: `Card #${i}`,
+        views: `${(i * 17 + 45)}K`,
+        cat: tags[(i - 1) % tags.length],
+        link: "",
+        type: "image",
+        src: makePlaceholder(palette[(i - 1) % palette.length], `Card #${i}`)
+      });
+    }
+    return arr;
+  }
 
   let state = {
     triangleColor: "#f4256a",
@@ -688,26 +750,30 @@
     newLink: "",
     newVideoLink: "",
     nextLink: "",
-    seeMoreLink: "",
     banner: {
       img: "",
       link: "",
       label: "FEATURED"
     },
-    cards: [
-      { id: 1, title: "Card #1", views: "120K", cat: "Hot", link: "", type: "image", src: makePlaceholder("#4b4f56", "Card #1") },
-      { id: 2, title: "Card #2", views: "98K", cat: "New", link: "", type: "image", src: makePlaceholder("#c89d8c", "Card #2") },
-      { id: 3, title: "Card #3", views: "210K", cat: "NewVideo", link: "", type: "image", src: makePlaceholder("#6b4c3b", "Card #3") },
-      { id: 4, title: "Card #4", views: "175K", cat: "Hot", link: "", type: "image", src: makePlaceholder("#d49b1a", "Card #4") }
-    ]
+    cards: buildDefault20Cards()
   };
 
-  function makePlaceholder(bgHex, label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><rect width="540" height="960" fill="${bgHex}"/><text x="50%" y="22%" fill="rgba(255,255,255,0.24)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  // IndexedDB helpers so all 20 high-quality images & GIFs save reliably without 5MB localStorage limit
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
   }
 
-  function loadInitialState() {
+  async function loadInitialState() {
     if (window.location.hash && window.location.hash.startsWith("#data=")) {
       try {
         const raw = window.location.hash.slice(6);
@@ -718,22 +784,30 @@
         }
       } catch (e) {}
     }
-    const saved = localStorage.getItem(DATA_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.cards)) {
-          state = Object.assign(state, parsed);
-        }
-      } catch (e) {}
-    }
+    try {
+      const db = await openDatabase();
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.get("mainState");
+      await new Promise((resolve) => {
+        req.onsuccess = () => {
+          if (req.result && Array.isArray(req.result.cards)) {
+            state = Object.assign(state, req.result);
+          }
+          resolve();
+        };
+        req.onerror = () => resolve();
+      });
+    } catch (e) {}
   }
 
-  function saveState() {
+  async function saveState() {
     try {
-      localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      const db = await openDatabase();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put(state, "mainState");
     } catch (e) {
-      setAdminMsg("Browser storage limit reached: remove some large files.");
+      setAdminMsg("Storage error occurred.");
     }
   }
 
@@ -759,9 +833,9 @@
     renderCards();
   }
 
-  // Handle Bottom Next & See More Buttons
-  function openCustomBtnLink(key) {
-    const target = (state[key] && state[key].trim()) || state.defaultLink;
+  // Next & Page Number Buttons (1 2 3 4 Next -> Opens Adsterra Link directly)
+  function openNextAdsterra() {
+    const target = (state.nextLink && state.nextLink.trim()) || state.defaultLink;
     if (target) {
       window.location.href = target;
     }
@@ -821,7 +895,10 @@
     const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     grid.innerHTML = "";
 
-    const filtered = state.cards.slice(0, MAX_CARDS).filter((c) => {
+    const visibleList = state.cards.slice(0, MAX_CARDS);
+    document.getElementById("chipAll").textContent = `All (${visibleList.length})`;
+
+    const filtered = visibleList.filter((c) => {
       const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
       const textMatch = !query || (c.title || "").toLowerCase().includes(query);
       return catMatch && textMatch;
@@ -915,21 +992,19 @@
     document.getElementById("cfgNewLink").value = state.newLink || "";
     document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
     document.getElementById("cfgNextLink").value = state.nextLink || "";
-    document.getElementById("cfgSeeMoreLink").value = state.seeMoreLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
     renderAdminCardList();
   }
 
-  function saveAllLinksAndSettings() {
+  async function saveAllLinksAndSettings() {
     state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
     state.hotLink = document.getElementById("cfgHotLink").value.trim();
     state.newLink = document.getElementById("cfgNewLink").value.trim();
     state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
     state.nextLink = document.getElementById("cfgNextLink").value.trim();
-    state.seeMoreLink = document.getElementById("cfgSeeMoreLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
-    saveState();
+    await saveState();
     renderCards();
     setAdminMsg("সব বাটনের অ্যাডস্টেরা লিংক ও সেটিংস সেভ হয়েছে!");
   }
@@ -937,23 +1012,23 @@
   function handleBannerUpload(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (ev) => {
+    reader.onload = async (ev) => {
       state.banner.img = ev.target.result;
       state.banner.link = document.getElementById("bannerLinkInput").value.trim();
-      saveState();
+      await saveState();
       renderBanner();
       setAdminMsg("ব্যানার ছবি/GIF আপডেট হয়েছে!");
     };
     reader.readAsDataURL(file);
   }
 
-  function saveBannerLink() {
+  async function saveBannerLink() {
     state.banner.link = document.getElementById("bannerLinkInput").value.trim();
-    saveState();
+    await saveState();
     setAdminMsg("ব্যানার লিংক সেভ হয়েছে!");
   }
 
-  // Upload Up to 20 Images / GIFs / Videos with Crisp 9:16 Auto-Crop for Static Images
+  // Sharp 9:16 Auto-Crop for Static Images, Native Animation Preserved for GIFs
   function processCardFile(file, cb) {
     const isVideo = file.type.startsWith("video/");
     const isGif = file.type === "image/gif" || file.name.toLowerCase().endsWith(".gif");
@@ -971,7 +1046,7 @@
       const img = new Image();
       img.onload = () => {
         const targetW = 540;
-        const targetH = 960; // Strict 9:16 ratio
+        const targetH = 960;
         const canvas = document.createElement("canvas");
         canvas.width = targetW;
         canvas.height = targetH;
@@ -990,54 +1065,73 @@
           sy = (img.height - sh) / 2;
         }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
-        cb({ type: "image", src: canvas.toDataURL("image/jpeg", 0.88) });
+        cb({ type: "image", src: canvas.toDataURL("image/jpeg", 0.9) });
       };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
 
+  // Batch Upload up to 20 Images / GIFs at Once
   function handleMediaUpload(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
 
+    // If default placeholder cards are still sitting there, replace them automatically when uploading new batch
+    const hasOnlyPlaceholders = state.cards.every((c) => String(c.src || "").startsWith("data:image/svg+xml"));
+    if (hasOnlyPlaceholders) {
+      state.cards = [];
+    }
+
     const remaining = MAX_CARDS - state.cards.length;
     if (remaining <= 0) {
-      setAdminMsg("সর্বোচ্চ ২০টি ইমেজ পূর্ণ হয়ে গেছে! নতুন দিতে আগেরটি ডিলিট করুন।");
+      setAdminMsg("সর্বোচ্চ ২০টি ইমেজ পূর্ণ হয়ে গেছে! নতুন ২০টি দিতে 'সব কার্ড মুছুন' চাপুন।");
       return;
     }
 
     const batch = files.slice(0, remaining);
-    const baseTitle = document.getElementById("newCardTitle").value.trim() || "Card";
-    const baseViews = document.getElementById("newCardViews").value.trim() || "120K";
+    const baseTitle = document.getElementById("newCardTitle").value.trim() || "Watch Full Video";
+    const baseViews = document.getElementById("newCardViews").value.trim() || "145K";
     const baseCat = document.getElementById("cfgDefaultCat").value || "Hot";
     const baseLink = document.getElementById("newCardLink").value.trim();
 
     let done = 0;
+    const newItems = new Array(batch.length);
+
     batch.forEach((file, idx) => {
-      processCardFile(file, (mediaObj) => {
-        state.cards.unshift({
-          id: Date.now() + Math.random(),
+      processCardFile(file, async (mediaObj) => {
+        newItems[idx] = {
+          id: Date.now() + idx + Math.random(),
           title: batch.length > 1 ? `${baseTitle} #${idx + 1}` : baseTitle,
           views: baseViews,
           cat: baseCat,
           link: baseLink,
           type: mediaObj.type,
           src: mediaObj.src
-        });
+        };
         done++;
         if (done === batch.length) {
-          saveState();
+          state.cards = [...newItems, ...state.cards].slice(0, MAX_CARDS);
+          await saveState();
           renderCards();
           renderAdminCardList();
-          setAdminMsg(`${done}টি মিডিয়া কার্ড যুক্ত হয়েছে (মোট: ${state.cards.length}/20)`);
+          setAdminMsg(`একসাথে ${done}টি ৯:১৬ ইমেজ/GIF আপলোড হয়েছে (মোট: ${state.cards.length}/20)`);
         }
       });
     });
   }
 
+  async function clearAllCards() {
+    state.cards = [];
+    await saveState();
+    renderCards();
+    renderAdminCardList();
+    setAdminMsg("সব কার্ড মুছে ফেলা হয়েছে। এখন একসাথে ২০টি নতুন ইমেজ আপলোড করুন।");
+  }
+
   function renderAdminCardList() {
     const list = document.getElementById("adminCardList");
+    document.getElementById("slotCounterLabel").textContent = `মোট কার্ড: ${state.cards.length} / 20`;
     list.innerHTML = "";
     state.cards.forEach((c, idx) => {
       const row = document.createElement("div");
@@ -1056,7 +1150,7 @@
     });
   }
 
-  function editCard(idx) {
+  async function editCard(idx) {
     const c = state.cards[idx];
     if (!c) return;
     const t = prompt("Card Title:", c.title);
@@ -1068,14 +1162,14 @@
     const lk = prompt("Card Adsterra Link (empty = default link):", c.link || "");
     if (lk !== null) c.link = lk.trim();
 
-    saveState();
+    await saveState();
     renderCards();
     renderAdminCardList();
   }
 
-  function deleteCard(idx) {
+  async function deleteCard(idx) {
     state.cards.splice(idx, 1);
-    saveState();
+    await saveState();
     renderCards();
     renderAdminCardList();
   }
@@ -1088,7 +1182,7 @@
       document.getElementById("shareBox").style.display = "block";
       setAdminMsg("শেয়ারযোগ্য লিংক তৈরি হয়েছে!");
     } catch (e) {
-      setAdminMsg("ফাইল সাইজ বড় হওয়ায় লিংক জেনারেট করা যায়নি; কম মিডিয়া রেখে চেষ্টা করুন।");
+      setAdminMsg("২০টি হাই-কোয়ালিটি ইমেজ থাকায় URL অনেক বড় হয়ে গেছে; হোস্টিংয়ে সরাসরি সেভ রাখা ভালো।");
     }
   }
 
@@ -1103,7 +1197,7 @@
   function setAdminMsg(txt) {
     const el = document.getElementById("adminMsg");
     el.textContent = txt;
-    setTimeout(() => { el.textContent = ""; }, 2800);
+    setTimeout(() => { el.textContent = ""; }, 3000);
   }
 
   function escapeHtml(s) {
@@ -1114,9 +1208,11 @@
       .replace(/"/g, "&quot;");
   }
 
-  loadInitialState();
-  renderBanner();
-  renderCards();
+  (async function init() {
+    await loadInitialState();
+    renderBanner();
+    renderCards();
+  })();
 </script>
 </body>
 </html>

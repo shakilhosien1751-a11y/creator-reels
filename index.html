@@ -2,910 +2,251 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Rosh - Reduce!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Card & Video Thumbnail Promo Builder</title>
   <style>
     :root {
-      --bg-main: #090609;
-      --bg-surface: #140c13;
-      --bg-card: #1b1019;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(255, 46, 116, 0.35);
-      --text-primary: #ffffff;
-      --text-secondary: #b8a8b5;
-      --text-muted: #7c6b79;
-      --accent: #ff2e74;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-      --nav-height: 64px;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
-      background-color: #050305;
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
     }
-
-    .mobile-app {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: radial-gradient(circle at top center, #260d1d 0%, var(--bg-main) 42%);
-      position: relative;
-      padding-bottom: calc(var(--nav-height) + 28px);
-      border-left: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
     }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(9, 6, 9, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 24px;
-      font-weight: 800;
-      user-select: none;
-    }
-
-    .section {
-      padding: 12px 16px 8px;
-    }
-
-    .category-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .category-pills::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-pill {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .cat-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .search-drawer {
-      display: none;
-      margin-bottom: 12px;
-    }
-
-    .search-drawer.open {
-      display: block;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .discover-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .grid-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 3 / 4.4;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .grid-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(7, 4, 7, 0.92) 0%,
-        rgba(7, 4, 7, 0.2) 50%,
-        rgba(7, 4, 7, 0.08) 100%
-      );
-      pointer-events: none;
-    }
-
-    .center-play-btn {
-      position: absolute;
-      top: 46%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.88);
-      display: grid;
-      place-items: center;
-      z-index: 2;
-      pointer-events: none;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .center-play-triangle {
-      width: 0;
-      height: 0;
-      margin-left: 3px;
-      border-style: solid;
-      border-width: 8px 0 8px 14px;
-      border-color: transparent transparent transparent #ff1e56;
-    }
-
-    .card-overlay-info {
-      position: absolute;
-      left: 11px;
-      right: 11px;
-      bottom: 11px;
-      z-index: 2;
-    }
-
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 5px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .view-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #d6c8d3;
-    }
-
-    .next-btn {
-      margin-top: 14px;
-      width: 100%;
-      height: 44px;
-      border-radius: var(--radius-md);
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      height: var(--nav-height);
-      background: rgba(12, 7, 12, 0.95);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 40;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(8px);
-      z-index: 60;
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .admin-panel {
-      width: 100%;
-      max-width: 430px;
-      max-height: 90vh;
-      background: #130b12;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      border: 1px solid var(--border-accent);
-      padding: 18px 16px 32px;
-      overflow-y: auto;
-    }
-
-    .admin-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .admin-header h2 {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .admin-card-editor {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .admin-grid-2 {
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; color: #fff; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 24px;
     }
-
-    .field-label {
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label {
       display: block;
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+      font-weight: 500;
     }
-
-    .admin-input, .admin-select {
+    input[type="text"], input[type="url"], select {
       width: 100%;
-      height: 36px;
-      padding: 0 10px;
+      padding: 10px 12px;
       border-radius: 8px;
-      background: #0b060a;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
+      background: #0f172a;
       color: #fff;
-      font-size: 12.5px;
-      margin-bottom: 8px;
+      font-size: 0.95rem;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      background: #0f172a;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
       border: none;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-success:hover { filter: brightness(1.08); }
+
+    /* Facebook Preview Card */
+    .fb-card {
+      background: #242526;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12.5px;
+      overflow: hidden;
+      border: 1px solid #3a3b3c;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .fb-header {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fb-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    }
+    .fb-meta-name { font-weight: 600; font-size: 0.92rem; color: #e4e6eb; }
+    .fb-meta-sub { font-size: 0.78rem; color: #b0b3b8; }
+    .fb-canvas-wrap {
+      position: relative;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .fb-footer {
+      background: #3a3b3c;
+      padding: 10px 14px;
+    }
+    .fb-domain {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #b0b3b8;
+      letter-spacing: 0.5px;
+    }
+    .fb-title {
+      font-size: 0.98rem;
       font-weight: 700;
-      cursor: pointer;
+      color: #e4e6eb;
+      margin: 2px 0;
     }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid var(--border-subtle);
+    .fb-desc {
+      font-size: 0.82rem;
+      color: #b0b3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guide-box {
+      margin-top: 18px;
+      background: #0f172a;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
     }
-
-    .btn-danger {
-      background: rgba(255, 30, 86, 0.16);
-      color: #ff6b8b;
-      border: 1px solid rgba(255, 30, 86, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #241221;
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 600;
-      z-index: 80;
-      display: none;
-    }
+    .guide-box strong { color: #38bdf8; }
+    .guide-box ol { margin: 8px 0 0 18px; padding: 0; }
+    .guide-box li { margin-bottom: 5px; }
   </style>
 </head>
 <body>
-  <div class="mobile-app">
-    <header class="topbar">
-      <button class="icon-btn" id="menuTrigger" aria-label="Menu">☰</button>
-      <div class="brand-logo" id="brandTapZone" title="Tap">♥</div>
-      <button class="icon-btn" id="searchToggleBtn" aria-label="Search">🔍</button>
+  <div class="container">
+    <header>
+      <h1>Social Card & Video Link Generator</h1>
+      <p>ছবিতে ভিডিও প্লে বাটন ও সেকেন্ড বসান এবং ফেসবুকে প্রমোট করার জন্য ক্লিকেবল লিংক পেজ তৈরি করুন</p>
     </header>
 
-    <section class="section">
-      <div class="search-drawer" id="searchDrawer">
-        <input type="text" class="search-input" id="searchInput" placeholder="Search..." />
-      </div>
+    <div class="grid">
+      <!-- Left: Controls -->
+      <div class="panel">
+        <h2>১. ছবি ও ভিডিও সেটিংস</h2>
 
-      <div class="category-pills" id="categoryPills">
-        <button class="cat-pill active" data-cat="All">All</button>
-        <button class="cat-pill" data-cat="Hot">Hot</button>
-        <button class="cat-pill" data-cat="News">News</button>
-        <button class="cat-pill" data-cat="Future">Future</button>
-      </div>
+        <div class="form-group">
+          <label>ছবি আপলোড করুন (JPG / PNG / WebP)</label>
+          <input type="file" id="imageInput" accept="image/*" />
+        </div>
 
-      <div class="discover-grid" id="discoverGrid"></div>
-
-      <button class="next-btn" id="nextBtn">Next ⏭</button>
-    </section>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" id="navHome">
-        <span>🏠</span>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" id="navTrending">
-        <span>🔥</span>
-        <span>Hot</span>
-      </button>
-      <button class="nav-item" id="navProfile">
-        <span>👤</span>
-        <span>Profile</span>
-      </button>
-    </nav>
-  </div>
-
-  <input type="file" id="fileInput" accept="image/*,image/gif" style="display:none;" />
-
-  <div class="modal-backdrop" id="pinModal">
-    <div class="admin-panel" style="max-height: 52vh;">
-      <div class="admin-header">
-        <h2>🔐 Owner Access</h2>
-        <button class="btn-secondary" id="closePinBtn">✕</button>
-      </div>
-      <label class="field-label">PIN</label>
-      <input class="admin-input" type="password" id="adminPinInput" placeholder="Enter PIN..." maxlength="12" />
-      <button class="btn-primary" id="verifyPinBtn" style="width:100%;">Unlock</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="adminModal">
-    <div class="admin-panel">
-      <div class="admin-header">
-        <h2>⚙️ Manage</h2>
-        <button class="btn-secondary" id="closeAdminBtn">✕</button>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <button class="btn-primary" id="addItemBtn">+ Add Card</button>
-        <button class="btn-secondary" id="zeroAllViewsBtn">Views = 0</button>
-        <button class="btn-secondary" id="changePinBtn">Change PIN</button>
-        <button class="btn-secondary" id="lockAdminBtn">Lock</button>
-        <button class="btn-secondary" id="exportJsonBtn">Export JSON</button>
-      </div>
-
-      <div class="admin-card-editor">
-        <strong style="font-size:13px; display:block; margin-bottom:8px;">Tab & Next Ads Links</strong>
-        <label class="field-label">Hot Ads Link</label>
-        <input class="admin-input" type="url" id="adHot" onchange="saveAds('Hot', this.value)" />
-        <label class="field-label">News Ads Link</label>
-        <input class="admin-input" type="url" id="adNews" onchange="saveAds('News', this.value)" />
-        <label class="field-label">Future Ads Link</label>
-        <input class="admin-input" type="url" id="adFuture" onchange="saveAds('Future', this.value)" />
-        <label class="field-label">Next Button Ads Link</label>
-        <input class="admin-input" type="url" id="adNext" onchange="saveAds('Next', this.value)" />
-      </div>
-
-      <div id="adminItemsList"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastMsg"></div>
-
-  <script>
-    const STORAGE_KEY = "rosh_final_cards_v6";
-    const ADS_KEY = "rosh_final_ads_v6";
-    const PIN_KEY = "rosh_final_pin_v6";
-    const DEFAULT_PIN = "1234";
-    const PER_PAGE = 20;
-
-    let isUnlocked = false;
-    let activeCategory = "All";
-    let searchQuery = "";
-    let page = 1;
-    let firstClicked = {};
-    let uploadTargetId = null;
-
-    const DEFAULT_ADS = {
-      Hot: "",
-      News: "",
-      Future: "",
-      Next: ""
-    };
-
-    const PICS = [
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=500&q=75",
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=75"
-    ];
-
-    const CAT_LIST = ["Hot", "News", "Future"];
-
-    const DEFAULT_ITEMS = Array.from({ length: 20 }, (_, i) => ({
-      id: String(i + 1),
-      title: "Card #" + (i + 1),
-      views: "0",
-      category: CAT_LIST[i % 3],
-      adLink: "",
-      link: "https://scandales.lovable.app/" + (i + 1),
-      thumbnail: PICS[i % PICS.length]
-    }));
-
-    function getPin() {
-      try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; }
-    }
-
-    function loadAds() {
-      try {
-        return { ...DEFAULT_ADS, ...JSON.parse(localStorage.getItem(ADS_KEY) || "{}") };
-      } catch (e) {
-        return { ...DEFAULT_ADS };
-      }
-    }
-
-    let ads = loadAds();
-
-    window.saveAds = function (k, v) {
-      ads[k] = v.trim();
-      try { localStorage.setItem(ADS_KEY, JSON.stringify(ads)); } catch (e) {}
-      showToast("Saved");
-    };
-
-    function loadItems() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEY);
-        if (s) {
-          const parsed = JSON.parse(s);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-    }
-
-    function saveItems() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        return true;
-      } catch (e) {
-        showToast("Storage full");
-        return false;
-      }
-    }
-
-    let items = loadItems();
-
-    function goLink(url) {
-      if (!url) return;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toastMsg");
-      if (!el) return;
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => { el.style.display = "none"; }, 1800);
-    }
-
-    function formatViews(val) {
-      if (val === undefined || val === null || String(val).trim() === "") return "0";
-      const str = String(val).trim();
-      if (/^\d+(\.\d+)?$/.test(str)) {
-        const n = Number(str);
-        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-        return String(n);
-      }
-      return str;
-    }
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str = "") {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function getFiltered() {
-      return items.filter((item) => {
-        const okCat = activeCategory === "All" || item.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const okSearch = !q || String(item.title || "").toLowerCase().includes(q);
-        return okCat && okSearch;
-      });
-    }
-
-    function renderGrid() {
-      try {
-        const grid = document.getElementById("discoverGrid");
-        if (!grid) return;
-        const list = getFiltered();
-        const total = Math.max(1, Math.ceil(list.length / PER_PAGE));
-        if (page > total) page = 1;
-        const start = (page - 1) * PER_PAGE;
-        const show = list.slice(start, start + PER_PAGE);
-
-        grid.innerHTML = show
-          .map(
-            (item) => `
-            <div class="grid-card" onclick="openCard('${escapeAttr(item.id)}')">
-              <img src="${escapeAttr(item.thumbnail || PICS[0])}" alt="${escapeHtml(item.title)}" />
-              <div class="card-gradient"></div>
-              <div class="center-play-btn">
-                <div class="center-play-triangle"></div>
-              </div>
-              <div class="card-overlay-info">
-                <div class="card-title">${escapeHtml(item.title)}</div>
-                <div class="view-row">
-                  <span>👁</span>
-                  <span>${escapeHtml(formatViews(item.views))}</span>
-                </div>
-              </div>
-            </div>
-          `
-          )
-          .join("");
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    window.openCard = function (id) {
-      const item = items.find((i) => i.id === id);
-      if (!item) return;
-
-      if (!firstClicked[id] && item.adLink) {
-        firstClicked[id] = true;
-        goLink(item.adLink);
-      } else {
-        firstClicked[id] = false;
-        goLink(item.link);
-      }
-    };
-
-    window.pickFile = function (id) {
-      uploadTargetId = id;
-      const input = document.getElementById("fileInput");
-      input.value = "";
-      input.click();
-    };
-
-    document.getElementById("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !uploadTargetId) return;
-      const target = items.find((i) => i.id === uploadTargetId);
-      uploadTargetId = null;
-      if (!target) return;
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const prev = target.thumbnail;
-        target.thumbnail = ev.target.result;
-        if (saveItems()) {
-          renderGrid();
-          renderAdmin();
-          showToast("Uploaded");
-        } else {
-          target.thumbnail = prev;
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function renderAdmin() {
-      document.getElementById("adHot").value = ads.Hot || "";
-      document.getElementById("adNews").value = ads.News || "";
-      document.getElementById("adFuture").value = ads.Future || "";
-      document.getElementById("adNext").value = ads.Next || "";
-
-      const box = document.getElementById("adminItemsList");
-      box.innerHTML = items
-        .map(
-          (item, i) => `
-          <div class="admin-card-editor">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px;">#${i + 1} — ${escapeHtml(item.title)}</strong>
-              <button class="btn-danger" onclick="removeCard('${escapeAttr(item.id)}')">Delete</button>
-            </div>
-            <label class="field-label">Title</label>
-            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${escapeAttr(item.id)}', 'title', this.value)" />
-            <div class="admin-grid-2">
-              <div>
-                <label class="field-label">Views (e.g. 35K, 20K)</label>
-                <input class="admin-input" type="text" value="${escapeAttr(String(item.views ?? '0'))}" placeholder="35K" onchange="editCard('${escapeAttr(item.id)}', 'views', this.value)" />
-              </div>
-              <div>
-                <label class="field-label">Category</label>
-                <select class="admin-select" onchange="editCard('${escapeAttr(item.id)}', 'category', this.value)">
-                  <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
-                  <option value="News" ${item.category === "News" ? "selected" : ""}>News</option>
-                  <option value="Future" ${item.category === "Future" ? "selected" : ""}>Future</option>
-                </select>
-              </div>
-            </div>
-            <label class="field-label">1st Click Ads Link</label>
-            <input class="admin-input" type="url" value="${escapeAttr(item.adLink || '')}" onchange="editCard('${escapeAttr(item.id)}', 'adLink', this.value)" />
-            <label class="field-label">2nd Click Video Link</label>
-            <input class="admin-input" type="url" value="${escapeAttr(item.link || '')}" onchange="editCard('${escapeAttr(item.id)}', 'link', this.value)" />
-            <label class="field-label">Image / GIF URL</label>
-            <input class="admin-input" type="text" value="${escapeAttr(item.thumbnail || '')}" onchange="editCard('${escapeAttr(item.id)}', 'thumbnail', this.value)" />
-            <button class="btn-secondary" type="button" onclick="pickFile('${escapeAttr(item.id)}')">Upload Image / GIF</button>
+        <div class="form-group">
+          <div class="checkbox-row">
+            <input type="checkbox" id="showPlayBtn" checked />
+            <label for="showPlayBtn" style="margin:0; cursor:pointer;">ছবির সামনে ভিডিও প্লে বাটন (Play Icon) দেখান</label>
           </div>
-        `
-        )
-        .join("");
-    }
+        </div>
 
-    window.editCard = function (id, field, val) {
-      const target = items.find((i) => i.id === id);
-      if (!target) return;
-      const prev = target[field];
-      target[field] = val;
-      if (saveItems()) {
-        renderGrid();
-        showToast("Saved");
-      } else {
-        target[field] = prev;
-      }
-    };
+        <div class="row">
+          <div class="form-group">
+            <label>ভিডিও সেকেন্ড / সময়</label>
+            <input type="text" id="durationText" value="0:24" placeholder="যেমন: 0:15 বা 1:20" />
+          </div>
+          <div class="form-group">
+            <label>প্লে বাটন স্টাইল</label>
+            <select id="btnStyle">
+              <option value="glass">Glass Circle (গ্লাস সার্কেল)</option>
+              <option value="youtube">Red Pill (লাল ভিডিও বাটন)</option>
+              <option value="dark">Dark Minimal (ডার্ক আইকন)</option>
+            </select>
+          </div>
+        </div>
 
-    window.removeCard = function (id) {
-      items = items.filter((i) => i.id !== id);
-      saveItems();
-      renderGrid();
-      renderAdmin();
-      showToast("Deleted");
-    };
+        <h2>২. ফেসবুক প্রোমো লিংক সেটিংস</h2>
 
-    const pinModal = document.getElementById("pinModal");
-    const adminModal = document.getElementById("adminModal");
-    const pinInput = document.getElementById("adminPinInput");
+        <div class="form-group">
+          <label>টার্গেট প্রোমো লিংক (যে লিংকে ভিজিটর যাবে)</label>
+          <input type="url" id="targetUrl" placeholder="https://your-offer-or-website.com" value="https://example.com" />
+        </div>
 
-    function openOwner() {
-      if (isUnlocked) {
-        renderAdmin();
-        adminModal.classList.add("open");
-      } else {
-        pinInput.value = "";
-        pinModal.classList.add("open");
-        setTimeout(() => pinInput.focus(), 100);
-      }
-    }
+        <div class="row">
+          <div class="form-group">
+            <label>কার্ডের শিরোনাম (Headline)</label>
+            <input type="text" id="cardTitle" value="পুরো ভিডিওটি দেখতে এখানে ক্লিক করুন ▶️" />
+          </div>
+          <div class="form-group">
+            <label>ডিসপ্লে ডোমেইন নাম</label>
+            <input type="text" id="displayDomain" value="WATCH-VIDEO.COM" />
+          </div>
+        </div>
 
-    let taps = 0;
-    let tapTimer = null;
-    function onTap() {
-      taps++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { taps = 0; }, 500);
-      if (taps >= 3) {
-        taps = 0;
-        openOwner();
-      }
-    }
+        <button class="btn btn-primary" id="downloadImgBtn">📥 শুধু ছবিটি ডাউনলোড করুন (PNG)</button>
+        <button class="btn btn-success" id="downloadHtmlBtn">🚀 ফেসবুক প্রোমো লিংক ফাইল তৈরি করুন (index.html)</button>
+      </div>
 
-    document.getElementById("menuTrigger").onclick = onTap;
-    document.getElementById("brandTapZone").onclick = onTap;
-    document.getElementById("navProfile").onclick = onTap;
+      <!-- Right: Live Preview -->
+      <div class="panel">
+        <h2>লাইভ ফেসবুক ফিড প্রিভিউ</h2>
 
-    document.getElementById("closePinBtn").onclick = () => pinModal.classList.remove("open");
-    document.getElementById("verifyPinBtn").onclick = () => {
-      if (pinInput.value === getPin()) {
-        isUnlocked = true;
-        pinModal.classList.remove("open");
-        renderAdmin();
-        adminModal.classList.add("open");
-      } else {
-        showToast("Wrong PIN");
-      }
-    };
-
-    document.getElementById("lockAdminBtn").onclick = () => {
-      isUnlocked = false;
-      adminModal.classList.remove("open");
-      showToast("Locked");
-    };
-
-    document.getElementById("changePinBtn").onclick = () => {
-      const p = prompt("New PIN (min 4 chars):");
-      if (!p || p.trim().length < 4) return;
-      try { localStorage.setItem(PIN_KEY, p.trim()); } catch (e) {}
-      showToast("PIN updated");
-    };
-
-    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
-
-    document.getElementById("addItemBtn").onclick = () => {
-      items.unshift({
-        id: String(Date.now()),
-        title: "New Card",
-        views: "0",
-        category: "Hot",
-        adLink: "",
-        link: "https://scandales.lovable.app/new",
-        thumbnail: PICS[0]
-      });
-      saveItems();
-      renderGrid();
-      renderAdmin();
-      showToast("Added");
-    };
-
-    document.getElementById("zeroAllViewsBtn").onclick = () => {
-      items = items.map((i) => ({ ...i, views: "0" }));
-      saveItems();
-      renderGrid();
-      renderAdmin();
-      showToast("Views = 0");
-    };
-
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify({ items, ads }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "data.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    };
-
-    document.getElementById("searchToggleBtn").onclick = () => {
-      document.getElementById("searchDrawer").classList.toggle("open");
-    };
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      page = 1;
-      renderGrid();
-    });
-
-    document.getElementById("categoryPills").addEventListener("click", (e) => {
-      const pill = e.target.closest(".cat-pill");
-      if (!pill) return;
-      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeCategory = pill.dataset.cat;
-      page = 1;
-      renderGrid();
-      if (ads[activeCategory]) goLink(ads[activeCategory]);
-    });
-
-    document.getElementById("nextBtn").onclick = () => {
-      const total = Math.max(1, Math.ceil(getFiltered().length / PER_PAGE));
-      page = page < total ? page + 1 : 1;
-      renderGrid();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (ads.Next) goLink(ads.Next);
-    };
-
-    document.getElementById("navHome").onclick = () => {
-      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      document.getElementById("navHome").classList.add("active");
-      activeCategory = "All";
-      page = 1;
-      renderGrid();
-    };
-
-    document.getElementById("navTrending").onclick = () => {
-      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      document.getElementById("navTrending").classList.add("active");
-      activeCategory = "Hot";
-      page = 1;
-      renderGrid();
-      if (ads.Hot) goLink(ads.Hot);
-    };
-
-    renderGrid();
-  </script>
-</body>
-</html>
+        <div class="fb-card">
+          <div class="fb-header">
+            <div class="fb-avatar"></div>
+            <div>
+              <div class="fb-meta-name">Your Page Name

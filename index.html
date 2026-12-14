@@ -50,6 +50,12 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .icon-box {
       width: 38px;
       height: 38px;
@@ -61,6 +67,28 @@
       justify-content: center;
       color: #ffe8f1;
       cursor: pointer;
+    }
+
+    .heart-secret-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 42, 112, 0.14);
+      border: 1px solid rgba(255, 92, 148, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .heart-secret-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 42, 112, 0.28);
     }
 
     .filter-row {
@@ -306,6 +334,29 @@
       display: flex;
       align-items: center;
       gap: 5px;
+    }
+
+    .profile-view-box {
+      display: none;
+      margin: 12px 14px 0;
+      padding: 22px 16px;
+      border-radius: 16px;
+      background: #280817;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .profile-view-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: #3b0d22;
+      border: 1px solid rgba(255, 92, 148, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff8cb3;
     }
 
     .pagination-wrap {
@@ -612,13 +663,19 @@
 <body>
   <div class="app-shell">
     <header class="top-header">
-      <button type="button" class="icon-box" onclick="openProfilePanel()" title="Menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
+      <div class="header-left-group">
+        <button type="button" class="icon-box" onclick="handleThreeMenuClick()" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="heart-secret-btn" id="secretHeartBtn" onclick="handleSecretHeartTap()" title="Heart">
+          ❤️
+        </button>
+      </div>
 
       <button type="button" class="icon-box" onclick="toggleSearchInput()" title="Search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -644,9 +701,20 @@
       <div class="live-strip" id="liveFrameStrip"></div>
     </section>
 
+    <!-- Plain Profile Tab View (No Admin / Customize Controls) -->
+    <section class="profile-view-box" id="profileTabView">
+      <div class="profile-view-avatar">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+      </div>
+      <div style="font-size:15px; font-weight:700; color:#ffffff;">Guest Profile</div>
+      <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Welcome to Heart Feed</div>
+    </section>
+
     <main class="grid-2col" id="cardsGrid"></main>
 
-    <div class="pagination-wrap">
+    <div class="pagination-wrap" id="paginationWrap">
       <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
         <span>Next ➔</span>
       </button>
@@ -672,16 +740,16 @@
     </nav>
   </div>
 
-  <!-- Profile / Customize Modal -->
+  <!-- Admin & Customize Modal (Unlocked after 5 taps on ❤️) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Profile & Customize Panel</h3>
+        <h3>Admin & Customize Panel</h3>
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
       <div id="passGateBox">
-        <label>প্রোফাইল ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
+        <label>অ্যাডমিন ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
         <input type="password" id="adminPassInput" autocomplete="off" placeholder="Enter Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
         <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock Panel</button>
         <div class="msg-box" id="gateMsg"></div>
@@ -842,6 +910,9 @@
   let lastScrollTime = 0;
   let fractionalScroll = 0;
 
+  let heartTapCount = 0;
+  let heartTapResetTimer = null;
+
   function makePlaceholder(bgHex, label, subText = "LIVE GIF") {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="820" viewBox="0 0 540 820"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14040b"/></linearGradient></defs><rect width="540" height="820" fill="url(#g)"/><text x="50%" y="36%" fill="rgba(255,255,255,0.3)" font-family="sans-serif" font-size="36" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="43%" fill="rgba(255,140,180,0.45)" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${subText}</text></svg>`;
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
@@ -912,6 +983,25 @@
     liveFrames: buildDefaultLiveFrames(),
     cards: buildDefault10Cards()
   };
+
+  function handleThreeMenuClick() {
+    // Three-line icon stays in place without opening admin panel
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleSecretHeartTap() {
+    heartTapCount++;
+    if (heartTapResetTimer) clearTimeout(heartTapResetTimer);
+    heartTapResetTimer = setTimeout(() => {
+      heartTapCount = 0;
+    }, 1800);
+
+    if (heartTapCount >= 5) {
+      heartTapCount = 0;
+      if (heartTapResetTimer) clearTimeout(heartTapResetTimer);
+      openAdminPanel();
+    }
+  }
 
   function normalizeLiveFrames() {
     let list = Array.isArray(state.liveFrames) ? state.liveFrames.slice(0, LIVE_COUNT) : [];
@@ -1035,7 +1125,6 @@
     strip.innerHTML = "";
 
     const frames = state.liveFrames;
-    // Duplicate once so slow continuous auto-scroll loops smoothly from last back to first
     frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
     frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
 
@@ -1063,7 +1152,7 @@
       }, 1600);
     };
 
-    const pixelsPerSecond = 14; // Slow, smooth motion
+    const pixelsPerSecond = 14;
 
     function step(timestamp) {
       if (!lastScrollTime) lastScrollTime = timestamp;
@@ -1186,8 +1275,17 @@
 
   function setBottomTab(tab) {
     document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+    const gridEl = document.getElementById("cardsGrid");
+    const liveSection = document.getElementById("featuredLiveSection");
+    const paginationEl = document.getElementById("paginationWrap");
+    const profileView = document.getElementById("profileTabView");
+
     if (tab === "Home") {
       document.getElementById("navHome").classList.add("active");
+      profileView.style.display = "none";
+      liveSection.style.display = "block";
+      gridEl.style.display = "grid";
+      paginationEl.style.display = "flex";
       activeCategory = "All";
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       document.getElementById("chipAll").classList.add("active");
@@ -1198,13 +1296,20 @@
         window.location.href = state.hotLink.trim();
         return;
       }
+      profileView.style.display = "none";
+      liveSection.style.display = "block";
+      gridEl.style.display = "grid";
+      paginationEl.style.display = "flex";
       activeCategory = "Hot";
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       document.getElementById("chipHot").classList.add("active");
       renderCards();
     } else if (tab === "Profile") {
       document.getElementById("navProfile").classList.add("active");
-      openProfilePanel();
+      liveSection.style.display = "none";
+      gridEl.style.display = "none";
+      paginationEl.style.display = "none";
+      profileView.style.display = "block";
     }
   }
 
@@ -1271,7 +1376,7 @@
     }
   }
 
-  function openProfilePanel() {
+  function openAdminPanel() {
     document.getElementById("adminPassInput").value = "";
     document.getElementById("gateMsg").textContent = "";
     document.getElementById("passGateBox").style.display = "block";

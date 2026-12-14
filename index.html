@@ -19,7 +19,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 78px;
+      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
@@ -31,7 +31,7 @@
       position: relative;
     }
 
-    /* Top Header with Menu, Secret Heart Trigger, Search */
+    /* Top Header with Menu, Secret Heart Trigger (5 Clicks), Search */
     .top-header {
       display: flex;
       align-items: center;
@@ -40,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(18, 8, 13, 0.92);
+      background: rgba(18, 8, 13, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -59,7 +59,7 @@
     }
 
     .heart-trigger {
-      width: 44px;
+      width: 46px;
       height: 38px;
       display: flex;
       align-items: center;
@@ -70,44 +70,46 @@
     }
 
     .heart-trigger svg {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       fill: var(--accent);
       transition: transform 0.14s ease;
     }
 
     .heart-trigger:active svg {
-      transform: scale(1.22);
+      transform: scale(1.24);
     }
 
-    /* Filter Chips Row (All, Hot, News, Future) */
+    /* Top Action Chips: All, Hot, New, New Video */
     .filter-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px 12px;
+      padding: 11px 14px 12px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
 
     .chip {
-      padding: 7px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       background: #23111a;
-      color: #d6c2cb;
+      color: #e6d3dc;
       border: 1px solid var(--border-soft);
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
     .chip.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(244, 37, 106, 0.35);
     }
 
     /* Optional Animated Top Banner Strip (Supports Images & GIFs) */
@@ -142,7 +144,7 @@
       border-radius: 99px;
     }
 
-    /* 2-Column Portrait / 9:16 Card Grid */
+    /* 2-Column 9:16 Portrait Card Grid (Up to 20 Images/GIFs) */
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -154,7 +156,7 @@
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      aspect-ratio: 9 / 14;
+      aspect-ratio: 9 / 16;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       cursor: pointer;
@@ -177,11 +179,11 @@
     .card-gradient {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.05) 35%, rgba(10, 4, 8, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.04) 38%, rgba(10, 4, 8, 0.9) 100%);
       pointer-events: none;
     }
 
-    /* Center White Play Button with Colored Triangle */
+    /* Auto Center White Play Button with Colored Triangle */
     .center-play {
       position: absolute;
       top: 50%;
@@ -194,7 +196,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
       z-index: 2;
     }
 
@@ -229,6 +231,46 @@
       display: flex;
       align-items: center;
       gap: 5px;
+    }
+
+    /* Bottom Action Buttons: Next + See More (Each with Custom Adsterra Link) */
+    .bottom-cta-wrap {
+      padding: 18px 14px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #f4256a 0%, #d81b5b 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(244, 37, 106, 0.38);
+    }
+
+    .btn-seemore {
+      background: #27131e;
+      color: #ffffff;
+      border: 1px solid rgba(244, 37, 106, 0.55);
     }
 
     /* Bottom Navigation Bar (Home, Hot, Profile) */
@@ -271,12 +313,12 @@
       fill: currentColor;
     }
 
-    /* Admin Modal */
+    /* Secret Admin Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 6, 0.92);
+      background: rgba(8, 3, 6, 0.94);
       z-index: 999;
       overflow-y: auto;
       padding: 16px 12px 48px;
@@ -388,7 +430,7 @@
 
     .item-list {
       margin-top: 10px;
-      max-height: 220px;
+      max-height: 230px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -407,8 +449,8 @@
     }
 
     .item-row img {
-      width: 36px;
-      height: 50px;
+      width: 34px;
+      height: 54px;
       object-fit: cover;
       border-radius: 5px;
       background: #26121b;
@@ -454,7 +496,7 @@
   <div class="app-shell">
     <!-- Top Header: Menu, Secret Heart (5 Clicks), Search -->
     <header class="top-header">
-      <button type="button" class="icon-box" onclick="openMenuInfo()" title="Menu">
+      <button type="button" class="icon-box" onclick="openSecretAdmin()" title="Menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="4" y1="7" x2="20" y2="7"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -477,17 +519,17 @@
       </button>
     </header>
 
-    <!-- Search Bar (Hidden until Search icon clicked) -->
+    <!-- Search Bar -->
     <div id="searchWrap" style="display:none; padding: 0 14px 8px;">
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Filter Chips -->
+    <!-- Top Buttons with Dedicated Adsterra Links: All, Hot, New, New Video -->
     <div class="filter-row">
-      <button type="button" class="chip active" data-cat="All" onclick="selectCategory('All', this)">All</button>
-      <button type="button" class="chip" data-cat="Hot" onclick="selectCategory('Hot', this)">Hot</button>
-      <button type="button" class="chip" data-cat="News" onclick="selectCategory('News', this)">News</button>
-      <button type="button" class="chip" data-cat="Future" onclick="selectCategory('Future', this)">Future</button>
+      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
+      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
+      <button type="button" class="chip" id="chipNew" onclick="handleTopBtn('New', this)">✨ New</button>
+      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
     </div>
 
     <!-- Optional Animated Top Banner (Supports Image or GIF) -->
@@ -496,16 +538,22 @@
       <div class="banner-tag" id="topBannerTag">FEATURED</div>
     </div>
 
-    <!-- 2-Column Cards Grid -->
+    <!-- 2-Column 9:16 Cards Grid (Up to 20 Images/GIFs) -->
     <main class="grid-2col" id="cardsGrid"></main>
+
+    <!-- Bottom Action Buttons: Next + See More -->
+    <div class="bottom-cta-wrap">
+      <button type="button" class="cta-btn btn-next" onclick="openCustomBtnLink('nextLink')">Next ➔</button>
+      <button type="button" class="cta-btn btn-seemore" onclick="openCustomBtnLink('seeMoreLink')">See More ▾</button>
+    </div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <div class="nav-item" id="navHome" onclick="setBottomTab('Home')">
+      <div class="nav-item active" id="navHome" onclick="setBottomTab('Home')">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
         <span>Home</span>
       </div>
-      <div class="nav-item active" id="navHot" onclick="setBottomTab('Hot')">
+      <div class="nav-item" id="navHot" onclick="setBottomTab('Hot')">
         <svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
         <span>Hot</span>
       </div>
@@ -540,25 +588,42 @@
 
       <!-- Unlocked Admin Controls -->
       <div id="adminControlsBox" style="display:none;">
-        <!-- Global Link & Color Settings -->
+        <strong style="font-size:13px; color:#ff8cb3;">৫টি বাটন ও ডিফল্ট অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
+
+        <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
+        <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
+
+        <label>১. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
+        <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
+
+        <label>২. New বাটন লিংক (ওপরের New বাটন)</label>
+        <input type="url" id="cfgNewLink" placeholder="https://adsterra-link-for-new.com" />
+
+        <label>৩. New Video বাটন লিংক (ওপরের New Video বাটন)</label>
+        <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
+
+        <label>৪. Next বাটন লিংক (নিচের Next বাটন)</label>
+        <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
+
+        <label>৫. See More বাটন লিংক (নিচের See More বাটন)</label>
+        <input type="url" id="cfgSeeMoreLink" placeholder="https://adsterra-link-for-see-more.com" />
+
         <div class="row-2">
           <div>
             <label>Play Triangle Color</label>
             <input type="color" id="cfgTriangleColor" value="#f4256a" />
           </div>
           <div>
-            <label>Default Category</label>
+            <label>Default Card Tag</label>
             <select id="cfgDefaultCat">
               <option value="Hot">Hot</option>
-              <option value="News">News</option>
-              <option value="Future">Future</option>
+              <option value="New">New</option>
+              <option value="NewVideo">New Video</option>
             </select>
           </div>
         </div>
 
-        <label>Default Redirect Link (কার্ডে ক্লিক করলে কোথায় যাবে)</label>
-        <input type="url" id="cfgDefaultLink" placeholder="https://your-link.com" />
-        <button type="button" class="btn-pink" onclick="saveGlobalSettings()">Save Global Settings</button>
+        <button type="button" class="btn-pink" onclick="saveAllLinksAndSettings()">Save All Links & Settings</button>
 
         <!-- Top Animated Banner (Image or GIF) -->
         <div class="divider">
@@ -570,25 +635,25 @@
           <button type="button" class="btn-blue" onclick="saveBannerLink()">Update Banner Link</button>
         </div>
 
-        <!-- Upload Photo, Video or Animated GIF Cards -->
+        <!-- Upload Up to 20 Images / GIFs / Videos (9:16 Cut + Auto Play Button) -->
         <div class="divider">
-          <strong style="font-size:13px; color:#ff8cb3;">Upload Image, Video or GIF Cards</strong>
-          <label>ছবি (JPG/PNG), অ্যানিমেটেড GIF অথবা ছোট ভিডিও (MP4/WebM) সিলেক্ট করুন</label>
+          <strong style="font-size:13px; color:#ff8cb3;">২০টি ইমেজ / GIF আপলোড (Auto 9:16 + Auto Play Button)</strong>
+          <label>একসাথে বা আলাদাভাবে সর্বোচ্চ ২০টি ছবি/GIF সিলেক্ট করুন</label>
           <input type="file" id="mediaUploadInput" accept="image/*,.gif,video/*" multiple onchange="handleMediaUpload(this.files)" />
 
           <div class="row-2">
             <div>
-              <label>Title</label>
-              <input type="text" id="newCardTitle" value="Card #New" />
+              <label>Card Title</label>
+              <input type="text" id="newCardTitle" value="Watch Full Video" />
             </div>
             <div>
               <label>Views</label>
-              <input type="text" id="newCardViews" value="0" />
+              <input type="text" id="newCardViews" value="145K" />
             </div>
           </div>
 
-          <label>Individual Card Link (ঐচ্ছিক)</label>
-          <input type="url" id="newCardLink" placeholder="Leave empty to use default link" />
+          <label>Individual Card Link (খালি রাখলে Default Link কাজ করবে)</label>
+          <input type="url" id="newCardLink" placeholder="Optional custom link for this card" />
 
           <div class="item-list" id="adminCardList"></div>
         </div>
@@ -608,8 +673,9 @@
   </div>
 
 <script>
-  const DATA_KEY = "heart_feed_portal_v1";
+  const DATA_KEY = "heart_feed_portal_v2";
   const AUTH_KEY = "heart_feed_admin_pass";
+  const MAX_CARDS = 20;
 
   let heartClickCount = 0;
   let heartClickTimer = null;
@@ -618,21 +684,26 @@
   let state = {
     triangleColor: "#f4256a",
     defaultLink: "https://example.com",
+    hotLink: "",
+    newLink: "",
+    newVideoLink: "",
+    nextLink: "",
+    seeMoreLink: "",
     banner: {
       img: "",
       link: "",
       label: "FEATURED"
     },
     cards: [
-      { id: 1, title: "Card #1", views: "0", cat: "Hot", link: "", type: "image", src: makePlaceholder("#4b4f56", "Card #1") },
-      { id: 2, title: "Card #4", views: "0", cat: "Hot", link: "", type: "image", src: makePlaceholder("#c89d8c", "Card #4") },
-      { id: 3, title: "Card #7", views: "0", cat: "News", link: "", type: "image", src: makePlaceholder("#6b4c3b", "Card #7") },
-      { id: 4, title: "Card #10", views: "0", cat: "Future", link: "", type: "image", src: makePlaceholder("#d49b1a", "Card #10") }
+      { id: 1, title: "Card #1", views: "120K", cat: "Hot", link: "", type: "image", src: makePlaceholder("#4b4f56", "Card #1") },
+      { id: 2, title: "Card #2", views: "98K", cat: "New", link: "", type: "image", src: makePlaceholder("#c89d8c", "Card #2") },
+      { id: 3, title: "Card #3", views: "210K", cat: "NewVideo", link: "", type: "image", src: makePlaceholder("#6b4c3b", "Card #3") },
+      { id: 4, title: "Card #4", views: "175K", cat: "Hot", link: "", type: "image", src: makePlaceholder("#d49b1a", "Card #4") }
     ]
   };
 
   function makePlaceholder(bgHex, label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="840" viewBox="0 0 540 840"><rect width="540" height="840" fill="${bgHex}"/><text x="50%" y="22%" fill="rgba(255,255,255,0.22)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><rect width="540" height="960" fill="${bgHex}"/><text x="50%" y="22%" fill="rgba(255,255,255,0.24)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
@@ -642,7 +713,7 @@
         const raw = window.location.hash.slice(6);
         const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (parsed && Array.isArray(parsed.cards)) {
-          state = parsed;
+          state = Object.assign(state, parsed);
           return;
         }
       } catch (e) {}
@@ -652,7 +723,7 @@
       try {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.cards)) {
-          state = parsed;
+          state = Object.assign(state, parsed);
         }
       } catch (e) {}
     }
@@ -662,15 +733,38 @@
     try {
       localStorage.setItem(DATA_KEY, JSON.stringify(state));
     } catch (e) {
-      setAdminMsg("Storage limit reached: remove some large files.");
+      setAdminMsg("Browser storage limit reached: remove some large files.");
     }
   }
 
-  function selectCategory(cat, el) {
-    activeCategory = cat;
+  // Handle Top Buttons: All, Hot, New, New Video
+  function handleTopBtn(type, el) {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
+
+    if (type === "Hot" && state.hotLink && state.hotLink.trim()) {
+      window.location.href = state.hotLink.trim();
+      return;
+    }
+    if (type === "New" && state.newLink && state.newLink.trim()) {
+      window.location.href = state.newLink.trim();
+      return;
+    }
+    if (type === "NewVideo" && state.newVideoLink && state.newVideoLink.trim()) {
+      window.location.href = state.newVideoLink.trim();
+      return;
+    }
+
+    activeCategory = type;
     renderCards();
+  }
+
+  // Handle Bottom Next & See More Buttons
+  function openCustomBtnLink(key) {
+    const target = (state[key] && state[key].trim()) || state.defaultLink;
+    if (target) {
+      window.location.href = target;
+    }
   }
 
   function setBottomTab(tab) {
@@ -678,12 +772,18 @@
     if (tab === "Home") {
       document.getElementById("navHome").classList.add("active");
       activeCategory = "All";
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "All"));
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      document.getElementById("chipAll").classList.add("active");
       renderCards();
     } else if (tab === "Hot") {
       document.getElementById("navHot").classList.add("active");
+      if (state.hotLink && state.hotLink.trim()) {
+        window.location.href = state.hotLink.trim();
+        return;
+      }
       activeCategory = "Hot";
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "Hot"));
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      document.getElementById("chipHot").classList.add("active");
       renderCards();
     } else if (tab === "Profile") {
       document.getElementById("navProfile").classList.add("active");
@@ -696,10 +796,6 @@
     const isHidden = wrap.style.display === "none";
     wrap.style.display = isHidden ? "block" : "none";
     if (isHidden) document.getElementById("searchInput").focus();
-  }
-
-  function openMenuInfo() {
-    openSecretAdmin();
   }
 
   function renderBanner() {
@@ -725,7 +821,7 @@
     const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     grid.innerHTML = "";
 
-    const filtered = state.cards.filter((c) => {
+    const filtered = state.cards.slice(0, MAX_CARDS).filter((c) => {
       const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
       const textMatch = !query || (c.title || "").toLowerCase().includes(query);
       return catMatch && textMatch;
@@ -814,18 +910,28 @@
   }
 
   function syncPanelInputs() {
-    document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
+    document.getElementById("cfgHotLink").value = state.hotLink || "";
+    document.getElementById("cfgNewLink").value = state.newLink || "";
+    document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
+    document.getElementById("cfgNextLink").value = state.nextLink || "";
+    document.getElementById("cfgSeeMoreLink").value = state.seeMoreLink || "";
+    document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
     renderAdminCardList();
   }
 
-  function saveGlobalSettings() {
-    state.triangleColor = document.getElementById("cfgTriangleColor").value;
+  function saveAllLinksAndSettings() {
     state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
+    state.hotLink = document.getElementById("cfgHotLink").value.trim();
+    state.newLink = document.getElementById("cfgNewLink").value.trim();
+    state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
+    state.nextLink = document.getElementById("cfgNextLink").value.trim();
+    state.seeMoreLink = document.getElementById("cfgSeeMoreLink").value.trim();
+    state.triangleColor = document.getElementById("cfgTriangleColor").value;
     saveState();
     renderCards();
-    setAdminMsg("গ্লোবাল সেটিংস সেভ হয়েছে!");
+    setAdminMsg("সব বাটনের অ্যাডস্টেরা লিংক ও সেটিংস সেভ হয়েছে!");
   }
 
   function handleBannerUpload(file) {
@@ -847,38 +953,86 @@
     setAdminMsg("ব্যানার লিংক সেভ হয়েছে!");
   }
 
+  // Upload Up to 20 Images / GIFs / Videos with Crisp 9:16 Auto-Crop for Static Images
+  function processCardFile(file, cb) {
+    const isVideo = file.type.startsWith("video/");
+    const isGif = file.type === "image/gif" || file.name.toLowerCase().endsWith(".gif");
+    const reader = new FileReader();
+
+    reader.onload = (ev) => {
+      if (isVideo) {
+        cb({ type: "video", src: ev.target.result });
+        return;
+      }
+      if (isGif) {
+        cb({ type: "image", src: ev.target.result });
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const targetW = 540;
+        const targetH = 960; // Strict 9:16 ratio
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        const srcRatio = img.width / img.height;
+        const dstRatio = targetW / targetH;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (srcRatio > dstRatio) {
+          sw = img.height * dstRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / dstRatio;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+        cb({ type: "image", src: canvas.toDataURL("image/jpeg", 0.88) });
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
   function handleMediaUpload(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
 
+    const remaining = MAX_CARDS - state.cards.length;
+    if (remaining <= 0) {
+      setAdminMsg("সর্বোচ্চ ২০টি ইমেজ পূর্ণ হয়ে গেছে! নতুন দিতে আগেরটি ডিলিট করুন।");
+      return;
+    }
+
+    const batch = files.slice(0, remaining);
     const baseTitle = document.getElementById("newCardTitle").value.trim() || "Card";
-    const baseViews = document.getElementById("newCardViews").value.trim() || "0";
+    const baseViews = document.getElementById("newCardViews").value.trim() || "120K";
     const baseCat = document.getElementById("cfgDefaultCat").value || "Hot";
     const baseLink = document.getElementById("newCardLink").value.trim();
 
     let done = 0;
-    files.forEach((file, idx) => {
-      const isVideo = file.type.startsWith("video/");
-      const reader = new FileReader();
-      reader.onload = (ev) => {
+    batch.forEach((file, idx) => {
+      processCardFile(file, (mediaObj) => {
         state.cards.unshift({
           id: Date.now() + Math.random(),
-          title: files.length > 1 ? `${baseTitle} #${idx + 1}` : baseTitle,
+          title: batch.length > 1 ? `${baseTitle} #${idx + 1}` : baseTitle,
           views: baseViews,
           cat: baseCat,
           link: baseLink,
-          type: isVideo ? "video" : "image",
-          src: ev.target.result
+          type: mediaObj.type,
+          src: mediaObj.src
         });
         done++;
-        if (done === files.length) {
+        if (done === batch.length) {
           saveState();
           renderCards();
           renderAdminCardList();
-          setAdminMsg(`${done}টি মিডিয়া কার্ড যুক্ত হয়েছে!`);
+          setAdminMsg(`${done}টি মিডিয়া কার্ড যুক্ত হয়েছে (মোট: ${state.cards.length}/20)`);
         }
-      };
-      reader.readAsDataURL(file);
+      });
     });
   }
 
@@ -892,7 +1046,7 @@
       row.innerHTML = `
         <img src="${thumb}" alt="item" />
         <div class="item-meta">
-          <div style="font-weight:700;">${escapeHtml(c.title)}</div>
+          <div style="font-weight:700;">#${idx + 1} ${escapeHtml(c.title)}</div>
           <div style="color:#b89aa8;">${escapeHtml(c.cat)} • ${escapeHtml(c.views)} views</div>
         </div>
         <button type="button" class="mini-btn" style="background:#2563eb;" onclick="editCard(${idx})">Edit</button>
@@ -909,9 +1063,9 @@
     if (t !== null) c.title = t;
     const v = prompt("Views Count:", c.views);
     if (v !== null) c.views = v;
-    const cat = prompt("Category (Hot / News / Future):", c.cat || "Hot");
-    if (cat !== null && ["Hot", "News", "Future"].includes(cat)) c.cat = cat;
-    const lk = prompt("Card Redirect Link (empty = default link):", c.link || "");
+    const cat = prompt("Tag (Hot / New / NewVideo):", c.cat || "Hot");
+    if (cat !== null && ["Hot", "New", "NewVideo"].includes(cat)) c.cat = cat;
+    const lk = prompt("Card Adsterra Link (empty = default link):", c.link || "");
     if (lk !== null) c.link = lk.trim();
 
     saveState();

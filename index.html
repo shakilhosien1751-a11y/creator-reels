@@ -80,7 +80,7 @@
       transform: scale(1.24);
     }
 
-    /* Top Action Chips: All, Hot, New, New Video */
+    /* Top Action Chips: All, Hot, New, New Video, Hot Girls */
     .filter-row {
       display: flex;
       align-items: center;
@@ -233,12 +233,12 @@
       gap: 5px;
     }
 
-    /* Pagination-Style Next Bar (1 2 3 4 ... Next -> All open Adsterra Link) */
+    /* Pagination-Style Next Bar on Left Side: [ Next 2/20 ➔ ]  1  2  3  4 */
     .pagination-wrap {
       padding: 20px 14px 16px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 7px;
       flex-wrap: wrap;
     }
@@ -272,7 +272,7 @@
 
     .next-main-btn {
       height: 40px;
-      padding: 0 18px;
+      padding: 0 16px;
       border-radius: 11px;
       border: none;
       background: linear-gradient(135deg, #f4256a 0%, #d81b5b 100%);
@@ -554,12 +554,13 @@
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Buttons with Dedicated Adsterra Links: All, Hot, New, New Video -->
+    <!-- Top Buttons: All (clean label), Hot, New, New Video, Hot Girls -->
     <div class="filter-row">
-      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All (20)</button>
+      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
       <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
       <button type="button" class="chip" id="chipNew" onclick="handleTopBtn('New', this)">✨ New</button>
       <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">▶ New Video</button>
+      <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">💃 Hot Girls</button>
     </div>
 
     <!-- Optional Animated Top Banner (Supports Image or GIF) -->
@@ -571,16 +572,16 @@
     <!-- 2-Column 9:16 Cards Grid (Displays All 20 Images/GIFs on First Screen Feed) -->
     <main class="grid-2col" id="cardsGrid"></main>
 
-    <!-- Pagination-Style Next Bar: 1  2  3  4  [ Next ➔ ] (Opens Adsterra Link) -->
+    <!-- Pagination-Style Next Bar on Left Side: [ Next 2/20 ➔ ]  1  2  3  4 -->
     <div class="pagination-wrap">
-      <button type="button" class="page-pill active-num" onclick="openNextAdsterra()">1</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">2</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">3</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">4</button>
       <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
         <span>Next</span>
         <span class="next-icon-badge">2/20 ➔</span>
       </button>
+      <button type="button" class="page-pill active-num" onclick="openNextAdsterra()">1</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">2</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">3</button>
+      <button type="button" class="page-pill" onclick="openNextAdsterra()">4</button>
     </div>
 
     <!-- Bottom Navigation -->
@@ -638,7 +639,10 @@
         <label>৩. New Video বাটন লিংক (ওপরের New Video বাটন)</label>
         <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
 
-        <label>৪. Next ও পেজ নম্বর (1 2 3 4 Next) বাটন লিংক</label>
+        <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
+        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
+
+        <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
         <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
 
         <div class="row-2">
@@ -652,6 +656,7 @@
               <option value="Hot">Hot</option>
               <option value="New">New</option>
               <option value="NewVideo">New Video</option>
+              <option value="HotGirls">Hot Girls</option>
             </select>
           </div>
         </div>
@@ -727,7 +732,7 @@
 
   function buildDefault20Cards() {
     const palette = ["#3b3f46", "#8c5e58", "#5b4238", "#9c721c", "#2d3b4e", "#6d3b52", "#3e5446", "#7a4436", "#4b3b63", "#85523b"];
-    const tags = ["Hot", "New", "NewVideo"];
+    const tags = ["Hot", "New", "NewVideo", "HotGirls"];
     const arr = [];
     for (let i = 1; i <= 20; i++) {
       arr.push({
@@ -749,6 +754,7 @@
     hotLink: "",
     newLink: "",
     newVideoLink: "",
+    hotGirlsLink: "",
     nextLink: "",
     banner: {
       img: "",
@@ -758,7 +764,6 @@
     cards: buildDefault20Cards()
   };
 
-  // IndexedDB helpers so all 20 high-quality images & GIFs save reliably without 5MB localStorage limit
   function openDatabase() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, 1);
@@ -811,7 +816,7 @@
     }
   }
 
-  // Handle Top Buttons: All, Hot, New, New Video
+  // Handle Top Buttons: All, Hot, New, New Video, Hot Girls
   function handleTopBtn(type, el) {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
@@ -828,12 +833,16 @@
       window.location.href = state.newVideoLink.trim();
       return;
     }
+    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
+      window.location.href = state.hotGirlsLink.trim();
+      return;
+    }
 
     activeCategory = type;
     renderCards();
   }
 
-  // Next & Page Number Buttons (1 2 3 4 Next -> Opens Adsterra Link directly)
+  // Next & Page Number Buttons -> Opens Adsterra Link directly
   function openNextAdsterra() {
     const target = (state.nextLink && state.nextLink.trim()) || state.defaultLink;
     if (target) {
@@ -896,7 +905,7 @@
     grid.innerHTML = "";
 
     const visibleList = state.cards.slice(0, MAX_CARDS);
-    document.getElementById("chipAll").textContent = `All (${visibleList.length})`;
+    document.getElementById("chipAll").textContent = "All";
 
     const filtered = visibleList.filter((c) => {
       const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
@@ -991,6 +1000,7 @@
     document.getElementById("cfgHotLink").value = state.hotLink || "";
     document.getElementById("cfgNewLink").value = state.newLink || "";
     document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
+    document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
     document.getElementById("cfgNextLink").value = state.nextLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
@@ -1002,6 +1012,7 @@
     state.hotLink = document.getElementById("cfgHotLink").value.trim();
     state.newLink = document.getElementById("cfgNewLink").value.trim();
     state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
+    state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
     state.nextLink = document.getElementById("cfgNextLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
     await saveState();
@@ -1028,7 +1039,6 @@
     setAdminMsg("ব্যানার লিংক সেভ হয়েছে!");
   }
 
-  // Sharp 9:16 Auto-Crop for Static Images, Native Animation Preserved for GIFs
   function processCardFile(file, cb) {
     const isVideo = file.type.startsWith("video/");
     const isGif = file.type === "image/gif" || file.name.toLowerCase().endsWith(".gif");
@@ -1072,12 +1082,10 @@
     reader.readAsDataURL(file);
   }
 
-  // Batch Upload up to 20 Images / GIFs at Once
   function handleMediaUpload(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
 
-    // If default placeholder cards are still sitting there, replace them automatically when uploading new batch
     const hasOnlyPlaceholders = state.cards.every((c) => String(c.src || "").startsWith("data:image/svg+xml"));
     if (hasOnlyPlaceholders) {
       state.cards = [];
@@ -1157,8 +1165,8 @@
     if (t !== null) c.title = t;
     const v = prompt("Views Count:", c.views);
     if (v !== null) c.views = v;
-    const cat = prompt("Tag (Hot / New / NewVideo):", c.cat || "Hot");
-    if (cat !== null && ["Hot", "New", "NewVideo"].includes(cat)) c.cat = cat;
+    const cat = prompt("Tag (Hot / New / NewVideo / HotGirls):", c.cat || "Hot");
+    if (cat !== null && ["Hot", "New", "NewVideo", "HotGirls"].includes(cat)) c.cat = cat;
     const lk = prompt("Card Adsterra Link (empty = default link):", c.link || "");
     if (lk !== null) c.link = lk.trim();
 

@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Rosh - Reduce! | scandales.lovable.app</title>
+  <title>Rosh - Reduce!</title>
   <style>
     :root {
       --bg-main: #090609;
       --bg-surface: #140c13;
       --bg-card: #1b1019;
-      --bg-card-hover: #241522;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(244, 63, 122, 0.35);
+      --border-accent: rgba(255, 46, 116, 0.35);
       --text-primary: #ffffff;
       --text-secondary: #b8a8b5;
       --text-muted: #7c6b79;
       --accent: #ff2e74;
-      --accent-soft: rgba(255, 46, 116, 0.16);
-      --live-red: #ff1e56;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-pill: 999px;
@@ -40,19 +37,17 @@
       min-height: 100vh;
     }
 
-    /* Mobile Frame */
     .mobile-app {
       width: 100%;
       max-width: 430px;
       min-height: 100vh;
       background: radial-gradient(circle at top center, #260d1d 0%, var(--bg-main) 42%);
       position: relative;
-      padding-bottom: calc(var(--nav-height) + 28px);
+      padding-bottom: calc(var(--nav-height) + 24px);
       border-left: 1px solid var(--border-subtle);
       border-right: 1px solid var(--border-subtle);
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -61,7 +56,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(9, 6, 9, 0.85);
+      background: rgba(9, 6, 9, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -77,266 +72,20 @@
       place-items: center;
       cursor: pointer;
       font-size: 16px;
-      transition: 0.2s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.94);
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.3px;
+      justify-content: center;
       color: var(--accent);
-    }
-
-    .domain-pill {
-      font-size: 10px;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      max-width: 125px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Sections */
-    .section {
-      padding: 18px 16px 6px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .section-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ff2e74, #9b1c55);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      box-shadow: 0 6px 18px rgba(255, 46, 116, 0.28);
-    }
-
-    .section-title {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      user-select: none;
     }
 
-    .badge-hot {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: #ff6b9d;
-      border: 1px solid var(--border-accent);
-    }
-
-    .badge-count {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .section-subtitle {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-      padding-left: 44px;
-    }
-
-    /* Featured Horizontal Carousel */
-    .featured-carousel {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-
-    .featured-carousel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .featured-card {
-      flex: 0 0 46%;
-      scroll-snap-align: start;
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 3 / 4.5;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .featured-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(7, 4, 7, 0.94) 0%,
-        rgba(7, 4, 7, 0.28) 48%,
-        rgba(7, 4, 7, 0.12) 100%
-      );
-      pointer-events: none;
-    }
-
-    .live-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--live-red);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 12px rgba(255, 30, 86, 0.45);
-    }
-
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fff;
-      animation: pulse 1.3s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .card-overlay-info {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      z-index: 2;
-    }
-
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .view-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #e6dce4;
-    }
-
-    .action-chip-btn {
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 4px 9px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #fff;
-      background: var(--accent);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Search & Filter Controls */
-    .search-box {
-      position: relative;
-      margin-bottom: 10px;
-    }
-
-    .search-box input {
-      width: 100%;
-      height: 44px;
-      padding: 0 14px 0 40px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .sort-select {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      outline: none;
+    .section {
+      padding: 12px 16px 8px;
     }
 
     .category-pills {
@@ -352,12 +101,12 @@
     }
 
     .cat-pill {
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -369,7 +118,31 @@
       color: #fff;
     }
 
-    /* 2-Column Discover Grid */
+    .search-drawer {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .search-drawer.open {
+      display: block;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
     .discover-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -380,7 +153,7 @@
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      aspect-ratio: 3 / 4.3;
+      aspect-ratio: 3 / 4.4;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
@@ -393,26 +166,71 @@
       display: block;
     }
 
-    .center-play-btn {
+    .card-gradient {
       position: absolute;
-      top: 44%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      color: #fff;
-      z-index: 2;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(7, 4, 7, 0.92) 0%,
+        rgba(7, 4, 7, 0.2) 50%,
+        rgba(7, 4, 7, 0.08) 100%
+      );
       pointer-events: none;
     }
 
-    /* Bottom Navigation */
+    .center-play-btn {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .center-play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 3px;
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent #ff1e56;
+    }
+
+    .card-overlay-info {
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 11px;
+      z-index: 2;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .view-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d6c8d3;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -421,7 +239,7 @@
       width: 100%;
       max-width: 430px;
       height: var(--nav-height);
-      background: rgba(13, 8, 13, 0.94);
+      background: rgba(12, 7, 12, 0.95);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-subtle);
       display: grid;
@@ -447,11 +265,10 @@
       color: var(--accent);
     }
 
-    /* Admin Drawer / Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
       z-index: 60;
       display: none;
@@ -501,7 +318,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .field-label {
@@ -575,55 +392,15 @@
 </head>
 <body>
   <div class="mobile-app">
-    <!-- Top Header -->
     <header class="topbar">
-      <button class="icon-btn" id="openAdminTop" title="Admin Panel">☰</button>
-      <div class="brand-logo">
-        <span>♥</span>
-        <span>Rosh</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <span class="domain-pill" title="scandales.lovable.app">scandales.lovable.app</span>
-        <button class="icon-btn" id="quickSearchBtn" title="Search">🔍</button>
-      </div>
+      <button class="icon-btn" id="menuTrigger" aria-label="Menu">☰</button>
+      <div class="brand-logo" id="brandTapZone" title="Tap">♥</div>
+      <button class="icon-btn" id="searchToggleBtn" aria-label="Search">🔍</button>
     </header>
 
-    <!-- Featured Section -->
-    <section class="section" id="featuredSection">
-      <div class="section-header">
-        <div class="section-title-group">
-          <div class="section-icon">🔥</div>
-          <h2 class="section-title">Featured</h2>
-          <span class="badge-hot">✦ HOT</span>
-        </div>
-      </div>
-      <p class="section-subtitle">Today's trending picks curated for you</p>
-      <div class="featured-carousel" id="featuredCarousel"></div>
-    </section>
-
-    <!-- Discover Section -->
-    <section class="section" id="discoverSection">
-      <div class="section-header">
-        <div class="section-title-group">
-          <div class="section-icon" style="background: linear-gradient(135deg, #ff2e74, #d946ef);">📈</div>
-          <h2 class="section-title">Discover</h2>
-          <span class="badge-count" id="totalCountBadge">⊞ ALL</span>
-        </div>
-      </div>
-      <p class="section-subtitle">Explore all content</p>
-
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search videos..." />
-      </div>
-
-      <div class="filter-row">
-        <select class="sort-select" id="sortSelect">
-          <option value="default">Most...</option>
-          <option value="views-desc">Highest Views</option>
-          <option value="views-asc">Lowest Views</option>
-          <option value="title-asc">Title (A-Z)</option>
-        </select>
+    <section class="section">
+      <div class="search-drawer" id="searchDrawer">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search..." />
       </div>
 
       <div class="category-pills" id="categoryPills">
@@ -636,7 +413,6 @@
       <div class="discover-grid" id="discoverGrid"></div>
     </section>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="navHome">
         <span>🏠</span>
@@ -646,26 +422,38 @@
         <span>🔥</span>
         <span>Trending</span>
       </button>
-      <button class="nav-item" id="navAdmin">
+      <button class="nav-item" id="navProfile">
         <span>👤</span>
-        <span>Admin</span>
+        <span>Profile</span>
       </button>
     </nav>
   </div>
 
-  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="admin-panel" style="max-height: 52vh;">
+      <div class="admin-header">
+        <h2>🔐 Owner Access</h2>
+        <button class="btn-secondary" id="closePinBtn">✕</button>
+      </div>
+      <label class="field-label">PIN</label>
+      <input class="admin-input" type="password" id="adminPinInput" placeholder="Enter PIN..." maxlength="12" />
+      <button class="btn-primary" id="verifyPinBtn" style="width:100%;">Unlock</button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="adminModal">
     <div class="admin-panel">
       <div class="admin-header">
-        <h2>⚙️ Admin Panel</h2>
-        <button class="btn-secondary" id="closeAdminBtn">✕ Close</button>
+        <h2>⚙️ Manage Cards</h2>
+        <button class="btn-secondary" id="closeAdminBtn">✕</button>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <button class="btn-primary" id="addItemBtn">+ New Card</button>
-        <button class="btn-secondary" id="zeroAllViewsBtn">Reset All Views to 0</button>
+        <button class="btn-primary" id="addItemBtn">+ Add Card</button>
+        <button class="btn-secondary" id="zeroAllViewsBtn">Views = 0</button>
+        <button class="btn-secondary" id="changePinBtn">Change PIN</button>
+        <button class="btn-secondary" id="lockAdminBtn">Lock</button>
         <button class="btn-secondary" id="exportJsonBtn">Export JSON</button>
-        <button class="btn-secondary" id="resetDefaultBtn">Default Data</button>
       </div>
 
       <div id="adminItemsList"></div>
@@ -675,147 +463,93 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const STORAGE_KEY = "rosh_scandales_lovable_data_v1";
+    const STORAGE_KEY = "rosh_hosting_cards_v1";
+    const PIN_STORAGE_KEY = "rosh_hosting_pin_v1";
+    const DEFAULT_PIN = "1234";
+    let isUnlocked = false;
+    let activeCategory = "All";
+    let searchQuery = "";
 
     const DEFAULT_ITEMS = [
       {
         id: "1",
-        title: "Shy to dance outside, but I...",
+        title: "▶ Watch me",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/1",
-        section: "featured",
         category: "Hot",
+        link: "https://scandales.lovable.app/1",
         thumbnail: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "2",
-        title: "Viral",
+        title: "Shy to dance outside, but I don...",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/2",
-        section: "featured",
         category: "Hot",
+        link: "https://scandales.lovable.app/2",
         thumbnail: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "3",
-        title: "Lost In Your Eyes ✨❤️",
+        title: "TikTok",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/3",
-        section: "featured",
         category: "Popular",
+        link: "https://scandales.lovable.app/3",
         thumbnail: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "4",
-        title: "Mere nasib hain ki nahi 💋",
+        title: "outfit cowok berwarna 🔥🌹...",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/4",
-        section: "featured",
-        category: "New",
+        category: "Hot",
+        link: "https://scandales.lovable.app/4",
         thumbnail: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "5",
-        title: "outfit cowok berwarna 🍁🔥...",
+        title: "__#viral__",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/5",
-        section: "featured",
-        category: "Hot",
+        category: "New",
+        link: "https://scandales.lovable.app/5",
         thumbnail: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "6",
-        title: "You Make My Heart Melt 😍🔥",
+        title: "Mere nasib hain ki nahi 💋",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/6",
-        section: "featured",
         category: "Popular",
+        link: "https://scandales.lovable.app/6",
         thumbnail: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "7",
-        title: "▶ Watch me",
+        title: "Viral",
         views: 0,
-        buttonLabel: "WATCH",
-        buttonColor: "#ff2e74",
-        link: "https://scandales.lovable.app/watch/7",
-        section: "discover",
         category: "Hot",
+        link: "https://scandales.lovable.app/7",
         thumbnail: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "8",
-        title: "Shy to dance outside, but I don't...",
+        title: "Dance 💋💋",
         views: 0,
-        buttonLabel: "PLAY",
-        buttonColor: "#e11d48",
-        link: "https://scandales.lovable.app/watch/8",
-        section: "discover",
         category: "New",
+        link: "https://scandales.lovable.app/8",
         thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "9",
-        title: "TikTok",
-        views: 0,
-        buttonLabel: "OPEN",
-        buttonColor: "#db2777",
-        link: "https://scandales.lovable.app/watch/9",
-        section: "discover",
-        category: "Popular",
-        thumbnail: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "10",
-        title: "outfit cowok berwarna 🍁🔥...",
-        views: 0,
-        buttonLabel: "JOIN",
-        buttonColor: "#ff2e74",
-        link: "https://scandales.lovable.app/watch/10",
-        section: "discover",
-        category: "Hot",
-        thumbnail: "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe7?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "11",
-        title: "Moody✨💫✨ 🖤",
-        views: 0,
-        buttonLabel: "WATCH",
-        buttonColor: "#9333ea",
-        link: "https://scandales.lovable.app/watch/11",
-        section: "discover",
-        category: "New",
-        thumbnail: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "12",
-        title: "Just You And Me 🌙 💕",
-        views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/watch/12",
-        section: "discover",
-        category: "Popular",
-        thumbnail: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
     let items = loadItems();
-    let activeCategory = "All";
-    let searchQuery = "";
-    let sortMode = "default";
+
+    function getPin() {
+      try {
+        return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+      } catch (e) {
+        return DEFAULT_PIN;
+      }
+    }
+
+    function setPin(p) {
+      localStorage.setItem(PIN_STORAGE_KEY, p);
+    }
 
     function loadItems() {
       try {
@@ -836,7 +570,7 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         el.style.display = "none";
-      }, 2200);
+      }, 1800);
     }
 
     function formatViews(num) {
@@ -845,166 +579,6 @@
       if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
       return String(n);
     }
-
-    function openItemLink(item) {
-      if (!item.link) {
-        showToast("এই আইটেমের কোনো লিংক সেট করা নেই");
-        return;
-      }
-      window.open(item.link, "_blank", "noopener,noreferrer");
-    }
-
-    function renderApp() {
-      const featuredCarousel = document.getElementById("featuredCarousel");
-      const discoverGrid = document.getElementById("discoverGrid");
-      const totalBadge = document.getElementById("totalCountBadge");
-
-      const featuredItems = items.filter((i) => i.section === "featured");
-      featuredCarousel.innerHTML = featuredItems
-        .map(
-          (item) => `
-          <div class="featured-card" onclick="handleCardClick('${item.id}')">
-            <img src="${item.thumbnail}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <div class="card-gradient"></div>
-            <span class="live-pill" style="background:${item.buttonColor || '#ff1e56'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
-              <span class="live-dot"></span>
-              ${escapeHtml(item.buttonLabel || "LIVE")}
-            </span>
-            <div class="card-overlay-info">
-              <div class="card-title">${escapeHtml(item.title)}</div>
-              <div class="card-meta-row">
-                <span class="view-badge">👁 <span>${formatViews(item.views)}</span></span>
-                <button class="action-chip-btn" style="background:${item.buttonColor || '#ff2e74'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
-                  ${escapeHtml(item.buttonLabel || "GO")}
-                </button>
-              </div>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      let filtered = items.filter((item) => {
-        const matchesCat = activeCategory === "All" || item.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          (item.category || "").toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      if (sortMode === "views-desc") {
-        filtered.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
-      } else if (sortMode === "views-asc") {
-        filtered.sort((a, b) => (Number(a.views) || 0) - (Number(b.views) || 0));
-      } else if (sortMode === "title-asc") {
-        filtered.sort((a, b) => a.title.localeCompare(b.title));
-      }
-
-      totalBadge.textContent = `⊞ ${activeCategory.toUpperCase()} (${filtered.length})`;
-
-      discoverGrid.innerHTML = filtered
-        .map(
-          (item) => `
-          <div class="grid-card" onclick="handleCardClick('${item.id}')">
-            <img src="${item.thumbnail}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <div class="card-gradient"></div>
-            <div class="center-play-btn">▶</div>
-            <div class="card-overlay-info">
-              <div class="card-title">${escapeHtml(item.title)}</div>
-              <div class="card-meta-row">
-                <span class="view-badge">👁 <span>${formatViews(item.views)}</span></span>
-                <button class="action-chip-btn" style="background:${item.buttonColor || '#ff2e74'}" onclick="event.stopPropagation(); handleButtonClick('${item.id}')">
-                  ${escapeHtml(item.buttonLabel || "WATCH")}
-                </button>
-              </div>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    window.handleCardClick = function (id) {
-      const item = items.find((i) => i.id === id);
-      if (!item) return;
-      openItemLink(item);
-    };
-
-    window.handleButtonClick = function (id) {
-      const item = items.find((i) => i.id === id);
-      if (!item) return;
-      openItemLink(item);
-    };
-
-    function renderAdminList() {
-      const container = document.getElementById("adminItemsList");
-      container.innerHTML = items
-        .map(
-          (item, idx) => `
-          <div class="admin-card-editor">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px;">#${idx + 1} — ${escapeHtml(item.title)}</strong>
-              <button class="btn-danger" onclick="deleteAdminItem('${item.id}')">Delete</button>
-            </div>
-
-            <label class="field-label">Title</label>
-            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="updateField('${item.id}', 'title', this.value)" />
-
-            <div class="admin-grid-2">
-              <div>
-                <label class="field-label">Custom Views (0 বা যেকোনো সংখ্যা)</label>
-                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="updateField('${item.id}', 'views', Number(this.value))" />
-              </div>
-              <div>
-                <label class="field-label">Button Text</label>
-                <input class="admin-input" type="text" value="${escapeAttr(item.buttonLabel || 'LIVE')}" onchange="updateField('${item.id}', 'buttonLabel', this.value)" />
-              </div>
-            </div>
-
-            <div class="admin-grid-2">
-              <div>
-                <label class="field-label">Button Color</label>
-                <input class="admin-input" type="color" value="${item.buttonColor || '#ff1e56'}" onchange="updateField('${item.id}', 'buttonColor', this.value)" />
-              </div>
-              <div>
-                <label class="field-label">Section & Category</label>
-                <select class="admin-select" onchange="updateField('${item.id}', 'category', this.value)">
-                  <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
-                  <option value="Popular" ${item.category === "Popular" ? "selected" : ""}>Popular</option>
-                  <option value="New" ${item.category === "New" ? "selected" : ""}>New</option>
-                </select>
-              </div>
-            </div>
-
-            <label class="field-label">Separate Link (প্রতিটি কার্ড/বাটনের আলাদা লিংক)</label>
-            <input class="admin-input" type="url" placeholder="https://..." value="${escapeAttr(item.link || '')}" onchange="updateField('${item.id}', 'link', this.value)" />
-
-            <label class="field-label">Thumbnail Image URL</label>
-            <input class="admin-input" type="url" placeholder="https://..." value="${escapeAttr(item.thumbnail || '')}" onchange="updateField('${item.id}', 'thumbnail', this.value)" />
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    window.updateField = function (id, key, val) {
-      const target = items.find((i) => i.id === id);
-      if (!target) return;
-      target[key] = val;
-      saveItems();
-      renderApp();
-      showToast("আপডেট সেভ হয়েছে");
-    };
-
-    window.deleteAdminItem = function (id) {
-      items = items.filter((i) => i.id !== id);
-      saveItems();
-      renderApp();
-      renderAdminList();
-      showToast("কার্ড ডিলিট করা হয়েছে");
-    };
 
     function escapeHtml(str = "") {
       return String(str)
@@ -1018,48 +592,190 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    // Events
+    function renderGrid() {
+      const grid = document.getElementById("discoverGrid");
+      const filtered = items.filter((item) => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || item.title.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="grid-card" onclick="openCardLink('${item.id}')">
+            <img src="${item.thumbnail}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <div class="card-gradient"></div>
+            <div class="center-play-btn">
+              <div class="center-play-triangle"></div>
+            </div>
+            <div class="card-overlay-info">
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              <div class="view-row">
+                <span>👁</span>
+                <span>${formatViews(item.views)}</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.openCardLink = function (id) {
+      const item = items.find((i) => i.id === id);
+      if (!item || !item.link) return;
+      window.open(item.link, "_blank", "noopener,noreferrer");
+    };
+
+    function renderAdminList() {
+      const box = document.getElementById("adminItemsList");
+      box.innerHTML = items
+        .map(
+          (item, i) => `
+          <div class="admin-card-editor">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px;">#${i + 1} — ${escapeHtml(item.title)}</strong>
+              <button class="btn-danger" onclick="removeCard('${item.id}')">Delete</button>
+            </div>
+
+            <label class="field-label">Title</label>
+            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${item.id}', 'title', this.value)" />
+
+            <div class="admin-grid-2">
+              <div>
+                <label class="field-label">Custom Views (0 বা যেকোনো সংখ্যা)</label>
+                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="editCard('${item.id}', 'views', Number(this.value))" />
+              </div>
+              <div>
+                <label class="field-label">Category</label>
+                <select class="admin-select" onchange="editCard('${item.id}', 'category', this.value)">
+                  <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
+                  <option value="Popular" ${item.category === "Popular" ? "selected" : ""}>Popular</option>
+                  <option value="New" ${item.category === "New" ? "selected" : ""}>New</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="field-label">Card Link (আলাদা লিংক)</label>
+            <input class="admin-input" type="url" value="${escapeAttr(item.link || '')}" onchange="editCard('${item.id}', 'link', this.value)" />
+
+            <label class="field-label">Thumbnail URL</label>
+            <input class="admin-input" type="url" value="${escapeAttr(item.thumbnail || '')}" onchange="editCard('${item.id}', 'thumbnail', this.value)" />
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.editCard = function (id, field, val) {
+      const target = items.find((i) => i.id === id);
+      if (!target) return;
+      target[field] = val;
+      saveItems();
+      renderGrid();
+      showToast("Saved");
+    };
+
+    window.removeCard = function (id) {
+      items = items.filter((i) => i.id !== id);
+      saveItems();
+      renderGrid();
+      renderAdminList();
+      showToast("Deleted");
+    };
+
+    const pinModal = document.getElementById("pinModal");
     const adminModal = document.getElementById("adminModal");
-    document.getElementById("openAdminTop").onclick = () => {
-      renderAdminList();
-      adminModal.classList.add("open");
+    const pinInput = document.getElementById("adminPinInput");
+
+    function triggerOwnerAccess() {
+      if (isUnlocked) {
+        renderAdminList();
+        adminModal.classList.add("open");
+      } else {
+        pinInput.value = "";
+        pinModal.classList.add("open");
+        setTimeout(() => pinInput.focus(), 120);
+      }
+    }
+
+    let tapCount = 0;
+    let tapTimer = null;
+    function handleSecretTap() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 500);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        triggerOwnerAccess();
+      }
+    }
+
+    document.getElementById("menuTrigger").onclick = handleSecretTap;
+    document.getElementById("brandTapZone").onclick = handleSecretTap;
+    document.getElementById("navProfile").onclick = handleSecretTap;
+
+    document.getElementById("closePinBtn").onclick = () => pinModal.classList.remove("open");
+    pinModal.onclick = (e) => {
+      if (e.target === pinModal) pinModal.classList.remove("open");
     };
-    document.getElementById("navAdmin").onclick = () => {
-      renderAdminList();
-      adminModal.classList.add("open");
+
+    document.getElementById("verifyPinBtn").onclick = () => {
+      if (pinInput.value === getPin()) {
+        isUnlocked = true;
+        pinModal.classList.remove("open");
+        renderAdminList();
+        adminModal.classList.add("open");
+      } else {
+        showToast("Wrong PIN");
+      }
     };
-    document.getElementById("closeAdminBtn").onclick = () => {
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("verifyPinBtn").click();
+    });
+
+    document.getElementById("lockAdminBtn").onclick = () => {
+      isUnlocked = false;
       adminModal.classList.remove("open");
+      showToast("Locked");
     };
+
+    document.getElementById("changePinBtn").onclick = () => {
+      const nextPin = prompt("New PIN (min 4 chars):");
+      if (!nextPin || nextPin.trim().length < 4) return;
+      setPin(nextPin.trim());
+      showToast("PIN updated");
+    };
+
+    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
     adminModal.onclick = (e) => {
       if (e.target === adminModal) adminModal.classList.remove("open");
     };
 
     document.getElementById("addItemBtn").onclick = () => {
-      const newCard = {
+      items.unshift({
         id: String(Date.now()),
-        title: "New Live Stream",
+        title: "New Card",
         views: 0,
-        buttonLabel: "LIVE",
-        buttonColor: "#ff1e56",
-        link: "https://scandales.lovable.app/live/new",
-        section: "discover",
         category: "New",
+        link: "https://scandales.lovable.app/new",
         thumbnail: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
-      };
-      items.unshift(newCard);
+      });
       saveItems();
-      renderApp();
+      renderGrid();
       renderAdminList();
-      showToast("নতুন কার্ড যুক্ত হয়েছে");
+      showToast("Added");
     };
 
     document.getElementById("zeroAllViewsBtn").onclick = () => {
       items = items.map((i) => ({ ...i, views: 0 }));
       saveItems();
-      renderApp();
+      renderGrid();
       renderAdminList();
-      showToast("সব ভিউ 0 করা হয়েছে");
+      showToast("Views reset to 0");
     };
 
     document.getElementById("exportJsonBtn").onclick = () => {
@@ -1067,28 +783,22 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "scandales-config.json";
+      a.download = "cards-data.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("JSON ডাউনলোড হয়েছে");
     };
 
-    document.getElementById("resetDefaultBtn").onclick = () => {
-      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-      saveItems();
-      renderApp();
-      renderAdminList();
-      showToast("ডিফল্ট ডেটা রিসেট হয়েছে");
+    document.getElementById("searchToggleBtn").onclick = () => {
+      const drawer = document.getElementById("searchDrawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        setTimeout(() => document.getElementById("searchInput").focus(), 100);
+      }
     };
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderApp();
-    });
-
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      sortMode = e.target.value;
-      renderApp();
+      renderGrid();
     });
 
     document.getElementById("categoryPills").addEventListener("click", (e) => {
@@ -1097,27 +807,27 @@
       document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
       activeCategory = pill.dataset.cat;
-      renderApp();
+      renderGrid();
     });
 
     document.getElementById("navHome").onclick = () => {
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
       document.getElementById("navHome").classList.add("active");
+      activeCategory = "All";
+      document.querySelectorAll(".cat-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+      renderGrid();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     document.getElementById("navTrending").onclick = () => {
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
       document.getElementById("navTrending").classList.add("active");
-      document.getElementById("featuredSection").scrollIntoView({ behavior: "smooth" });
+      activeCategory = "Hot";
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === "Hot"));
+      renderGrid();
     };
 
-    document.getElementById("quickSearchBtn").onclick = () => {
-      document.getElementById("discoverSection").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => document.getElementById("searchInput").focus(), 300);
-    };
-
-    renderApp();
+    renderGrid();
   </script>
 </body>
 </html>

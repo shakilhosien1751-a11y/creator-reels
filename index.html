@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Exclusive Creator Reels</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            outerBg: '#070709',
+            appBg: '#0F0F13',
+            cardDark: '#191922',
+            pillDark: '#23232E',
+            accentPink: '#E93D6B',
+            accentPinkHover: '#D62E5B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #070709;
+      color: #FFFFFF;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 0.25; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+    .play-pulse {
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-outerBg text-white font-sans antialiased min-h-screen flex justify-center selection:bg-accentPink selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE-FIRST APP CONTAINER (Max-Width 440px)                          -->
+  <!-- ===================================================================== -->
+  <div class="w-full max-w-[440px] min-h-screen bg-appBg relative shadow-2xl shadow-black border-x border-white/5 pb-24">
+
+    <!-- 1. TOP FLOATING TRANSPARENT HEADER -->
+    <header class="sticky top-0 z-30 bg-appBg/80 backdrop-blur-md border-b border-white/5 px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="headerHandle" class="text-xs font-semibold text-white/90 tracking-wide">@exclusive_reels</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button
+          id="toggleSearchBtn"
+          aria-label="Search"
+          class="p-2 rounded-full text-white/80 hover:bg-white/10 active:scale-95 transition"
+        >
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button
+          id="openManageTopBtn"
+          class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accentPink text-[11px] font-semibold text-white transition flex items-center gap-1"
+        >
+          <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+          <span>Customize</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Expandable Search Bar -->
+    <div id="searchBarContainer" class="hidden px-4 py-2.5 bg-cardDark border-b border-white/10">
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search videos & photos..."
+          class="w-full bg-pillDark text-xs text-white placeholder-gray-400 pl-9 pr-8 py-2 rounded-full border border-white/10 focus:outline-none focus:border-accentPink"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. COVER PHOTO & PROFILE PICTURE HEADER SECTION                     -->
+    <!-- =================================================================== -->
+    <section class="relative">
+      <!-- Cover Photo Banner -->
+      <div
+        onclick="triggerAdRedirect('Cover Banner')"
+        class="relative h-40 w-full overflow-hidden bg-cardDark cursor-pointer group"
+      >
+        <img
+          id="coverPhotoImg"
+          src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80"
+          alt="Cover Photo"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x400/191922/E93D6B?text=Cover+Banner';"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-appBg via-appBg/30 to-black/20"></div>
+      </div>
+
+      <!-- Profile Avatar + Name + Bio + CTA -->
+      <div class="px-4 -mt-12 relative z-10">
+        <div class="flex items-end justify-between">
+          <!-- Circular Profile Picture -->
+          <div
+            onclick="triggerAdRedirect('Profile Picture')"
+            class="relative w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-accentPink via-rose-400 to-amber-300 shadow-xl cursor-pointer group"
+          >
+            <img
+              id="profilePhotoImg"
+              src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80"
+              alt="Profile Picture"
+              onerror="this.onerror=null;this.src='https://placehold.co/300x300/191922/E93D6B?text=Profile';"
+              class="w-full h-full rounded-full object-cover border-2 border-appBg group-hover:scale-105 transition-transform"
+            />
+            <!-- Live Dot -->
+            <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-appBg"></span>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <button
+            id="profileCtaBtn"
+            onclick="triggerAdRedirect('Primary CTA')"
+            class="mb-1 px-5 py-2.5 rounded-full bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold shadow-lg shadow-accentPink/30 flex items-center gap-1.5 active:scale-95 transition"
+          >
+            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+            <span id="profileCtaText">Watch Full Videos</span>
+          </button>
+        </div>
+
+        <!-- Creator Name & Bio -->
+        <div class="mt-3">
+          <div class="flex items-center gap-1.5">
+            <h1 id="creatorNameEl" class="text-lg font-extrabold tracking-tight text-white">
+              Nadia Islam
+            </h1>
+            <!-- Verified Blue/Pink Checkmark -->
+            <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+          </div>
+          <p id="creatorBioEl" class="text-xs text-gray-300 mt-1 leading-relaxed">
+            🔥 Exclusive reels &amp; private clips! Tap any photo or video below to watch full HD version 👇
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. HORIZONTAL CATEGORY PILLS                                        -->
+    <!-- =================================================================== -->
+    <section class="px-4 pt-4 pb-3">
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button
+          data-category="all"
+          class="category-pill active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-accentPink text-white shadow-md shadow-accentPink/25 transition active:scale-95"
+        >
+          All (<span id="totalCountBadge">12</span>)
+        </button>
+        <button
+          data-category="hot"
+          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/90 hover:bg-white/15 transition active:scale-95 flex items-center gap-1"
+        >
+          <span>🔥</span> Hot
+        </button>
+        <button
+          data-category="popular"
+          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/90 hover:bg-white/15 transition active:scale-95 flex items-center gap-1"
+        >
+          <span>⭐</span> Popular
+        </button>
+        <button
+          data-category="new"
+          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/90 hover:bg-white/15 transition active:scale-95 flex items-center gap-1"
+        >
+          <span>✨</span> New
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PINNED / FEATURED TOP PROMOTED CARD                              -->
+    <!-- =================================================================== -->
+    <section id="featuredSection" class="px-4 pb-3.5">
+      <!-- Dynamically populated with Card #1 (Featured/Pinned) -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. 2-COLUMN GRID (SUPPORTS UP TO 15 IMAGE/VIDEO CARDS)              -->
+    <!-- =================================================================== -->
+    <main class="px-4">
+      <div id="videoGrid" class="grid grid-cols-2 gap-3">
+        <!-- Cards dynamically injected here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-12">
+        <p class="text-gray-400 text-xs">No matching items found.</p>
+        <button id="resetFilterBtn" class="mt-2.5 px-4 py-1.5 rounded-full bg-pillDark text-xs font-semibold text-accentPink">
+          Show All
+        </button>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 6. FIXED MOBILE BOTTOM NAVIGATION BAR                               -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-0 w-full max-w-[440px] z-30 bg-appBg/95 backdrop-blur-lg border-t border-white/10">
+      <div class="h-14 flex items-center justify-around px-4">
+        <button
+          id="navHomeBtn"
+          data-tab="all"
+          class="nav-tab flex flex-col items-center justify-center gap-0.5 text-accentPink font-semibold text-[11px] transition active:scale-95"
+        >
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+        <button
+          id="navTrendingBtn"
+          data-tab="hot"
+          class="nav-tab flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white font-medium text-[11px] transition active:scale-95"
+        >
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          <span>Trending</span>
+        </button>
+        <button
+          onclick="triggerAdRedirect('Bottom Watch Tab')"
+          class="flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-accentPink font-medium text-[11px] transition active:scale-95"
+        >
+          <i data-lucide="play-circle" class="w-4 h-4 text-accentPink"></i>
+          <span class="text-white">Full Access</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Floating Quick Manage Button -->
+    <button
+      id="floatingManageBtn"
+      class="fixed bottom-16 right-4 sm:right-[calc(50%-205px)] z-30 bg-accentPink hover:bg-accentPinkHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-xl shadow-accentPink/40 flex items-center gap-1.5 transition active:scale-95"
+    >
+      <span>⚙️</span>
+      <span>Manage &amp; Upload</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- REDIRECT FEEDBACK OVERLAY                                             -->
+  <!-- ===================================================================== -->
+  <div id="redirectToast" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-cardDark border border-white/15 rounded-2xl max-w-xs w-full p-5 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto rounded-full bg-accentPink flex items-center justify-center text-white mb-3 animate-bounce">
+        <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+      </div>
+      <h3 id="redirectTitle" class="text-sm font-bold text-white line-clamp-1">Opening Exclusive Content...</h3>
+      <p class="text-[11px] text-gray-400 mt-1 mb-4">Connecting to secure video server...</p>
+      <div class="w-full h-1.5 bg-pillDark rounded-full overflow-hidden mb-4">
+        <div id="redirectBar" class="h-full bg-accentPink w-0 transition-all duration-500"></div>
+      </div>
+      <div class="flex gap-2">
+        <button id="cancelRedirectBtn" class="flex-1 py-2 rounded-xl bg-pillDark text-xs font-semibold text-gray-300">
+          Cancel
+        </button>
+        <a
+          id="directContinueAnchor"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 py-2 rounded-xl bg-accentPink text-xs font-bold text-white flex items-center justify-center gap-1"
+        >
+          <span>Continue</span>
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER CUSTOMIZATION & IMAGE UPLOAD DRAWER MODAL                       -->
+  <!-- ===================================================================== -->
+  <div id="manageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/85 backdrop-blur-md">
+    <div class="bg-cardDark border border-white/15 rounded-2xl w-full max-w-[440px] max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between bg-appBg">
+        <div>
+          <h2 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span>Edit Profile, Images &amp; Ad Link</span>
+          </h2>
+          <p class="text-[10px] text-gray-400">Upload up to 15 photos &amp; export ready HTML code</p>
+        </div>
+        <button id="closeManageBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="grid grid-cols-3 border-b border-white/10 bg-appBg/60 text-xs font-semibold">
+        <button data-mtab="tabProfile" class="manage-tab active py-2.5 text-accentPink border-b-2 border-accentPink">
+          1. Profile &amp; Link
+        </button>
+        <button data-mtab="tabCards" class="manage-tab py-2.5 text-gray-400 hover:text-white">
+          2. Images (<span id="cardCountTab">12</span>/15)
+        </button>
+        <button data-mtab="tabExport" class="manage-tab py-2.5 text-gray-400 hover:text-white">
+          3. Export Code
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-4 overflow-y-auto space-y-4 flex-1">
+
+        <!-- TAB 1: PROFILE, COVER & DIRECT AD LINK -->
+        <div id="tabProfile" class="manage-panel space-y-4">
+          <!-- Direct Ad Link -->
+          <div class="bg-appBg p-3 rounded-xl border border-accentPink/30">
+            <label class="block text-xs font-bold text-accentPink mb-1">
+              🔗 Your Direct Ad / CPA / Affiliate Link
+            </label>
+            <input
+              type="url"
+              id="inputAdLink"
+              placeholder="https://your-adsterra-or-cpa-link.com"
+              class="w-full bg-cardDark text-xs text-white px-3 py-2.5 rounded-lg border border-white/15 focus:outline-none focus:border-accentPink"
+            />
+            <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/5">
+              <span class="text-[11px] text-gray-300">Instant Direct Open (No Popup Delay)</span>
+              <input type="checkbox" id="inputInstantRedirect" class="w-4 h-4 accent-accentPink" />
+            </div>
+          </div>
+
+          <!-- Cover Photo Upload / URL -->
+          <div class="bg-appBg p-3 rounded-xl border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-white">🖼️ Cover Photo</label>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-pillDark hover:bg-accentPink text-[11px] font-semibold text-white transition">
+                Upload File
+                <input type="file" id="uploadCoverFile" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <input
+              type="text"
+              id="inputCoverUrl"
+              placeholder="Or paste cover image URL..."
+              class="w-full bg-cardDark text-xs text-gray-200 px-3 py-2 rounded-lg border border-white/10 focus:outline-none focus:border-accentPink"
+            />
+          </div>
+
+          <!-- Profile Picture Upload / URL -->
+          <div class="bg-appBg p-3 rounded-xl border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-white">👤 Profile Picture</label>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-pillDark hover:bg-accentPink text-[11px] font-semibold text-white transition">
+                Upload File
+                <input type="file" id="uploadProfileFile" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <input
+              type="text"
+              id="inputProfileUrl"
+              placeholder="Or paste profile image URL..."
+              class="w-full bg-cardDark text-xs text-gray-200 px-3 py-2 rounded-lg border border-white/10 focus:outline-none focus:border-accentPink"
+            />
+          </div>
+
+          <!-- Creator Name, Handle, Bio & CTA -->
+          <div class="bg-appBg p-3 rounded-xl border border-white/10 space-y-2.5">
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Display Name</label>
+              <input type="text" id="inputCreatorName" class="w-full bg-cardDark text-xs text-white px-3 py-2 rounded-lg border border-white/10" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Bio / Status Text</label>
+              <textarea id="inputCreatorBio" rows="2" class="w-full bg-cardDark text-xs text-white px-3 py-2 rounded-lg border border-white/10"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Main Button Text</label>
+              <input type="text" id="inputCtaText" class="w-full bg-cardDark text-xs text-white px-3 py-2 rounded-lg border border-white/10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAGE UP TO 15 IMAGE CARDS -->
+        <div id="tabCards" class="manage-panel hidden space-y-3">
+          <div class="flex items-center justify-between bg-appBg p-2.5 rounded-xl border border-white/10">
+            <span class="text-[11px] text-gray-300">
+              Card #1 is automatically <strong>Pinned at Top</strong>!
+            </span>
+            <button
+              id="addNewCardBtn"
+              class="px-3 py-1.5 rounded-lg bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold flex items-center gap-1 transition"
+            >
+              <span>+ Add Card</span>
+            </button>
+          </div>
+
+          <!-- Bulk Upload Multiple Images at Once -->
+          <div class="bg-appBg p-3 rounded-xl border border-dashed border-accentPink/40 text-center">
+            <label class="cursor-pointer flex flex-col items-center justify-center gap-1">
+              <span class="text-xs font-bold text-accentPink">📁 Select Multiple Images from Device (Max 15)</span>
+              <span class="text-[10px] text-gray-400">Automatically compresses &amp; creates cards for you</span>
+              <input type="file" id="bulkUploadInput" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <div id="cardsEditorList" class="space-y-2.5">
+            <!-- Individual Card Editors Rendered Here -->
+          </div>
+        </div>
+
+        <!-- TAB 3: EXPORT STANDALONE HTML FOR HOSTING -->
+        <div id="tabExport" class="manage-panel hidden space-y-3">
+          <div class="bg-appBg p-3.5 rounded-xl border border-white/10 space-y-2.5">
+            <h3 class="text-xs font-bold text-white">🚀 Ready to Publish Your Website?</h3>
+            <p class="text-[11px] text-gray-300 leading-relaxed">
+              Click below to copy or download your complete <strong>index.html</strong> file with your cover photo, profile picture, uploaded images, and ad link saved inside. Upload it to <strong>Netlify, Vercel, or GitHub Pages</strong> to get your live marketing URL!
+            </p>
+            <div class="flex gap-2 pt-1">
+              <button
+                id="copyHtmlBtn"
+                class="flex-1 py-2.5 rounded-xl bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold transition"
+              >
+                📋 Copy Full HTML Code
+              </button>
+              <button
+                id="downloadHtmlBtn"
+                class="flex-1 py-2.5 rounded-xl bg-pillDark hover:bg-white/15 text-white text-xs font-bold border border-white/10 transition"
+              >
+                ⬇️ Download index.html
+              </button>
+            </div>
+            <p id="exportStatusMsg" class="hidden text-center text-[11px] font-semibold text-emerald-400 pt-1"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 py-3 border-t border-white/10 bg-appBg flex items-center justify-between gap-2">
+        <button id="resetAllBtn" class="px-3 py-2 rounded-xl bg-pillDark text-[11px] font-semibold text-gray-300 hover:text-white">
+          Reset Default
+        </button>
+        <button
+          id="saveManageBtn"
+          class="flex-1 py-2.5 rounded-xl bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold shadow-lg shadow-accentPink/25 transition"
+        >
+          ✅ Save &amp; Update Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script id="appStateScript">
+    /**
+     * DEFAULT CONFIGURATION (Baked in when exported)
+     */
+    const INITIAL_DATA = {
+      adLink: "https://your-ad-link-here.com",
+      instantRedirect: true,
+      handle: "@nadia_reels",
+      name: "Nadia Islam",
+      bio: "🔥 Exclusive reels & private clips! Tap any photo or video below to watch full HD version 👇",
+      ctaText: "Watch Full Videos",
+      coverPhoto: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+      profilePhoto: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
+      cards: [
+        {
+          id: 1,
+          title: "▶️ Watch My Full Exclusive Video (New Upload)",
+          views: "14.2K",
+          category: "hot",
+          image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: 2,
+          title: "Shy to dance outside, but I don't care 🔥",
+          views: "8.9K",
+          category: "popular",
+          image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 3,
+          title: "TikTok Viral Reel ✨",
+          views: "5.4K",
+          category: "hot",
+          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 4,
+          title: "Outfit check ❤️‍🔥🥀🫣",
+          views: "3.1K",
+          category: "new",
+          image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 5,
+          title: "Late night private vlog 🌙",
+          views: "9.7K",
+          category: "popular",
+          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 6,
+          title: "Behind the scenes clip 🎬",
+          views: "2.8K",
+          category: "new",
+          image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 7,
+          title: "Weekend getaway vibes 🌴",
+          views: "6.2K",
+          category: "hot",
+          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 8,
+          title: "Mirror selfie reel 💖",
+          views: "4.5K",
+          category: "popular",
+          image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 9,
+          title: "Watch till the end 👀",
+          views: "11.1K",
+          category: "hot",
+          image: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 10,
+          title: "Special request video 💋",
+          views: "7.3K",
+          category: "new",
+          image: "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 11,
+          title: "Trending audio challenge 🎶",
+          views: "4.9K",
+          category: "popular",
+          image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 12,
+          title: "Full HD link in bio 🔗",
+          views: "12.6K",
+          category: "hot",
+          image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "creator_reels_landing_v2";
+    const MAX_CARDS = 15;
+    let state = loadState();
+    let activeCategory = "all";
+    let searchTerm = "";
+    let redirectTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...INITIAL_DATA, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Using initial data:", e);
+      }
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("LocalStorage quota warning:", e);
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Compress uploaded images cleanly so up to 15 images fit comfortably in browser/HTML
+    function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Render Profile & Feed
+    function renderApp() {
+      document.getElementById("headerHandle").textContent = state.handle || "@exclusive_reels";
+      document.getElementById("coverPhotoImg").src = state.coverPhoto;
+      document.getElementById("profilePhotoImg").src = state.profilePhoto;
+      document.getElementById("creatorNameEl").textContent = state.name;
+      document.getElementById("creatorBioEl").textContent = state.bio;
+      document.getElementById("profileCtaText").textContent = state.ctaText;
+      document.getElementById("totalCountBadge").textContent = state.cards.length;
+
+      const filtered = state.cards.filter((card) => {
+        const matchCat = activeCategory === "all" || card.category === activeCategory;
+        const matchSearch = card.title.toLowerCase().includes(searchTerm.toLowerCase().trim());
+        return matchCat && matchSearch;
+      });
+
+      const featuredSection = document.getElementById("featuredSection");
+      const grid = document.getElementById("videoGrid");
+      const emptyState = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        featuredSection.innerHTML = "";
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      // First item is rendered as the large Featured/Pinned Top Card when on "All" & no search
+      const showFeatured = activeCategory === "all" && searchTerm.trim() === "" && filtered.length > 0;
+      const featuredCard = showFeatured ? filtered[0] : null;
+      const gridCards = showFeatured ? filtered.slice(1) : filtered;
+
+      if (featuredCard) {
+        featuredSection.innerHTML = `
+          <article
+            onclick="triggerAdRedirect('${escapeHtml(featuredCard.title)}')"
+            class="group relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-cardDark cursor-pointer border-2 border-accentPink/70 shadow-xl shadow-accentPink/15 active:scale-[0.99] transition-transform"
+          >
+            <img
+              src="${escapeHtml(featuredCard.image)}"
+              alt="${escapeHtml(featuredCard.title)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x450/191922/E93D6B?text=Featured+Video';"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/15"></div>
+
+            <!-- Pinned Badge -->
+            <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-accentPink text-white text-[10px] font-extrabold uppercase tracking-wider shadow-md flex items-center gap-1">
+              <span>📌</span>
+              <span>Featured Clip</span>
+            </div>
+
+            <!-- Play Button -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="relative flex items-center justify-center">
+                <span class="absolute w-16 h-16 rounded-full bg-accentPink/40 play-pulse"></span>
+                <div class="w-13 h-13 p-3.5 rounded-full bg-white text-accentPink shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Overlay Info -->
+            <div class="absolute bottom-0 inset-x-0 p-3.5 flex items-end justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-white leading-snug line-clamp-1">
+                  ${escapeHtml(featuredCard.title)}
+                </h2>
+                <div class="flex items-center gap-1.5 mt-1 text-white/80 text-[11px] font-medium">
+                  <span>👁️ ${escapeHtml(featuredCard.views)} views</span>
+                  <span>•</span>
+                  <span class="text-accentPink font-semibold">Tap to Play HD</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        featuredSection.innerHTML = "";
+      }
+
+      // Render 2-Column Grid Cards
+      grid.innerHTML = gridCards
+        .map(
+          (card) => `
+          <article
+            onclick="triggerAdRedirect('${escapeHtml(card.title)}')"
+            class="group relative aspect-[3/4.2] rounded-2xl overflow-hidden bg-cardDark cursor-pointer border border-white/10 shadow-lg active:scale-[0.98] transition-transform select-none"
+          >
+            <img
+              src="${escapeHtml(card.image)}"
+              alt="${escapeHtml(card.title)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x560/191922/E93D6B?text=Video+Preview';"
+              loading="lazy"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+
+            <!-- Center White Play Circle -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="relative flex items-center justify-center">
+                <span class="absolute w-12 h-12 rounded-full bg-white/30 play-pulse"></span>
+                <div class="w-11 h-11 rounded-full bg-white/95 shadow-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg class="w-5 h-5 text-accentPink ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Title & Views -->
+            <div class="absolute bottom-0 inset-x-0 p-2.5">
+              <h3 class="text-xs font-semibold text-white leading-snug line-clamp-2 drop-shadow">
+                ${escapeHtml(card.title)}
+              </h3>
+              <div class="flex items-center gap-1 mt-1 text-white/75 text-[11px]">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>${escapeHtml(card.views)}</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Redirect Handler when any image/card/CTA is clicked
+    window.triggerAdRedirect = function (label) {
+      const url = (state.adLink || INITIAL_DATA.adLink).trim();
+      if (state.instantRedirect) {
+        window.open(url, "_blank", "noopener,noreferrer") || (window.location.href = url);
+        return;
+      }
+
+      const toast = document.getElementById("redirectToast");
+      const titleEl = document.getElementById("redirectTitle");
+      const bar = document.getElementById("redirectBar");
+      const anchor = document.getElementById("directContinueAnchor");
+
+      titleEl.textContent = label || "Opening Video...";
+      anchor.href = url;
+      bar.style.width = "0%";
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+
+      requestAnimationFrame(() => {
+        bar.style.width = "100%";
+      });
+
+      clearTimeout(redirectTimeout);
+      redirectTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+        window.open(url, "_blank", "noopener,noreferrer") || (window.location.href = url);
+      }, 650);
+    };
+
+    // Category Filter Handler
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".category-pill").forEach((btn) => {
+        const active = btn.dataset.category === cat;
+        btn.className = active
+          ? "category-pill active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-accentPink text-white shadow-md shadow-accentPink/25 transition active:scale-95 flex items-center gap-1"
+          : "category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/90 hover:bg-white/15 transition active:scale-95 flex items-center gap-1";
+      });
+
+      const homeTab = document.getElementById("navHomeBtn");
+      const trendTab = document.getElementById("navTrendingBtn");
+      if (cat === "hot") {
+        trendTab.classList.replace("text-gray-400", "text-accentPink");
+        homeTab.classList.replace("text-accentPink", "text-gray-400");
+      } else {
+        homeTab.classList.replace("text-gray-400", "text-accentPink");
+        trendTab.classList.replace("text-accentPink", "text-gray-400");
+      }
+      renderApp();
+    }
+
+    // Render Card Editors inside Manage Modal
+    function renderCardsEditor() {
+      document.getElementById("cardCountTab").textContent = state.cards.length;
+      const container = document.getElementById("cardsEditorList");
+      container.innerHTML = state.cards
+        .map(
+          (card, index) => `
+          <div class="bg-appBg p-2.5 rounded-xl border ${index === 0 ? "border-accentPink/60" : "border-white/10"} space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold ${index === 0 ? "text-accentPink" : "text-gray-300"}">
+                ${index === 0 ? "📌 #1 Pinned Top Card" : `Card #${index + 1}`}
+              </span>
+              <div class="flex items-center gap-1.5">
+                ${
+                  index > 0
+                    ? `<button onclick="pinCardToTop(${index})" class="px-2 py-0.5 rounded bg-accentPink/20 text-accentPink text-[10px] font-semibold hover:bg-accentPink hover:text-white">Pin Top</button>`
+                    : ""
+                }
+                <label class="cursor-pointer px-2 py-0.5 rounded bg-pillDark hover:bg-white/15 text-[10px] font-semibold text-white">
+                  Upload Photo
+                  <input type="file" accept="image/*" onchange="uploadSingleCardImage(event, ${index})" class="hidden" />
+                </label>
+                ${
+                  state.cards.length > 1
+                    ? `<button onclick="deleteCard(${index})" class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] hover:bg-red-500 hover:text-white">✕</button>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="flex gap-2.5 items-center">
+              <img src="${escapeHtml(card.image)}" class="w-12 h-14 rounded-lg object-cover bg-cardDark shrink-0 border border-white/10" />
+              <div class="flex-1 space-y-1.5">
+                <input
+                  type="text"
+                  value="${escapeHtml(card.title)}"
+                  onchange="updateCardField(${index}, 'title', this.value)"
+                  placeholder="Card Title"
+                  class="w-full bg-cardDark text-xs text-white px-2.5 py-1.5 rounded-lg border border-white/10"
+                />
+                <div class="flex gap-1.5">
+                  <select
+                    onchange="updateCardField(${index}, 'category', this.value)"
+                    class="bg-cardDark text-[11px] text-gray-200 px-2 py-1 rounded-lg border border-white/10"
+                  >
+                    <option value="hot" ${card.category === "hot" ? "selected" : ""}>🔥 Hot</option>
+                    <option value="popular" ${card.category === "popular" ? "selected" : ""}>⭐ Popular</option>
+                    <option value="new" ${card.category === "new" ? "selected" : ""}>✨ New</option>
+                  </select>
+                  <input
+                    type="text"
+                    value="${escapeHtml(card.image)}"
+                    onchange="updateCardField(${index}, 'image', this.value)"
+                    placeholder="Image URL"
+                    class="flex-1 bg-cardDark text-[11px] text-gray-300 px-2 py-1 rounded-lg border border-white/10"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.updateCardField = function (index, field, value) {
+      if (state.cards[index]) {
+        state.cards[index][field] = value;
+      }
+    };
+
+    window.pinCardToTop = function (index) {
+      const [item] = state.cards.splice(index, 1);
+      state.cards.unshift(item);
+      renderCardsEditor();
+    };
+
+    window.deleteCard = function (index) {
+      state.cards.splice(index, 1);
+      renderCardsEditor();
+    };
+
+    window.uploadSingleCardImage = async function (event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 650, 0.78);
+      state.cards[index].image = dataUrl;
+      renderCardsEditor();
+    };
+
+    // Build standalone HTML string with current user state baked in
+    function generateExportHtml() {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      // Close modal in exported HTML
+      const modal = cloneDoc.querySelector("#manageModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      const scriptTag = cloneDoc.querySelector("#appStateScript");
+      if (scriptTag) {
+        scriptTag.textContent = scriptTag.textContent.replace(
+          /const INITIAL_DATA = \{[\s\S]*?
+    \};/,
+          `const INITIAL_DATA = ${JSON.stringify(state, null, 2)};`
+        );
+      }
+      return "<!DOCTYPE html>
+" + cloneDoc.outerHTML;
+    }
+
+    // Open & Populate Manage Modal
+    function openManageModal() {
+      document.getElementById("inputAdLink").value = state.adLink;
+      document.getElementById("inputInstantRedirect").checked = state.instantRedirect;
+      document.getElementById("inputCoverUrl").value = state.coverPhoto;
+      document.getElementById("inputProfileUrl").value = state.profilePhoto;
+      document.getElementById("inputCreatorName").value = state.name;
+      document.getElementById("inputCreatorBio").value = state.bio;
+      document.getElementById("inputCtaText").value = state.ctaText;
+      renderCardsEditor();
+
+      const modal = document.getElementById("manageModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeManageModal() {
+      const modal = document.getElementById("manageModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Initialize Events
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons();
+      renderApp();
+
+      // Category pills
+      document.querySelectorAll(".category-pill").forEach((btn) => {
+        btn.addEventListener("click", () => selectCategory(btn.dataset.category));
+      });
+
+      // Bottom Nav Tabs
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectCategory(btn.dataset.tab);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Search
+      const searchBar = document.getElementById("searchBarContainer");
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+
+      document.getElementById("toggleSearchBtn").addEventListener("click", () => {
+        searchBar.classList.toggle("hidden");
+        if (!searchBar.classList.contains("hidden")) searchInput.focus();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        clearBtn.classList.toggle("hidden", !searchTerm);
+        renderApp();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchTerm = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderApp();
+      });
+
+      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        searchTerm = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        selectCategory("all");
+      });
+
+      // Cancel redirect modal
+      document.getElementById("cancelRedirectBtn").addEventListener("click", () => {
+        clearTimeout(redirectTimeout);
+        const toast = document.getElementById("redirectToast");
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      });
+
+      // Manage Modal Open/Close
+      document.getElementById("floatingManageBtn").addEventListener("click", openManageModal);
+      document.getElementById("openManageTopBtn").addEventListener("click", openManageModal);
+      document.getElementById("closeManageBtn").addEventListener("click", closeManageModal);
+
+      // Modal Tabs Switching
+      document.querySelectorAll(".manage-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".manage-tab").forEach((t) => {
+            t.classList.remove("active", "text-accentPink", "border-b-2", "border-accentPink");
+            t.classList.add("text-gray-400");
+          });
+          tab.classList.add("active", "text-accentPink", "border-b-2", "border-accentPink");
+          tab.classList.remove("text-gray-400");
+
+          document.querySelectorAll(".manage-panel").forEach((p) => p.classList.add("hidden"));
+          document.getElementById(tab.dataset.mtab).classList.remove("hidden");
+        });
+      });
+
+      // Cover & Profile File Uploads
+      document.getElementById("uploadCoverFile").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const dataUrl = await compressImageFile(file, 900, 0.8);
+        document.getElementById("inputCoverUrl").value = dataUrl;
+      });
+
+      document.getElementById("uploadProfileFile").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const dataUrl = await compressImageFile(file, 400, 0.85);
+        document.getElementById("inputProfileUrl").value = dataUrl;
+      });
+
+      // Add Single New Card (up to 15)
+      document.getElementById("addNewCardBtn").addEventListener("click", () => {
+        if (state.cards.length >= MAX_CARDS) {
+          const msg = document.getElementById("exportStatusMsg");
+          msg.textContent = "Maximum 15 cards allowed!";
+          msg.classList.remove("hidden");
+          return;
+        }
+        state.cards.push({
+          id: Date.now(),
+          title: `▶️ Exclusive Video #${state.cards.length + 1}`,
+          views: "1.5K",
+          category: "new",
+          image: "https://placehold.co/400x560/191922/E93D6B?text=Upload+Image"
+        });
+        renderCardsEditor();
+      });
+
+      // Bulk Upload Multiple Photos at Once (up to 15)
+      document.getElementById("bulkUploadInput").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files).slice(0, MAX_CARDS);
+        if (!files.length) return;
+        const newCards = [];
+        for (let i = 0; i < files.length; i++) {
+          const dataUrl = await compressImageFile(files[i], 650, 0.76);
+          newCards.push({
+            id: Date.now() + i,
+            title: i === 0 ? "▶️ Watch Full Exclusive Video 🔥" : `▶️ Exclusive Clip #${i + 1}`,
+            views: `${(Math.random() * 9 + 1).toFixed(1)}K`,
+            category: i % 3 === 0 ? "hot" : i % 3 === 1 ? "popular" : "new",
+            image: dataUrl
+          });
+        }
+        state.cards = newCards;
+        renderCardsEditor();
+      });
+
+      // Save & Apply Changes
+      document.getElementById("saveManageBtn").addEventListener("click", () => {
+        state.adLink = document.getElementById("inputAdLink").value.trim() || INITIAL_DATA.adLink;
+        state.instantRedirect = document.getElementById("inputInstantRedirect").checked;
+        state.coverPhoto = document.getElementById("inputCoverUrl").value.trim() || INITIAL_DATA.coverPhoto;
+        state.profilePhoto = document.getElementById("inputProfileUrl").value.trim() || INITIAL_DATA.profilePhoto;
+        state.name = document.getElementById("inputCreatorName").value.trim() || INITIAL_DATA.name;
+        state.bio = document.getElementById("inputCreatorBio").value.trim() || INITIAL_DATA.bio;
+        state.ctaText = document.getElementById("inputCtaText").value.trim() || INITIAL_DATA.ctaText;
+
+        persistState();
+        renderApp();
+        closeManageModal();
+      });
+
+      // Reset Default
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(INITIAL_DATA));
+        renderApp();
+        openManageModal();
+      });
+
+      // Copy Exported HTML
+      document.getElementById("copyHtmlBtn").addEventListener("click", () => {
+        const fullHtml = generateExportHtml();
+        const tempArea = document.createElement("textarea");
+        tempArea.value = fullHtml;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+
+        const status = document.getElementById("exportStatusMsg");
+        status.textContent = "✅ Full HTML copied! Paste into index.html and upload to hosting.";
+        status.classList.remove("hidden");
+      });
+
+      // Download Exported index.html
+      document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+        const fullHtml = generateExportHtml();
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const status = document.getElementById("exportStatusMsg");
+        status.textContent = "✅ index.html downloaded! Ready to upload to Netlify / Vercel.";
+        status.classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>

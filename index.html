@@ -500,6 +500,25 @@
       padding: 12px;
       margin-top: 10px;
     }
+
+    .edit-media-preview-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #14080e;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .edit-media-preview-wrap img {
+      width: 48px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #26121b;
+    }
   </style>
 </head>
 <body>
@@ -531,11 +550,12 @@
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Headlines: হট গার্লস, হট, নিউ -->
+    <!-- Top Buttons in English: All, Hot, Sexy, Hot Girls -->
     <div class="filter-row">
-      <button type="button" class="chip active" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">হট গার্লস</button>
-      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">হট</button>
-      <button type="button" class="chip" id="chipNewVideo" onclick="handleTopBtn('NewVideo', this)">নিউ</button>
+      <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
+      <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">Hot</button>
+      <button type="button" class="chip" id="chipSexy" onclick="handleTopBtn('Sexy', this)">Sexy</button>
+      <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">Hot Girls</button>
     </div>
 
     <div class="top-banner-wrap" id="topBannerWrap" onclick="openBannerTarget()">
@@ -562,7 +582,7 @@
       </div>
       <div class="nav-item" id="navHot" onclick="setBottomTab('Hot')">
         <svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
-        <span>হট</span>
+        <span>Hot</span>
       </div>
       <div class="nav-item" id="navProfile" onclick="setBottomTab('Profile')">
         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
@@ -579,7 +599,6 @@
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
-      <!-- Password Gate ONLY before unlock -->
       <div id="passGateBox">
         <label>প্রোফাইল ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
         <input type="password" id="adminPassInput" autocomplete="off" placeholder="Enter Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -587,23 +606,25 @@
         <div class="msg-box" id="gateMsg"></div>
       </div>
 
-      <!-- Unlocked Admin Panel: Zero password fields or password text inside -->
       <div id="adminControlsBox" style="display:none;">
         <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
 
         <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
         <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
 
-        <label>১. হট গার্লস বাটন লিংক</label>
-        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
+        <label>১. All বাটন লিংক (ওপরের All বাটন)</label>
+        <input type="url" id="cfgAllLink" placeholder="https://adsterra-link-for-all.com" />
 
-        <label>২. হট বাটন লিংক</label>
+        <label>২. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
         <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
 
-        <label>৩. নিউ বাটন লিংক</label>
-        <input type="url" id="cfgNewVideoLink" placeholder="https://adsterra-link-for-new-video.com" />
+        <label>৩. Sexy বাটন লিংক (ওপরের Sexy বাটন)</label>
+        <input type="url" id="cfgSexyLink" placeholder="https://adsterra-link-for-sexy.com" />
 
-        <label>৪. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
+        <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
+        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
+
+        <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
         <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
 
         <div class="row-2">
@@ -614,9 +635,9 @@
           <div>
             <label>Default Card Tag</label>
             <select id="cfgDefaultCat">
-              <option value="HotGirls">HotGirls</option>
               <option value="Hot">Hot</option>
-              <option value="NewVideo">NewVideo</option>
+              <option value="Sexy">Sexy</option>
+              <option value="HotGirls">HotGirls</option>
             </select>
           </div>
         </div>
@@ -656,8 +677,18 @@
             <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
           </div>
 
+          <!-- Combined Edit Box: Replace Image with GIF / Image + Title + Adsterra Link -->
           <div class="card-editor-box" id="cardEditorBox">
             <strong style="font-size:13px; color:#ff8cb3;" id="editingCardBadge">কার্ড এডিট করুন</strong>
+
+            <label>GIF ইমেজ বা নতুন ছবি সিলেক্ট করুন (ইমেজের পরিবর্তে GIF দিতে পারবেন)</label>
+            <input type="file" id="editCardGifOrImgInput" accept="image/gif,.gif,image/*" onchange="handleEditMediaSelect(this.files[0])" />
+
+            <div class="edit-media-preview-wrap">
+              <img id="editCardPreviewImg" src="" alt="Preview" />
+              <div style="font-size:12px; color:#e6d3dc;" id="editMediaStatusText">বর্তমান মিডিয়া সেট আছে</div>
+            </div>
+
             <label>Card Title (টাইটেল কাস্টমাইজ করুন)</label>
             <input type="text" id="editCardTitleInput" placeholder="নতুন টাইটেল লিখুন" />
 
@@ -672,9 +703,9 @@
               <div>
                 <label>Category Tag</label>
                 <select id="editCardCatInput">
-                  <option value="HotGirls">HotGirls</option>
                   <option value="Hot">Hot</option>
-                  <option value="NewVideo">NewVideo</option>
+                  <option value="Sexy">Sexy</option>
+                  <option value="HotGirls">HotGirls</option>
                 </select>
               </div>
             </div>
@@ -709,8 +740,9 @@
 
   let heartClickCount = 0;
   let heartClickTimer = null;
-  let activeCategory = "HotGirls";
+  let activeCategory = "All";
   let editingCardIndex = null;
+  let pendingEditMedia = null;
 
   function makePlaceholder(bgHex, label) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14090f"/></linearGradient></defs><rect width="540" height="960" fill="url(#g)"/><text x="50%" y="22%" fill="rgba(255,255,255,0.28)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
@@ -719,7 +751,7 @@
 
   function buildDefault20Cards() {
     const palette = ["#3b3f46", "#8c5e58", "#5b4238", "#9c721c", "#2d3b4e", "#6d3b52", "#3e5446", "#7a4436", "#4b3b63", "#85523b"];
-    const tags = ["HotGirls", "Hot", "NewVideo"];
+    const tags = ["Hot", "Sexy", "HotGirls"];
     const arr = [];
     for (let i = 1; i <= 20; i++) {
       arr.push({
@@ -729,6 +761,7 @@
         cat: tags[(i - 1) % tags.length],
         link: "",
         type: "image",
+        isGif: false,
         src: makePlaceholder(palette[(i - 1) % palette.length], `Card #${i}`)
       });
     }
@@ -738,9 +771,10 @@
   let state = {
     triangleColor: "#f4256a",
     defaultLink: "https://example.com",
+    allLink: "",
     hotLink: "",
+    sexyLink: "",
     hotGirlsLink: "",
-    newVideoLink: "",
     nextLink: "",
     banner: {
       img: "",
@@ -806,16 +840,20 @@
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
 
+    if (type === "All" && state.allLink && state.allLink.trim()) {
+      window.location.href = state.allLink.trim();
+      return;
+    }
     if (type === "Hot" && state.hotLink && state.hotLink.trim()) {
       window.location.href = state.hotLink.trim();
       return;
     }
-    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
-      window.location.href = state.hotGirlsLink.trim();
+    if (type === "Sexy" && state.sexyLink && state.sexyLink.trim()) {
+      window.location.href = state.sexyLink.trim();
       return;
     }
-    if (type === "NewVideo" && state.newVideoLink && state.newVideoLink.trim()) {
-      window.location.href = state.newVideoLink.trim();
+    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
+      window.location.href = state.hotGirlsLink.trim();
       return;
     }
 
@@ -834,9 +872,9 @@
     document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
     if (tab === "Home") {
       document.getElementById("navHome").classList.add("active");
-      activeCategory = "HotGirls";
+      activeCategory = "All";
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      document.getElementById("chipHotGirls").classList.add("active");
+      document.getElementById("chipAll").classList.add("active");
       renderCards();
     } else if (tab === "Hot") {
       document.getElementById("navHot").classList.add("active");
@@ -887,7 +925,7 @@
     const visibleList = state.cards.slice(0, MAX_CARDS);
 
     const filtered = visibleList.filter((c) => {
-      const catMatch = !activeCategory || (c.cat || "HotGirls") === activeCategory;
+      const catMatch = activeCategory === "All" || (c.cat || "Hot") === activeCategory;
       const textMatch = !query || (c.title || "").toLowerCase().includes(query);
       return catMatch && textMatch;
     });
@@ -975,9 +1013,10 @@
 
   function syncPanelInputs() {
     document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
-    document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
+    document.getElementById("cfgAllLink").value = state.allLink || "";
     document.getElementById("cfgHotLink").value = state.hotLink || "";
-    document.getElementById("cfgNewVideoLink").value = state.newVideoLink || "";
+    document.getElementById("cfgSexyLink").value = state.sexyLink || "";
+    document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
     document.getElementById("cfgNextLink").value = state.nextLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#f4256a";
     document.getElementById("bannerLinkInput").value = (state.banner && state.banner.link) || "";
@@ -987,9 +1026,10 @@
 
   async function saveAllLinksAndSettings() {
     state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
-    state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
+    state.allLink = document.getElementById("cfgAllLink").value.trim();
     state.hotLink = document.getElementById("cfgHotLink").value.trim();
-    state.newVideoLink = document.getElementById("cfgNewVideoLink").value.trim();
+    state.sexyLink = document.getElementById("cfgSexyLink").value.trim();
+    state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
     state.nextLink = document.getElementById("cfgNextLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
     await saveState();
@@ -1023,11 +1063,12 @@
 
     reader.onload = (ev) => {
       if (isVideo) {
-        cb({ type: "video", src: ev.target.result });
+        cb({ type: "video", isGif: false, src: ev.target.result });
         return;
       }
       if (isGif) {
-        cb({ type: "image", src: ev.target.result });
+        // Keep animated GIF frames intact without canvas flattening
+        cb({ type: "image", isGif: true, src: ev.target.result });
         return;
       }
       const img = new Image();
@@ -1052,7 +1093,7 @@
           sy = (img.height - sh) / 2;
         }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
-        cb({ type: "image", src: canvas.toDataURL("image/jpeg", 0.9) });
+        cb({ type: "image", isGif: false, src: canvas.toDataURL("image/jpeg", 0.9) });
       };
       img.src = ev.target.result;
     };
@@ -1077,7 +1118,7 @@
     const batch = files.slice(0, remaining);
     const baseTitle = document.getElementById("newCardTitle").value.trim() || "Watch Full Video";
     const baseViews = document.getElementById("newCardViews").value.trim() || "145K";
-    const baseCat = document.getElementById("cfgDefaultCat").value || "HotGirls";
+    const baseCat = document.getElementById("cfgDefaultCat").value || "Hot";
     const baseLink = document.getElementById("newCardLink").value.trim();
 
     let done = 0;
@@ -1092,6 +1133,7 @@
           cat: baseCat,
           link: baseLink,
           type: mediaObj.type,
+          isGif: mediaObj.isGif,
           src: mediaObj.src
         };
         done++;
@@ -1123,12 +1165,13 @@
       const row = document.createElement("div");
       row.className = "item-row";
       const thumb = c.type === "video" ? makePlaceholder("#2a1520", "VID") : c.src;
+      const mediaBadge = c.isGif ? " • GIF" : "";
       const linkBadge = c.link ? " • Custom Link Set" : "";
       row.innerHTML = `
         <img src="${thumb}" alt="item" />
         <div class="item-meta">
           <div style="font-weight:700;">#${idx + 1} ${escapeHtml(c.title)}</div>
-          <div style="color:#b89aa8;">${escapeHtml(c.cat)} • ${escapeHtml(c.views)} views${linkBadge}</div>
+          <div style="color:#b89aa8;">${escapeHtml(c.cat)} • ${escapeHtml(c.views)} views${mediaBadge}${linkBadge}</div>
         </div>
         <button type="button" class="mini-btn" style="background:#2563eb;" onclick="editCard(${idx})">Edit</button>
         <button type="button" class="mini-btn" style="background:#dc2626;" onclick="deleteCard(${idx})">X</button>
@@ -1141,19 +1184,39 @@
     const c = state.cards[idx];
     if (!c) return;
     editingCardIndex = idx;
-    document.getElementById("editingCardBadge").textContent = `কার্ড #${idx + 1} কাস্টমাইজ (Title + Adsterra Link)`;
+    pendingEditMedia = null;
+    document.getElementById("editCardGifOrImgInput").value = "";
+    document.getElementById("editingCardBadge").textContent = `কার্ড #${idx + 1} কাস্টমাইজ (GIF/Image + Title + Link)`;
+    document.getElementById("editCardPreviewImg").src = c.type === "video" ? makePlaceholder("#2a1520", "VID") : c.src;
+    document.getElementById("editMediaStatusText").textContent = c.isGif ? "বর্তমানে GIF ইমেজ সেট আছে" : "বর্তমান ইমেজ সেট আছে";
     document.getElementById("editCardTitleInput").value = c.title || "";
     document.getElementById("editCardLinkInput").value = c.link || "";
     document.getElementById("editCardViewsInput").value = c.views || "145K";
-    document.getElementById("editCardCatInput").value = c.cat || "HotGirls";
+    document.getElementById("editCardCatInput").value = c.cat || "Hot";
     const editor = document.getElementById("cardEditorBox");
     editor.style.display = "block";
     editor.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  function handleEditMediaSelect(file) {
+    if (!file) return;
+    processCardFile(file, (mediaObj) => {
+      pendingEditMedia = mediaObj;
+      document.getElementById("editCardPreviewImg").src = mediaObj.type === "video" ? makePlaceholder("#2a1520", "VID") : mediaObj.src;
+      document.getElementById("editMediaStatusText").textContent = mediaObj.isGif
+        ? `নতুন GIF সিলেক্ট হয়েছে: ${file.name}`
+        : `নতুন ইমেজ সিলেক্ট হয়েছে: ${file.name}`;
+    });
+  }
+
   async function saveEditedCard() {
     if (editingCardIndex === null || !state.cards[editingCardIndex]) return;
     const c = state.cards[editingCardIndex];
+    if (pendingEditMedia) {
+      c.src = pendingEditMedia.src;
+      c.type = pendingEditMedia.type;
+      c.isGif = pendingEditMedia.isGif;
+    }
     c.title = document.getElementById("editCardTitleInput").value.trim() || c.title;
     c.link = document.getElementById("editCardLinkInput").value.trim();
     c.views = document.getElementById("editCardViewsInput").value.trim() || c.views;
@@ -1162,12 +1225,15 @@
     await saveState();
     renderCards();
     renderAdminCardList();
-    setAdminMsg(`কার্ড #${editingCardIndex + 1} এর টাইটেল ও অ্যাডস্টেরা লিংক সেভ হয়েছে!`);
+    setAdminMsg(`কার্ড #${editingCardIndex + 1} আপডেট ও সেভ হয়েছে!`);
     cancelCardEdit();
   }
 
   function cancelCardEdit() {
     editingCardIndex = null;
+    pendingEditMedia = null;
+    const fileInput = document.getElementById("editCardGifOrImgInput");
+    if (fileInput) fileInput.value = "";
     document.getElementById("cardEditorBox").style.display = "none";
   }
 

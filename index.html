@@ -94,7 +94,7 @@
       box-shadow: 0 4px 16px rgba(255, 42, 112, 0.45);
     }
 
-    /* Top Live Strip matching the uploaded video */
+    /* Auto-Scrolling 3-Frame LIVE Strip */
     .featured-live-section {
       padding: 4px 0 12px;
     }
@@ -104,8 +104,8 @@
       gap: 10px;
       padding: 0 14px;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .live-strip::-webkit-scrollbar { display: none; }
 
@@ -117,7 +117,6 @@
       overflow: hidden;
       background: #2b0918;
       border: 1px solid rgba(255, 77, 136, 0.24);
-      scroll-snap-align: start;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52);
       transition: transform 0.14s ease;
@@ -640,7 +639,7 @@
       <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">Hot Girls</button>
     </div>
 
-    <!-- Top Sliding LIVE GIF Strip (Matches Uploaded Video) -->
+    <!-- Auto-Scrolling 3-Frame LIVE Strip -->
     <section class="featured-live-section" id="featuredLiveSection">
       <div class="live-strip" id="liveFrameStrip"></div>
     </section>
@@ -689,21 +688,21 @@
       </div>
 
       <div id="adminControlsBox" style="display:none;">
-        <strong style="font-size:13px; color:#ff8cb3;">উপরের LIVE স্লাইড ফ্রেম কাস্টমাইজ</strong>
+        <strong style="font-size:13px; color:#ff8cb3;">উপরের ৩টি LIVE ফ্রেম কাস্টমাইজ (অটো-স্ক্রলিং)</strong>
         <div class="live-slot-box">
-          <label style="margin-top:0;">কোন LIVE স্লট এডিট করবেন?</label>
+          <label style="margin-top:0;">কোন LIVE ফ্রেম এডিট করবেন? (মোট ৩টি)</label>
           <select id="liveFrameSelect" onchange="loadLiveFrameToEditor()"></select>
 
-          <label>GIF ইমেজ বা ছবি আপলোড করুন (LIVE স্লটে বসবে)</label>
+          <label>GIF ইমেজ বা ছবি আপলোড করুন (LIVE ফ্রেমে বসবে)</label>
           <input type="file" id="liveFrameGifInput" accept="image/gif,.gif,image/*,video/*" onchange="handleLiveGifUpload(this.files[0])" />
 
-          <label>LIVE স্লটের টাইটেল</label>
+          <label>LIVE ফ্রেমের টাইটেল</label>
           <input type="text" id="liveFrameTitleInput" placeholder="Just You And Me" />
 
-          <label>LIVE স্লটের ভিউ সংখ্যা</label>
+          <label>LIVE ফ্রেমের ভিউ সংখ্যা</label>
           <input type="text" id="liveFrameViewsInput" placeholder="0" />
 
-          <label>LIVE স্লটে ক্লিক করলে যে লিংকে যাবে</label>
+          <label>LIVE ফ্রেমে ক্লিক করলে যে লিংকে যাবে</label>
           <input type="url" id="liveFrameLinkInput" placeholder="https://your-adsterra-link.com" />
 
           <button type="button" class="btn-pink" onclick="saveLiveFrame()">Save LIVE Frame</button>
@@ -831,11 +830,15 @@
   const STORE_NAME = "appStateStore";
   const AUTH_KEY = "heart_feed_admin_pass";
   const MAX_CARDS = 10;
+  const LIVE_COUNT = 3;
 
   let activeCategory = "All";
   let editingCardIndex = null;
   let pendingEditMedia = null;
   let pendingLiveMedia = null;
+  let autoScrollTimer = null;
+  let resumeScrollTimeout = null;
+  let isUserTouchingLive = false;
 
   function makePlaceholder(bgHex, label, subText = "LIVE GIF") {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="820" viewBox="0 0 540 820"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14040b"/></linearGradient></defs><rect width="540" height="820" fill="url(#g)"/><text x="50%" y="36%" fill="rgba(255,255,255,0.3)" font-family="sans-serif" font-size="36" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="43%" fill="rgba(255,140,180,0.45)" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${subText}</text></svg>`;
@@ -873,16 +876,6 @@
         type: "image",
         isGif: true,
         src: makePlaceholder("#7a1b43", "LIVE #3", "UPLOAD GIF")
-      },
-      {
-        id: "live-4",
-        title: "Lost In Your Eyes",
-        views: "0",
-        liked: false,
-        link: "",
-        type: "image",
-        isGif: true,
-        src: makePlaceholder("#3d1024", "LIVE #4", "UPLOAD GIF")
       }
     ];
   }
@@ -918,6 +911,15 @@
     cards: buildDefault10Cards()
   };
 
+  function normalizeLiveFrames() {
+    let list = Array.isArray(state.liveFrames) ? state.liveFrames.slice(0, LIVE_COUNT) : [];
+    const defaults = buildDefaultLiveFrames();
+    while (list.length < LIVE_COUNT) {
+      list.push(defaults[list.length]);
+    }
+    state.liveFrames = list;
+  }
+
   function openDatabase() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, 1);
@@ -940,9 +942,7 @@
         if (parsed && Array.isArray(parsed.cards)) {
           state = Object.assign(state, parsed);
           state.cards = state.cards.slice(0, MAX_CARDS);
-          if (!Array.isArray(state.liveFrames) || !state.liveFrames.length) {
-            state.liveFrames = buildDefaultLiveFrames();
-          }
+          normalizeLiveFrames();
           return;
         }
       } catch (e) {}
@@ -957,19 +957,19 @@
           if (req.result && Array.isArray(req.result.cards)) {
             state = Object.assign(state, req.result);
             state.cards = state.cards.slice(0, MAX_CARDS);
-            if (!Array.isArray(state.liveFrames) || !state.liveFrames.length) {
-              state.liveFrames = buildDefaultLiveFrames();
-            }
+            normalizeLiveFrames();
           }
           resolve();
         };
         req.onerror = () => resolve();
       });
     } catch (e) {}
+    normalizeLiveFrames();
   }
 
   async function saveState() {
     state.cards = state.cards.slice(0, MAX_CARDS);
+    normalizeLiveFrames();
     try {
       const db = await openDatabase();
       const tx = db.transaction(STORE_NAME, "readwrite");
@@ -988,62 +988,99 @@
     renderLiveFrames();
   }
 
+  function createLiveCardElement(frame, realIdx) {
+    const card = document.createElement("div");
+    card.className = "live-frame-card";
+    card.onclick = () => {
+      const dest = (frame.link && frame.link.trim()) || state.defaultLink;
+      if (dest) window.location.href = dest;
+    };
+
+    const mediaEl = frame.type === "video"
+      ? `<video src="${frame.src}" autoplay muted loop playsinline></video>`
+      : `<img src="${frame.src}" alt="${escapeHtml(frame.title)}" loading="lazy" />`;
+
+    card.innerHTML = `
+      ${mediaEl}
+      <div class="live-frame-gradient"></div>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+      </div>
+      <button type="button" class="live-heart-btn ${frame.liked ? "liked" : ""}" onclick="toggleLiveHeart(${realIdx}, event)" title="Like">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+      <div class="live-frame-bottom">
+        <div class="live-frame-title">${escapeHtml(frame.title || "Live")}</div>
+        <div class="live-frame-views">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>${escapeHtml(frame.views || "0")}</span>
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
   function renderLiveFrames() {
+    normalizeLiveFrames();
     const strip = document.getElementById("liveFrameStrip");
     if (!strip) return;
     strip.innerHTML = "";
 
-    const frames = Array.isArray(state.liveFrames) && state.liveFrames.length
-      ? state.liveFrames
-      : buildDefaultLiveFrames();
+    const frames = state.liveFrames;
+    // Duplicate once so continuous auto-scroll loops smoothly from last back to first
+    frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
+    frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
 
-    frames.forEach((frame, idx) => {
-      const card = document.createElement("div");
-      card.className = "live-frame-card";
-      card.onclick = () => {
-        const dest = (frame.link && frame.link.trim()) || state.defaultLink;
-        if (dest) window.location.href = dest;
-      };
+    setupLiveAutoScroll();
+  }
 
-      const mediaEl = frame.type === "video"
-        ? `<video src="${frame.src}" autoplay muted loop playsinline></video>`
-        : `<img src="${frame.src}" alt="${escapeHtml(frame.title)}" loading="lazy" />`;
+  function setupLiveAutoScroll() {
+    const strip = document.getElementById("liveFrameStrip");
+    if (!strip) return;
 
-      card.innerHTML = `
-        ${mediaEl}
-        <div class="live-frame-gradient"></div>
-        <div class="live-badge">
-          <span class="live-dot"></span>
-          <span>LIVE</span>
-        </div>
-        <button type="button" class="live-heart-btn ${frame.liked ? "liked" : ""}" onclick="toggleLiveHeart(${idx}, event)" title="Like">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </button>
-        <div class="live-frame-bottom">
-          <div class="live-frame-title">${escapeHtml(frame.title || "Live")}</div>
-          <div class="live-frame-views">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>${escapeHtml(frame.views || "0")}</span>
-          </div>
-        </div>
-      `;
-      strip.appendChild(card);
-    });
+    if (autoScrollTimer) {
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
+    }
+
+    strip.ontouchstart = () => {
+      isUserTouchingLive = true;
+      if (resumeScrollTimeout) clearTimeout(resumeScrollTimeout);
+    };
+    strip.ontouchend = () => {
+      isUserTouchingLive = false;
+      if (resumeScrollTimeout) clearTimeout(resumeScrollTimeout);
+      resumeScrollTimeout = setTimeout(() => {
+        isUserTouchingLive = false;
+      }, 1500);
+    };
+
+    autoScrollTimer = setInterval(() => {
+      if (isUserTouchingLive) return;
+      const halfWidth = strip.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+      strip.scrollLeft += 1;
+      if (strip.scrollLeft >= halfWidth) {
+        strip.scrollLeft -= halfWidth;
+      }
+    }, 24);
   }
 
   function populateLiveFrameSelector() {
+    normalizeLiveFrames();
     const sel = document.getElementById("liveFrameSelect");
     if (!sel) return;
     sel.innerHTML = "";
     state.liveFrames.forEach((f, idx) => {
       const opt = document.createElement("option");
       opt.value = String(idx);
-      opt.textContent = `LIVE Slot #${idx + 1} — ${f.title || "Live"}`;
+      opt.textContent = `LIVE Frame #${idx + 1} — ${f.title || "Live"}`;
       sel.appendChild(opt);
     });
     loadLiveFrameToEditor();
@@ -1066,7 +1103,7 @@
     if (!file) return;
     processCardFile(file, (mediaObj) => {
       pendingLiveMedia = mediaObj;
-      setAdminMsg(`LIVE স্লটের জন্য ${mediaObj.isGif ? "GIF" : "মিডিয়া"} রেডি হয়েছে—Save LIVE Frame চাপুন।`);
+      setAdminMsg(`LIVE ফ্রেমের জন্য ${mediaObj.isGif ? "GIF" : "মিডিয়া"} রেডি হয়েছে—Save LIVE Frame চাপুন।`);
     });
   }
 
@@ -1091,7 +1128,7 @@
     populateLiveFrameSelector();
     sel.value = String(idx);
     loadLiveFrameToEditor();
-    setAdminMsg(`LIVE Slot #${idx + 1} সেভ হয়েছে!`);
+    setAdminMsg(`LIVE Frame #${idx + 1} সেভ হয়েছে!`);
   }
 
   function handleTopBtn(type, el) {

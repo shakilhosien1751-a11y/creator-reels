@@ -178,27 +178,6 @@
       pointer-events: none;
     }
 
-    .step-badge {
-      position: absolute;
-      top: 9px;
-      right: 9px;
-      z-index: 3;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(9, 6, 9, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffd1e0;
-      pointer-events: none;
-    }
-
-    .step-badge.ready {
-      background: rgba(255, 46, 116, 0.9);
-      color: #fff;
-      border-color: transparent;
-    }
-
     .center-play-btn {
       position: absolute;
       top: 46%;
@@ -591,7 +570,7 @@
     const PIN_STORAGE_KEY = "rosh_hosting_pin_v1";
     const DEFAULT_PIN = "1234";
     const ITEMS_PER_PAGE = 8;
-    const MAX_GIF_BYTES = 1.5 * 1024 * 1024; // ~1.5MB safety cap for GIF in localStorage
+    const MAX_GIF_BYTES = 1.5 * 1024 * 1024;
 
     let isUnlocked = false;
     let activeCategory = "All";
@@ -735,15 +714,11 @@
       const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
       grid.innerHTML = pageItems
-        .map((item) => {
-          const isReadyForVideo = visitedOnceIds.has(item.id);
-          return `
+        .map(
+          (item) => `
             <div class="grid-card" onclick="openCardLink('${item.id}')">
               <img src="${escapeAttr(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />
               <div class="card-gradient"></div>
-              <div class="step-badge ${isReadyForVideo ? "ready" : ""}">
-                ${isReadyForVideo ? "2nd Click: Video" : "1st Click: Ad"}
-              </div>
               <div class="center-play-btn">
                 <div class="center-play-triangle"></div>
               </div>
@@ -755,8 +730,8 @@
                 </div>
               </div>
             </div>
-          `;
-        })
+          `
+        )
         .join("");
 
       document.getElementById("pageIndicator").textContent = `Part ${currentPage} / ${totalPages}`;
@@ -768,18 +743,13 @@
 
       if (!visitedOnceIds.has(id)) {
         visitedOnceIds.add(id);
-        renderGrid();
-        showToast("Ad opened! Click again for video.");
         openExternalUrl(item.adLink || adConfig.Hot);
       } else {
         visitedOnceIds.delete(id);
-        renderGrid();
-        showToast("Opening video...");
         openExternalUrl(item.link);
       }
     };
 
-    // Unified Image + GIF gallery upload handler
     const galleryInput = document.getElementById("galleryMediaInput");
 
     window.triggerGalleryUpload = function (cardId) {
@@ -858,253 +828,4 @@
       document.getElementById("adHotInput").value = adConfig.Hot || "";
       document.getElementById("adNewsInput").value = adConfig.News || "";
       document.getElementById("adFutureInput").value = adConfig.Future || "";
-      document.getElementById("adNextInput").value = adConfig.Next || "";
-    }
-
-    function renderAdminList() {
-      syncAdInputs();
-      const box = document.getElementById("adminItemsList");
-      box.innerHTML = items
-        .map(
-          (item, i) => `
-          <div class="admin-card-editor">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px;">#${i + 1} — ${escapeHtml(item.title)}</strong>
-              <button class="btn-danger" onclick="removeCard('${item.id}')">Delete</button>
-            </div>
-            <label class="field-label">Title</label>
-            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${item.id}', 'title', this.value)" />
-            <div class="admin-grid-2">
-              <div>
-                <label class="field-label">Custom Views</label>
-                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="editCard('${item.id}', 'views', Number(this.value))" />
-              </div>
-              <div>
-                <label class="field-label">Category</label>
-                <select class="admin-select" onchange="editCard('${item.id}', 'category', this.value)">
-                  <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
-                  <option value="News" ${item.category === "News" ? "selected" : ""}>News</option>
-                  <option value="Future" ${item.category === "Future" ? "selected" : ""}>Future</option>
-                </select>
-              </div>
-            </div>
-            <label class="field-label">1st Click Ads Link</label>
-            <input class="admin-input" type="url" value="${escapeAttr(item.adLink || '')}" onchange="editCard('${item.id}', 'adLink', this.value)" />
-            <label class="field-label">2nd Click Video Link</label>
-            <input class="admin-input" type="url" value="${escapeAttr(item.link || '')}" onchange="editCard('${item.id}', 'link', this.value)" />
-            <label class="field-label">Image / GIF (Gallery Upload or URL)</label>
-            <div class="upload-row">
-              <img class="mini-preview" src="${escapeAttr(item.thumbnail)}" alt="preview" />
-              <button class="upload-btn" type="button" onclick="triggerGalleryUpload('${item.id}')">
-                <span>🖼️🎞️</span>
-                <span>Upload Image / GIF</span>
-              </button>
-            </div>
-            <input class="admin-input" type="text" value="${escapeAttr(item.thumbnail || '')}" placeholder="Or paste Image / GIF URL..." onchange="editCard('${item.id}', 'thumbnail', this.value)" />
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    window.editCard = function (id, field, val) {
-      const target = items.find((i) => i.id === id);
-      if (!target) return;
-      const prev = target[field];
-      target[field] = val;
-      if (saveItems()) {
-        renderGrid();
-        if (field === "thumbnail") renderAdminList();
-        showToast("Saved");
-      } else {
-        target[field] = prev;
-      }
-    };
-
-    window.removeCard = function (id) {
-      items = items.filter((i) => i.id !== id);
-      visitedOnceIds.delete(id);
-      saveItems();
-      renderGrid();
-      renderAdminList();
-      showToast("Deleted");
-    };
-
-    const pinModal = document.getElementById("pinModal");
-    const adminModal = document.getElementById("adminModal");
-    const pinInput = document.getElementById("adminPinInput");
-
-    function triggerOwnerAccess() {
-      if (isUnlocked) {
-        renderAdminList();
-        adminModal.classList.add("open");
-      } else {
-        pinInput.value = "";
-        pinModal.classList.add("open");
-        setTimeout(() => pinInput.focus(), 120);
-      }
-    }
-
-    let tapCount = 0;
-    let tapTimer = null;
-
-    function handleSecretTap() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => {
-        tapCount = 0;
-      }, 500);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        triggerOwnerAccess();
-      }
-    }
-
-    document.getElementById("menuTrigger").onclick = handleSecretTap;
-    document.getElementById("brandTapZone").onclick = handleSecretTap;
-    document.getElementById("navProfile").onclick = handleSecretTap;
-
-    document.getElementById("closePinBtn").onclick = () => pinModal.classList.remove("open");
-    pinModal.onclick = (e) => {
-      if (e.target === pinModal) pinModal.classList.remove("open");
-    };
-
-    document.getElementById("verifyPinBtn").onclick = () => {
-      if (pinInput.value === getPin()) {
-        isUnlocked = true;
-        pinModal.classList.remove("open");
-        renderAdminList();
-        adminModal.classList.add("open");
-      } else {
-        showToast("Wrong PIN");
-      }
-    };
-
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("verifyPinBtn").click();
-    });
-
-    document.getElementById("lockAdminBtn").onclick = () => {
-      isUnlocked = false;
-      adminModal.classList.remove("open");
-      showToast("Locked");
-    };
-
-    document.getElementById("changePinBtn").onclick = () => {
-      const nextPin = prompt("New PIN (min 4 chars):");
-      if (!nextPin || nextPin.trim().length < 4) return;
-      setPin(nextPin.trim());
-      showToast("PIN updated");
-    };
-
-    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
-    adminModal.onclick = (e) => {
-      if (e.target === adminModal) adminModal.classList.remove("open");
-    };
-
-    document.getElementById("addItemBtn").onclick = () => {
-      const nextNum = items.length + 1;
-      items.unshift({
-        id: String(Date.now()),
-        title: `New Clip #${nextNum}`,
-        views: 0,
-        category: "Hot",
-        adLink: adConfig.Hot || "https://example.com/ad",
-        link: `https://scandales.lovable.app/${nextNum}`,
-        thumbnail: THUMBS[nextNum % THUMBS.length]
-      });
-      saveItems();
-      renderGrid();
-      renderAdminList();
-      showToast("Added");
-    };
-
-    document.getElementById("resetVisitsBtn").onclick = () => {
-      visitedOnceIds.clear();
-      renderGrid();
-      showToast("2-click states reset");
-    };
-
-    document.getElementById("zeroAllViewsBtn").onclick = () => {
-      items = items.map((i) => ({ ...i, views: 0 }));
-      saveItems();
-      renderGrid();
-      renderAdminList();
-      showToast("Views reset to 0");
-    };
-
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify({ items, adConfig }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "cards-and-ads.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    };
-
-    document.getElementById("searchToggleBtn").onclick = () => {
-      const drawer = document.getElementById("searchDrawer");
-      drawer.classList.toggle("open");
-      if (drawer.classList.contains("open")) {
-        setTimeout(() => document.getElementById("searchInput").focus(), 100);
-      }
-    };
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      currentPage = 1;
-      renderGrid();
-    });
-
-    document.getElementById("categoryPills").addEventListener("click", (e) => {
-      const pill = e.target.closest(".cat-pill");
-      if (!pill) return;
-      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeCategory = pill.dataset.cat;
-      currentPage = 1;
-      renderGrid();
-
-      if (activeCategory !== "All" && adConfig[activeCategory]) {
-        openExternalUrl(adConfig[activeCategory]);
-      }
-    });
-
-    document.getElementById("nextPartBtn").onclick = () => {
-      const filtered = getFilteredItems();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-      currentPage = currentPage < totalPages ? currentPage + 1 : 1;
-      renderGrid();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (adConfig.Next) {
-        openExternalUrl(adConfig.Next);
-      }
-    };
-
-    document.getElementById("navHome").onclick = () => {
-      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      document.getElementById("navHome").classList.add("active");
-      activeCategory = "All";
-      currentPage = 1;
-      document.querySelectorAll(".cat-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
-      renderGrid();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    document.getElementById("navTrending").onclick = () => {
-      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      document.getElementById("navTrending").classList.add("active");
-      activeCategory = "Hot";
-      currentPage = 1;
-      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === "Hot"));
-      renderGrid();
-      if (adConfig.Hot) {
-        openExternalUrl(adConfig.Hot);
-      }
-    };
-
-    renderGrid();
-  </script>
-</body>
-</html>
+      document.getElementById("adNextInput").value =

@@ -2,251 +2,553 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Card & Video Thumbnail Promo Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>9:16 Video Card & Adsterra Link Studio</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #2d3748;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --primary: #2563eb;
       --success: #10b981;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
-      line-height: 1.5;
+      padding: 14px;
+      padding-bottom: 40px;
     }
-    .container {
-      max-width: 1100px;
+    .app {
+      max-width: 480px;
       margin: 0 auto;
     }
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    header h1 { margin: 0 0 6px; font-size: 1.75rem; color: #fff; }
-    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-    .panel {
-      background: var(--card);
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
     }
-    .panel h2 {
-      margin: 0 0 16px;
-      font-size: 1.15rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+    .top-bar h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
     }
-    .form-group { margin-bottom: 16px; }
-    label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      color: #cbd5e1;
-      font-weight: 500;
+    .badge-916 {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
     }
-    input[type="text"], input[type="url"], select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
+
+    /* 9:16 Live Preview Frame */
+    .preview-section {
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #0f172a;
-      color: #fff;
-      font-size: 0.95rem;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
-    input[type="file"] {
-      width: 100%;
-      padding: 12px;
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      background: #0f172a;
+    .preview-label {
+      font-size: 0.85rem;
       color: var(--muted);
-      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
     }
-    .row { display: flex; gap: 12px; }
-    .row > div { flex: 1; }
-    .checkbox-row {
+    .phone-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 620px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #374151;
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: #0f172a;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      justify-content: center;
     }
-    .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+    canvas#reelCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Controls Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: #f3f4f6;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: #d1d5db;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input[type="text"], input[type="url"], select, input[type="range"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 0.92rem;
+    }
+    input[type="range"] { padding: 4px 0; accent-color: var(--accent); }
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px dashed #4b5563;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .chip:active { background: var(--primary); }
+
     .btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border: none;
-      border-radius: 9px;
-      font-size: 1rem;
-      font-weight: 600;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
       margin-top: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
     .btn-success { background: var(--success); color: #052e16; }
-    .btn-success:hover { filter: brightness(1.08); }
 
-    /* Facebook Preview Card */
-    .fb-card {
-      background: #242526;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #3a3b3c;
-      max-width: 500px;
-      margin: 0 auto;
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      background: #061813;
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      padding: 12px;
     }
-    .fb-header {
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .fb-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-    }
-    .fb-meta-name { font-weight: 600; font-size: 0.92rem; color: #e4e6eb; }
-    .fb-meta-sub { font-size: 0.78rem; color: #b0b3b8; }
-    .fb-canvas-wrap {
-      position: relative;
-      background: #000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 250px;
-    }
-    canvas {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-    .fb-footer {
-      background: #3a3b3c;
-      padding: 10px 14px;
-    }
-    .fb-domain {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: #b0b3b8;
-      letter-spacing: 0.5px;
-    }
-    .fb-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #e4e6eb;
-      margin: 2px 0;
-    }
-    .fb-desc {
+    .result-box.show { display: block; }
+    .link-out {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #047857;
+      background: #022c22;
+      color: #6ee7b7;
       font-size: 0.82rem;
-      color: #b0b3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 8px 0;
     }
-    .guide-box {
-      margin-top: 18px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
     }
-    .guide-box strong { color: #38bdf8; }
-    .guide-box ol { margin: 8px 0 0 18px; padding: 0; }
-    .guide-box li { margin-bottom: 5px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Social Card & Video Link Generator</h1>
-      <p>ছবিতে ভিডিও প্লে বাটন ও সেকেন্ড বসান এবং ফেসবুকে প্রমোট করার জন্য ক্লিকেবল লিংক পেজ তৈরি করুন</p>
-    </header>
+  <div class="app">
+    <div class="top-bar">
+      <h1>9:16 Video & Adsterra Link</h1>
+      <span class="badge-916">9:16 FULL</span>
+    </div>
 
-    <div class="grid">
-      <!-- Left: Controls -->
-      <div class="panel">
-        <h2>১. ছবি ও ভিডিও সেটিংস</h2>
+    <!-- Live 9:16 Preview -->
+    <div class="preview-section">
+      <div class="preview-label">
+        <span>লাইভ প্রিভিউ ডিসপ্লে (৯:১৬)</span>
+        <span id="statusText">ছবি সিলেক্ট করুন</span>
+      </div>
+      <div class="phone-frame">
+        <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+      </div>
+    </div>
 
-        <div class="form-group">
-          <label>ছবি আপলোড করুন (JPG / PNG / WebP)</label>
-          <input type="file" id="imageInput" accept="image/*" />
-        </div>
+    <!-- Step 1: Gallery Image & Duration -->
+    <div class="card">
+      <h2>১. গ্যালারি থেকে ছবি ও ভিডিও সময়</h2>
 
-        <div class="form-group">
-          <div class="checkbox-row">
-            <input type="checkbox" id="showPlayBtn" checked />
-            <label for="showPlayBtn" style="margin:0; cursor:pointer;">ছবির সামনে ভিডিও প্লে বাটন (Play Icon) দেখান</label>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="form-group">
-            <label>ভিডিও সেকেন্ড / সময়</label>
-            <input type="text" id="durationText" value="0:24" placeholder="যেমন: 0:15 বা 1:20" />
-          </div>
-          <div class="form-group">
-            <label>প্লে বাটন স্টাইল</label>
-            <select id="btnStyle">
-              <option value="glass">Glass Circle (গ্লাস সার্কেল)</option>
-              <option value="youtube">Red Pill (লাল ভিডিও বাটন)</option>
-              <option value="dark">Dark Minimal (ডার্ক আইকন)</option>
-            </select>
-          </div>
-        </div>
-
-        <h2>২. ফেসবুক প্রোমো লিংক সেটিংস</h2>
-
-        <div class="form-group">
-          <label>টার্গেট প্রোমো লিংক (যে লিংকে ভিজিটর যাবে)</label>
-          <input type="url" id="targetUrl" placeholder="https://your-offer-or-website.com" value="https://example.com" />
-        </div>
-
-        <div class="row">
-          <div class="form-group">
-            <label>কার্ডের শিরোনাম (Headline)</label>
-            <input type="text" id="cardTitle" value="পুরো ভিডিওটি দেখতে এখানে ক্লিক করুন ▶️" />
-          </div>
-          <div class="form-group">
-            <label>ডিসপ্লে ডোমেইন নাম</label>
-            <input type="text" id="displayDomain" value="WATCH-VIDEO.COM" />
-          </div>
-        </div>
-
-        <button class="btn btn-primary" id="downloadImgBtn">📥 শুধু ছবিটি ডাউনলোড করুন (PNG)</button>
-        <button class="btn btn-success" id="downloadHtmlBtn">🚀 ফেসবুক প্রোমো লিংক ফাইল তৈরি করুন (index.html)</button>
+      <div class="field">
+        <label>গ্যালারি থেকে ছবি সিলেক্ট করুন</label>
+        <input type="file" id="galleryInput" accept="image/*" />
       </div>
 
-      <!-- Right: Live Preview -->
-      <div class="panel">
-        <h2>লাইভ ফেসবুক ফিড প্রিভিউ</h2>
+      <div class="field">
+        <label>ভিডিও সময় (যেমন: ২০ মিনিট = 20:00 বা ১০ মিনিট = 10:00)</label>
+        <input type="text" id="durationInput" value="20:00" placeholder="যেমন: 20:00 বা 10:00" />
+        <div class="chips">
+          <button type="button" class="chip" data-dur="10:00">10:00 (১০ মি.)</button>
+          <button type="button" class="chip" data-dur="20:00">20:00 (২০ মি.)</button>
+          <button type="button" class="chip" data-dur="05:30">05:30</button>
+          <button type="button" class="chip" data-dur="00:45">00:45</button>
+        </div>
+      </div>
 
-        <div class="fb-card">
-          <div class="fb-header">
-            <div class="fb-avatar"></div>
-            <div>
-              <div class="fb-meta-name">Your Page Name
+      <div class="field">
+        <label>ছবির পজিশন / জুম অ্যাডজাস্ট</label>
+        <input type="range" id="zoomRange" min="1" max="1.6" step="0.02" value="1" />
+      </div>
+    </div>
+
+    <!-- Step 2: Custom Play Button -->
+    <div class="card">
+      <h2>২. নিজের পছন্দমতো প্লে বাটন আইকন</h2>
+
+      <div class="two-col">
+        <div class="field">
+          <label>প্লে বাটন স্টাইল</label>
+          <select id="playStyle">
+            <option value="custom">নিজের আপলোড করা আইকন</option>
+            <option value="circle-glass" selected>Glass Circle Play</option>
+            <option value="red-pill">Red Video Pill</option>
+            <option value="neon-ring">Neon Ring Play</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>প্লে বাটন সাইজ</label>
+          <input type="range" id="playSize" min="50" max="160" step="2" value="96" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>নিজের প্লে বাটন আইকন আপলোড করুন (PNG / SVG / ছবি)</label>
+        <input type="file" id="customIconInput" accept="image/*" />
+      </div>
+    </div>
+
+    <!-- Step 3: Adsterra Link & Submit -->
+    <div class="card">
+      <h2>৩. Adsterra লিংক ও সাবমিট</h2>
+
+      <div class="field">
+        <label>আপনার Adsterra ডাইরেক্ট লিংক দিন</label>
+        <input type="url" id="adsterraUrl" placeholder="https://www.effectivegatecpm.com/..." />
+      </div>
+
+      <div class="field">
+        <label>ফেসবুক প্রিভিউ টাইটেল</label>
+        <input type="text" id="fbTitle" value="Full Video Watch Now ▶️" />
+      </div>
+
+      <button type="button" class="btn btn-primary" id="submitBtn">✅ সাবমিট ও লিংক তৈরি করুন</button>
+      <button type="button" class="btn btn-dark" id="downloadImgBtn">📥 প্লে-বাটনসহ ৯:১৬ ছবি ডাউনলোড (PNG)</button>
+
+      <div class="result-box" id="resultBox">
+        <strong style="color:#34d399; font-size:0.9rem;">লিংক ও রিডাইরেক্ট ফাইল তৈরি হয়েছে!</strong>
+        <input type="text" class="link-out" id="generatedLink" readonly />
+        <button type="button" class="btn btn-dark" id="copyLinkBtn">📋 লিংক কপি করুন</button>
+        <button type="button" class="btn btn-success" id="downloadPageBtn">🌐 ফেসবুক শেয়ার পেজ ডাউনলোড (index.html)</button>
+        <p class="note">
+          ফেসবুকে শেয়ার করলে যেন প্লে-বাটনওয়ালা ছবি প্রিভিউ দেখায়, সেজন্য ডাউনলোড করা <strong>৯:১৬ ছবি</strong> ও <strong>index.html</strong> ফাইলটি যেকোনো ফ্রি হোস্টিং (যেমন Netlify Drop)-এ আপলোড করে ওই লাইভ লিংকটি ফেসবুকে পোস্ট করবেন।
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('reelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const galleryInput = document.getElementById('galleryInput');
+    const durationInput = document.getElementById('durationInput');
+    const zoomRange = document.getElementById('zoomRange');
+    const playStyle = document.getElementById('playStyle');
+    const playSize = document.getElementById('playSize');
+    const customIconInput = document.getElementById('customIconInput');
+    const adsterraUrl = document.getElementById('adsterraUrl');
+    const fbTitle = document.getElementById('fbTitle');
+    const statusText = document.getElementById('statusText');
+
+    const submitBtn = document.getElementById('submitBtn');
+    const downloadImgBtn = document.getElementById('downloadImgBtn');
+    const resultBox = document.getElementById('resultBox');
+    const generatedLink = document.getElementById('generatedLink');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const downloadPageBtn = document.getElementById('downloadPageBtn');
+
+    let mainImage = null;
+    let customPlayIcon = null;
+    let lastGeneratedUrl = '';
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawFrame() {
+      const W = 1080;
+      const H = 1920;
+      canvas.width = W;
+      canvas.height = H;
+
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, W, H);
+
+      if (mainImage) {
+        const zoom = parseFloat(zoomRange.value) || 1;
+        const scale = Math.max(W / mainImage.width, H / mainImage.height) * zoom;
+        const drawW = mainImage.width * scale;
+        const drawH = mainImage.height * scale;
+        const dx = (W - drawW) / 2;
+        const dy = (H - drawH) / 2;
+        ctx.drawImage(mainImage, dx, dy, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '600 42px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('গ্যালারি থেকে ৯:১৬ ছবি দিন', W / 2, H / 2 - 140);
+      }
+
+      // Bottom subtle gradient
+      const grad = ctx.createLinearGradient(0, H * 0.72, 0, H);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.72)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, H * 0.72, W, H * 0.28);
+
+      // Play button
+      const cx = W / 2;
+      const cy = H / 2;
+      const size = parseInt(playSize.value, 10) || 96;
+      const style = playStyle.value;
+
+      if (style === 'custom' && customPlayIcon) {
+        ctx.save();
+        const iw = size * 1.6;
+        const ih = (customPlayIcon.height / customPlayIcon.width) * iw || iw;
+        ctx.drawImage(customPlayIcon, cx - iw / 2, cy - ih / 2, iw, ih);
+        ctx.restore();
+      } else {
+        ctx.save();
+        if (style === 'red-pill') {
+          const rw = size * 2.1;
+          const rh = size * 1.45;
+          roundRect(ctx, cx - rw / 2, cy - rh / 2, rw, rh, rh * 0.28);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.94)';
+          ctx.fill();
+        } else if (style === 'neon-ring') {
+          ctx.beginPath();
+          ctx.arc(cx, cy, size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#38bdf8';
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(cx, cy, size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
+          ctx.fill();
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.stroke();
+        }
+
+        const tri = size * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(cx - tri * 0.6, cy - tri);
+        ctx.lineTo(cx + tri * 1.15, cy);
+        ctx.lineTo(cx - tri * 0.6, cy + tri);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Custom Duration Badge (e.g. 20:00 or 10:00)
+      const dur = durationInput.value.trim();
+      if (dur) {
+        ctx.save();
+        ctx.font = '700 42px sans-serif';
+        const tw = ctx.measureText(dur).width;
+        const padX = 24;
+        const padY = 12;
+        const bw = tw + padX * 2;
+        const bh = 42 + padY * 2;
+        const bx = W - bw - 36;
+        const by = H - bh - 54;
+
+        roundRect(ctx, bx, by, bw, bh, 12);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dur, bx + bw / 2, by + bh / 2 + 2);
+        ctx.restore();
+      }
+    }
+
+    galleryInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          mainImage = img;
+          statusText.textContent = 'ছবি লোড হয়েছে';
+          drawFrame();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    customIconInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          customPlayIcon = img;
+          playStyle.value = 'custom';
+          drawFrame();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        durationInput.value = btn.dataset.dur;
+        drawFrame();
+      });
+    });
+
+    [durationInput, zoomRange, playStyle, playSize].forEach((el) => {
+      el.addEventListener('input', drawFrame);
+      el.addEventListener('change', drawFrame);
+    });
+
+    downloadImgBtn.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'reel-9x16-video-card.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const target = adsterraUrl.value.trim();
+      if (!target) {
+        alert('আগে আপনার Adsterra লিংকটি দিন।');
+        return;
+      }
+      const encodedTarget = encodeURIComponent(target);
+      const encodedTitle = encodeURIComponent(fbTitle.value.trim() || 'Watch Video');
+      const baseHref = window.location.href.startsWith('http')
+        ? window.location.href.split('?')[0]
+        : 'https://your-site.netlify.app/index.html';
+
+      lastGeneratedUrl = `${baseHref}?go=${encodedTarget}&t=${encodedTitle}`;
+      generatedLink.value = lastGeneratedUrl;
+      resultBox.classList.add('show');
+    });
+
+    copyLinkBtn.addEventListener('click', () => {
+      generatedLink.select();
+      navigator.clipboard?.writeText(generatedLink.value);
+      copyLinkBtn.textContent = '✅ কপি হয়েছে!';
+      setTimeout(() => { copyLinkBtn.textContent = '📋 লিংক কপি করুন'; }, 1800);
+    });
+
+    downloadPageBtn.addEventListener('click', () => {
+      const target = (adsterraUrl.value.trim() || 'https://example.com').replace(/"/g, '&quot;');
+      const title = (fbTitle.value.trim() || 'Watch Video').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const imgData = canvas.toDataURL('image/jpeg', 0.86);
+
+      const pageHtml = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title}</title>
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:image" content="${imgData}" />
+  <meta http-equiv="refresh" content="1;url=${target}" />
+  <style>
+    body { margin: 0; background: #090d16; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    a { display: block; width: 100%; max-width: 480px; }
+    img { width: 100%; height: auto; display: block; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <a href="${target}"><img src="${imgData}" alt="${title}" /></a>
+  <script>setTimeout(function(){ window.location.replace("${target}"); }, 700);<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([pageHtml], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    });
+
+    drawFrame();
+  </script>
+</body>
+</html>

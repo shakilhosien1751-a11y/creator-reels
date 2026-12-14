@@ -67,7 +67,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 14px 12px;
+      padding: 11px 14px 8px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -94,11 +94,139 @@
       box-shadow: 0 4px 16px rgba(255, 42, 112, 0.45);
     }
 
+    /* Top Live Strip matching the uploaded video */
+    .featured-live-section {
+      padding: 4px 0 12px;
+    }
+
+    .live-strip {
+      display: flex;
+      gap: 10px;
+      padding: 0 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .live-strip::-webkit-scrollbar { display: none; }
+
+    .live-frame-card {
+      position: relative;
+      flex: 0 0 156px;
+      height: 236px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #2b0918;
+      border: 1px solid rgba(255, 77, 136, 0.24);
+      scroll-snap-align: start;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52);
+      transition: transform 0.14s ease;
+    }
+
+    .live-frame-card:active {
+      transform: scale(0.97);
+    }
+
+    .live-frame-card img,
+    .live-frame-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .live-frame-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 3, 9, 0.16) 0%, rgba(16, 3, 9, 0.08) 45%, rgba(12, 2, 7, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ff256d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: 0 3px 10px rgba(255, 37, 109, 0.5);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: livePulse 1.2s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    .live-heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(24, 10, 16, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+    }
+
+    .live-heart-btn.liked {
+      color: #ff2a70;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .live-frame-bottom {
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 10px;
+      z-index: 3;
+    }
+
+    .live-frame-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-frame-views {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #e6ccd7;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      padding: 0 14px;
+      padding: 4px 14px 0;
     }
 
     .media-card {
@@ -472,6 +600,14 @@
       border-radius: 6px;
       background: #330d1e;
     }
+
+    .live-slot-box {
+      background: #1a050f;
+      border: 1px solid rgba(255, 77, 136, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -503,6 +639,11 @@
       <button type="button" class="chip" id="chipSexy" onclick="handleTopBtn('Sexy', this)">Sexy</button>
       <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">Hot Girls</button>
     </div>
+
+    <!-- Top Sliding LIVE GIF Strip (Matches Uploaded Video) -->
+    <section class="featured-live-section" id="featuredLiveSection">
+      <div class="live-strip" id="liveFrameStrip"></div>
+    </section>
 
     <main class="grid-2col" id="cardsGrid"></main>
 
@@ -548,46 +689,68 @@
       </div>
 
       <div id="adminControlsBox" style="display:none;">
-        <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
+        <strong style="font-size:13px; color:#ff8cb3;">উপরের LIVE স্লাইড ফ্রেম কাস্টমাইজ</strong>
+        <div class="live-slot-box">
+          <label style="margin-top:0;">কোন LIVE স্লট এডিট করবেন?</label>
+          <select id="liveFrameSelect" onchange="loadLiveFrameToEditor()"></select>
 
-        <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
-        <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
+          <label>GIF ইমেজ বা ছবি আপলোড করুন (LIVE স্লটে বসবে)</label>
+          <input type="file" id="liveFrameGifInput" accept="image/gif,.gif,image/*,video/*" onchange="handleLiveGifUpload(this.files[0])" />
 
-        <label>১. All বাটন লিংক (ওপরের All বাটন)</label>
-        <input type="url" id="cfgAllLink" placeholder="https://adsterra-link-for-all.com" />
+          <label>LIVE স্লটের টাইটেল</label>
+          <input type="text" id="liveFrameTitleInput" placeholder="Just You And Me" />
 
-        <label>২. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
-        <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
+          <label>LIVE স্লটের ভিউ সংখ্যা</label>
+          <input type="text" id="liveFrameViewsInput" placeholder="0" />
 
-        <label>৩. Sexy বাটন লিংক (ওপরের Sexy বাটন)</label>
-        <input type="url" id="cfgSexyLink" placeholder="https://adsterra-link-for-sexy.com" />
+          <label>LIVE স্লটে ক্লিক করলে যে লিংকে যাবে</label>
+          <input type="url" id="liveFrameLinkInput" placeholder="https://your-adsterra-link.com" />
 
-        <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
-        <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
-
-        <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
-        <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
-
-        <div class="row-2">
-          <div>
-            <label>Play Triangle Color</label>
-            <input type="color" id="cfgTriangleColor" value="#ff2a70" />
-          </div>
-          <div>
-            <label>Default Card Tag</label>
-            <select id="cfgDefaultCat">
-              <option value="Hot">Hot</option>
-              <option value="Sexy">Sexy</option>
-              <option value="HotGirls">HotGirls</option>
-            </select>
-          </div>
+          <button type="button" class="btn-pink" onclick="saveLiveFrame()">Save LIVE Frame</button>
         </div>
 
-        <button type="button" class="btn-pink" onclick="saveAllLinksAndSettings()">Save All Links & Settings</button>
+        <div class="divider">
+          <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
+
+          <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
+          <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
+
+          <label>১. All বাটন লিংক (ওপরের All বাটন)</label>
+          <input type="url" id="cfgAllLink" placeholder="https://adsterra-link-for-all.com" />
+
+          <label>২. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
+          <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
+
+          <label>৩. Sexy বাটন লিংক (ওপরের Sexy বাটন)</label>
+          <input type="url" id="cfgSexyLink" placeholder="https://adsterra-link-for-sexy.com" />
+
+          <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
+          <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
+
+          <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
+          <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
+
+          <div class="row-2">
+            <div>
+              <label>Play Triangle Color</label>
+              <input type="color" id="cfgTriangleColor" value="#ff2a70" />
+            </div>
+            <div>
+              <label>Default Card Tag</label>
+              <select id="cfgDefaultCat">
+                <option value="Hot">Hot</option>
+                <option value="Sexy">Sexy</option>
+                <option value="HotGirls">HotGirls</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-pink" onclick="saveAllLinksAndSettings()">Save All Links & Settings</button>
+        </div>
 
         <div class="divider">
-          <strong style="font-size:13px; color:#ff8cb3;">একসাথে ২০টি ইমেজ / GIF আপলোড ও Edit</strong>
-          <label>গ্যালারি থেকে একসাথে ২০টি পর্যন্ত ছবি বা GIF সিলেক্ট করুন</label>
+          <strong style="font-size:13px; color:#ff8cb3;">একসাথে ১০টি ইমেজ / GIF আপলোড ও Edit</strong>
+          <label>গ্যালারি থেকে একসাথে ১০টি পর্যন্ত ছবি বা GIF সিলেক্ট করুন</label>
           <input type="file" id="mediaUploadInput" accept="image/*,.gif,video/*" multiple onchange="handleMediaUpload(this.files)" />
 
           <div class="row-2">
@@ -605,7 +768,7 @@
           <input type="url" id="newCardLink" placeholder="Optional custom link for this batch" />
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-            <span style="font-size:12px; color:#d5bcc7;" id="slotCounterLabel">মোট কার্ড: 20 / 20</span>
+            <span style="font-size:12px; color:#d5bcc7;" id="slotCounterLabel">মোট কার্ড: 10 / 10</span>
             <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
           </div>
 
@@ -667,22 +830,68 @@
   const DB_NAME = "HeartFeedStudioDB";
   const STORE_NAME = "appStateStore";
   const AUTH_KEY = "heart_feed_admin_pass";
-  const MAX_CARDS = 20;
+  const MAX_CARDS = 10;
 
   let activeCategory = "All";
   let editingCardIndex = null;
   let pendingEditMedia = null;
+  let pendingLiveMedia = null;
 
-  function makePlaceholder(bgHex, label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#1b0510"/></linearGradient></defs><rect width="540" height="960" fill="url(#g)"/><text x="50%" y="22%" fill="rgba(255,255,255,0.28)" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+  function makePlaceholder(bgHex, label, subText = "LIVE GIF") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="820" viewBox="0 0 540 820"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14040b"/></linearGradient></defs><rect width="540" height="820" fill="url(#g)"/><text x="50%" y="36%" fill="rgba(255,255,255,0.3)" font-family="sans-serif" font-size="36" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="43%" fill="rgba(255,140,180,0.45)" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${subText}</text></svg>`;
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
-  function buildDefault20Cards() {
+  function buildDefaultLiveFrames() {
+    return [
+      {
+        id: "live-1",
+        title: "Just You And Me",
+        views: "0",
+        liked: false,
+        link: "",
+        type: "image",
+        isGif: true,
+        src: makePlaceholder("#8b1e48", "LIVE #1", "UPLOAD GIF")
+      },
+      {
+        id: "live-2",
+        title: "TikTok",
+        views: "0",
+        liked: false,
+        link: "",
+        type: "image",
+        isGif: true,
+        src: makePlaceholder("#4e142d", "LIVE #2", "UPLOAD GIF")
+      },
+      {
+        id: "live-3",
+        title: "You Make My Heart Melt",
+        views: "0",
+        liked: false,
+        link: "",
+        type: "image",
+        isGif: true,
+        src: makePlaceholder("#7a1b43", "LIVE #3", "UPLOAD GIF")
+      },
+      {
+        id: "live-4",
+        title: "Lost In Your Eyes",
+        views: "0",
+        liked: false,
+        link: "",
+        type: "image",
+        isGif: true,
+        src: makePlaceholder("#3d1024", "LIVE #4", "UPLOAD GIF")
+      }
+    ];
+  }
+
+  function buildDefault10Cards() {
     const palette = ["#4c162d", "#8f244f", "#5e1936", "#9e2a58", "#3d1226", "#7a1f45", "#4f1830", "#87224b", "#571735", "#942754"];
     const tags = ["Hot", "Sexy", "HotGirls"];
     const arr = [];
-    for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= MAX_CARDS; i++) {
       arr.push({
         id: i,
         title: `Card #${i}`,
@@ -691,7 +900,7 @@
         link: "",
         type: "image",
         isGif: false,
-        src: makePlaceholder(palette[(i - 1) % palette.length], `Card #${i}`)
+        src: makePlaceholder(palette[(i - 1) % palette.length], `Card #${i}`, "9:16 CARD")
       });
     }
     return arr;
@@ -705,7 +914,8 @@
     sexyLink: "",
     hotGirlsLink: "",
     nextLink: "",
-    cards: buildDefault20Cards()
+    liveFrames: buildDefaultLiveFrames(),
+    cards: buildDefault10Cards()
   };
 
   function openDatabase() {
@@ -729,6 +939,10 @@
         const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (parsed && Array.isArray(parsed.cards)) {
           state = Object.assign(state, parsed);
+          state.cards = state.cards.slice(0, MAX_CARDS);
+          if (!Array.isArray(state.liveFrames) || !state.liveFrames.length) {
+            state.liveFrames = buildDefaultLiveFrames();
+          }
           return;
         }
       } catch (e) {}
@@ -742,6 +956,10 @@
         req.onsuccess = () => {
           if (req.result && Array.isArray(req.result.cards)) {
             state = Object.assign(state, req.result);
+            state.cards = state.cards.slice(0, MAX_CARDS);
+            if (!Array.isArray(state.liveFrames) || !state.liveFrames.length) {
+              state.liveFrames = buildDefaultLiveFrames();
+            }
           }
           resolve();
         };
@@ -751,6 +969,7 @@
   }
 
   async function saveState() {
+    state.cards = state.cards.slice(0, MAX_CARDS);
     try {
       const db = await openDatabase();
       const tx = db.transaction(STORE_NAME, "readwrite");
@@ -758,6 +977,121 @@
     } catch (e) {
       setAdminMsg("Storage error occurred.");
     }
+  }
+
+  async function toggleLiveHeart(idx, ev) {
+    ev.stopPropagation();
+    const frame = state.liveFrames[idx];
+    if (!frame) return;
+    frame.liked = !frame.liked;
+    await saveState();
+    renderLiveFrames();
+  }
+
+  function renderLiveFrames() {
+    const strip = document.getElementById("liveFrameStrip");
+    if (!strip) return;
+    strip.innerHTML = "";
+
+    const frames = Array.isArray(state.liveFrames) && state.liveFrames.length
+      ? state.liveFrames
+      : buildDefaultLiveFrames();
+
+    frames.forEach((frame, idx) => {
+      const card = document.createElement("div");
+      card.className = "live-frame-card";
+      card.onclick = () => {
+        const dest = (frame.link && frame.link.trim()) || state.defaultLink;
+        if (dest) window.location.href = dest;
+      };
+
+      const mediaEl = frame.type === "video"
+        ? `<video src="${frame.src}" autoplay muted loop playsinline></video>`
+        : `<img src="${frame.src}" alt="${escapeHtml(frame.title)}" loading="lazy" />`;
+
+      card.innerHTML = `
+        ${mediaEl}
+        <div class="live-frame-gradient"></div>
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <button type="button" class="live-heart-btn ${frame.liked ? "liked" : ""}" onclick="toggleLiveHeart(${idx}, event)" title="Like">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+        <div class="live-frame-bottom">
+          <div class="live-frame-title">${escapeHtml(frame.title || "Live")}</div>
+          <div class="live-frame-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(frame.views || "0")}</span>
+          </div>
+        </div>
+      `;
+      strip.appendChild(card);
+    });
+  }
+
+  function populateLiveFrameSelector() {
+    const sel = document.getElementById("liveFrameSelect");
+    if (!sel) return;
+    sel.innerHTML = "";
+    state.liveFrames.forEach((f, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `LIVE Slot #${idx + 1} — ${f.title || "Live"}`;
+      sel.appendChild(opt);
+    });
+    loadLiveFrameToEditor();
+  }
+
+  function loadLiveFrameToEditor() {
+    const sel = document.getElementById("liveFrameSelect");
+    const idx = parseInt(sel.value, 10) || 0;
+    const f = state.liveFrames[idx];
+    pendingLiveMedia = null;
+    const fileInput = document.getElementById("liveFrameGifInput");
+    if (fileInput) fileInput.value = "";
+    if (!f) return;
+    document.getElementById("liveFrameTitleInput").value = f.title || "";
+    document.getElementById("liveFrameViewsInput").value = f.views || "0";
+    document.getElementById("liveFrameLinkInput").value = f.link || "";
+  }
+
+  function handleLiveGifUpload(file) {
+    if (!file) return;
+    processCardFile(file, (mediaObj) => {
+      pendingLiveMedia = mediaObj;
+      setAdminMsg(`LIVE স্লটের জন্য ${mediaObj.isGif ? "GIF" : "মিডিয়া"} রেডি হয়েছে—Save LIVE Frame চাপুন।`);
+    });
+  }
+
+  async function saveLiveFrame() {
+    const sel = document.getElementById("liveFrameSelect");
+    const idx = parseInt(sel.value, 10) || 0;
+    const f = state.liveFrames[idx];
+    if (!f) return;
+
+    if (pendingLiveMedia) {
+      f.src = pendingLiveMedia.src;
+      f.type = pendingLiveMedia.type;
+      f.isGif = pendingLiveMedia.isGif;
+    }
+    f.title = document.getElementById("liveFrameTitleInput").value.trim() || f.title;
+    f.views = document.getElementById("liveFrameViewsInput").value.trim() || "0";
+    f.link = document.getElementById("liveFrameLinkInput").value.trim();
+
+    pendingLiveMedia = null;
+    await saveState();
+    renderLiveFrames();
+    populateLiveFrameSelector();
+    sel.value = String(idx);
+    loadLiveFrameToEditor();
+    setAdminMsg(`LIVE Slot #${idx + 1} সেভ হয়েছে!`);
   }
 
   function handleTopBtn(type, el) {
@@ -907,6 +1241,7 @@
   }
 
   function syncPanelInputs() {
+    populateLiveFrameSelector();
     document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
     document.getElementById("cfgAllLink").value = state.allLink || "";
     document.getElementById("cfgHotLink").value = state.hotLink || "";
@@ -947,8 +1282,8 @@
       }
       const img = new Image();
       img.onload = () => {
-        const targetW = 540;
-        const targetH = 960;
+        const targetW = 480;
+        const targetH = 854;
         const canvas = document.createElement("canvas");
         canvas.width = targetW;
         canvas.height = targetH;
@@ -967,7 +1302,7 @@
           sy = (img.height - sh) / 2;
         }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
-        cb({ type: "image", isGif: false, src: canvas.toDataURL("image/jpeg", 0.9) });
+        cb({ type: "image", isGif: false, src: canvas.toDataURL("image/jpeg", 0.82) });
       };
       img.src = ev.target.result;
     };
@@ -985,7 +1320,7 @@
 
     const remaining = MAX_CARDS - state.cards.length;
     if (remaining <= 0) {
-      setAdminMsg("সর্বোচ্চ ২০টি ইমেজ পূর্ণ হয়ে গেছে! নতুন ২০টি দিতে 'সব কার্ড মুছুন' চাপুন।");
+      setAdminMsg("সর্বোচ্চ ১০টি ইমেজ পূর্ণ হয়ে গেছে! নতুন ১০টি দিতে 'সব কার্ড মুছুন' চাপুন।");
       return;
     }
 
@@ -1016,7 +1351,7 @@
           await saveState();
           renderCards();
           renderAdminCardList();
-          setAdminMsg(`একসাথে ${done}টি ৯:১৬ ইমেজ/GIF আপলোড হয়েছে (মোট: ${state.cards.length}/20)`);
+          setAdminMsg(`একসাথে ${done}টি ৯:১৬ ইমেজ/GIF আপলোড হয়েছে (মোট: ${state.cards.length}/10)`);
         }
       });
     });
@@ -1028,12 +1363,12 @@
     await saveState();
     renderCards();
     renderAdminCardList();
-    setAdminMsg("সব কার্ড মুছে ফেলা হয়েছে। এখন একসাথে ২০টি নতুন ইমেজ আপলোড করুন।");
+    setAdminMsg("সব কার্ড মুছে ফেলা হয়েছে। এখন একসাথে ১০টি নতুন ইমেজ আপলোড করুন।");
   }
 
   function renderAdminCardList() {
     const list = document.getElementById("adminCardList");
-    document.getElementById("slotCounterLabel").textContent = `মোট কার্ড: ${state.cards.length} / 20`;
+    document.getElementById("slotCounterLabel").textContent = `মোট কার্ড: ${state.cards.length} / 10`;
     list.innerHTML = "";
     state.cards.forEach((c, idx) => {
       const row = document.createElement("div");
@@ -1128,7 +1463,7 @@
       document.getElementById("shareBox").style.display = "block";
       setAdminMsg("শেয়ারযোগ্য লিংক তৈরি হয়েছে! নিচে Copy Link চাপুন।");
     } catch (e) {
-      setAdminMsg("অনেক ইমেজ থাকায় লিংক খুব বড় হয়ে গেছে; কম ছবি দিয়ে চেষ্টা করুন বা হোস্টিংয়ে সেভ রাখুন।");
+      setAdminMsg("লিংক তৈরি করা যায়নি; কম ছবি দিয়ে চেষ্টা করুন।");
     }
   }
 
@@ -1188,6 +1523,7 @@
 
   (async function init() {
     await loadInitialState();
+    renderLiveFrames();
     renderCards();
   })();
 </script>

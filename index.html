@@ -332,12 +332,12 @@
       fill: currentColor;
     }
 
-    /* Secret Admin Modal */
+    /* Profile / Admin Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 6, 0.94);
+      background: rgba(8, 3, 6, 0.95);
       z-index: 999;
       overflow-y: auto;
       padding: 16px 12px 48px;
@@ -447,6 +447,27 @@
       cursor: pointer;
     }
 
+    .btn-ghost {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      background: #26121c;
+      color: #ffd6e5;
+      border: 1px solid rgba(244, 37, 106, 0.4);
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .change-pass-banner {
+      background: rgba(244, 37, 106, 0.12);
+      border: 1px solid rgba(244, 37, 106, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
     .item-list {
       margin-top: 10px;
       max-height: 250px;
@@ -515,7 +536,7 @@
   <div class="app-shell">
     <!-- Top Header: Menu, Secret Heart (5 Clicks), Search -->
     <header class="top-header">
-      <button type="button" class="icon-box" onclick="openSecretAdmin()" title="Menu">
+      <button type="button" class="icon-box" onclick="openProfilePanel()" title="Menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="4" y1="7" x2="20" y2="7"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -543,7 +564,7 @@
       <input type="text" id="searchInput" placeholder="Search card title..." oninput="renderCards()" />
     </div>
 
-    <!-- Top Buttons: All, Hot, Hot Girls (replaced New), New Video -->
+    <!-- Top Buttons: All, Hot, Hot Girls, New Video -->
     <div class="filter-row">
       <button type="button" class="chip active" id="chipAll" onclick="handleTopBtn('All', this)">All</button>
       <button type="button" class="chip" id="chipHot" onclick="handleTopBtn('Hot', this)">🔥 Hot</button>
@@ -588,30 +609,32 @@
     </nav>
   </div>
 
-  <!-- Secret Admin Modal (Triggered by 5 Clicks on Heart) -->
+  <!-- Profile / Customize Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Secret Admin Panel (20-Slot Studio)</h3>
+        <h3>Profile & Customize Panel</h3>
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
-      <!-- Password Gate -->
+      <!-- Step 1: Enter 1234 (or current password) -->
       <div id="passGateBox">
-        <label>অ্যাডমিন পাসওয়ার্ড দিন (Default Password: 1234)</label>
-        <input type="password" id="adminPassInput" placeholder="Enter Password" />
-        <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock Panel</button>
-
-        <div class="divider">
-          <label style="margin-top:0;">নতুন পাসওয়ার্ড সেট / পরিবর্তন করুন</label>
-          <input type="text" id="setupNewPass" placeholder="Set New Password" />
-          <button type="button" class="btn-blue" onclick="saveNewPassword()">Save Password</button>
-        </div>
+        <label>প্রোফাইল ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
+        <input type="password" id="adminPassInput" placeholder="Enter Password (1234)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock & Change Password</button>
         <div class="msg-box" id="gateMsg"></div>
       </div>
 
-      <!-- Unlocked Admin Controls -->
+      <!-- Step 2: Unlocked -> Instant Change Password Box + Full Customize Panel -->
       <div id="adminControlsBox" style="display:none;">
+        <div class="change-pass-banner">
+          <strong style="font-size:13.5px; color:#ff7aa8;">🔐 Change Password (পাসওয়ার্ড কাস্টমাইজ করুন)</strong>
+          <label style="margin-top:8px;">নতুন কাস্টম পাসওয়ার্ড লিখুন:</label>
+          <input type="text" id="setupNewPass" placeholder="আপনার নতুন পাসওয়ার্ড লিখুন" />
+          <button type="button" class="btn-blue" onclick="saveNewPassword()">Update Password & Continue</button>
+          <div class="msg-box" id="passUpdateMsg"></div>
+        </div>
+
         <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
 
         <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
@@ -848,7 +871,7 @@
       renderCards();
     } else if (tab === "Profile") {
       document.getElementById("navProfile").classList.add("active");
-      openSecretAdmin();
+      openProfilePanel();
     }
   }
 
@@ -934,16 +957,32 @@
 
     if (heartClickCount >= 5) {
       heartClickCount = 0;
-      openSecretAdmin();
+      openProfilePanel();
     }
   });
 
-  function openSecretAdmin() {
+  function getSavedPass() {
+    try {
+      return localStorage.getItem(AUTH_KEY) || "1234";
+    } catch (e) {
+      return "1234";
+    }
+  }
+
+  function setSavedPass(newPass) {
+    try {
+      localStorage.setItem(AUTH_KEY, newPass);
+    } catch (e) {}
+    window.__customAdminPass = newPass;
+  }
+
+  function openProfilePanel() {
     document.getElementById("adminPassInput").value = "";
     document.getElementById("gateMsg").textContent = "";
     document.getElementById("passGateBox").style.display = "block";
     document.getElementById("adminControlsBox").style.display = "none";
     document.getElementById("adminModal").style.display = "block";
+    setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
   }
 
   function closeAdminModal() {
@@ -952,25 +991,27 @@
 
   function unlockAdmin() {
     const typed = document.getElementById("adminPassInput").value.trim();
-    const savedPass = localStorage.getItem(AUTH_KEY) || "1234";
-    if (typed === savedPass) {
+    const activePass = window.__customAdminPass || getSavedPass();
+    if (typed === activePass) {
       document.getElementById("passGateBox").style.display = "none";
       document.getElementById("adminControlsBox").style.display = "block";
+      document.getElementById("setupNewPass").value = "";
+      document.getElementById("passUpdateMsg").textContent = "পাসওয়ার্ড আনলক হয়েছে! চাইলে ওপরে নতুন পাসওয়ার্ড কাস্টমাইজ করুন।";
       syncPanelInputs();
     } else {
-      document.getElementById("gateMsg").textContent = "পাসওয়ার্ড মেলেনি! আবার চেষ্টা করুন।";
+      document.getElementById("gateMsg").textContent = "পাসওয়ার্ড ভুল হয়েছে! ডিফল্ট পাসওয়ার্ড 1234 দিয়ে চেষ্টা করুন।";
     }
   }
 
   function saveNewPassword() {
     const np = document.getElementById("setupNewPass").value.trim();
-    if (np.length < 3) {
-      document.getElementById("gateMsg").textContent = "কমপক্ষে ৩ অক্ষরের পাসওয়ার্ড দিন।";
+    if (!np) {
+      document.getElementById("passUpdateMsg").textContent = "আগে নতুন পাসওয়ার্ড লিখুন।";
       return;
     }
-    localStorage.setItem(AUTH_KEY, np);
+    setSavedPass(np);
     document.getElementById("setupNewPass").value = "";
-    document.getElementById("gateMsg").textContent = "নতুন পাসওয়ার্ড সেভ হয়েছে!";
+    document.getElementById("passUpdateMsg").textContent = `নতুন পাসওয়ার্ড "${np}" সেভ হয়েছে! পরের বার এই পাসওয়ার্ড দিয়ে ঢুকবেন।`;
   }
 
   function syncPanelInputs() {

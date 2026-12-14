@@ -1,892 +1,590 @@
- <!DOCTYPE html>
-<html lang="en" class="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exclusive Reels</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            outerBg: '#070709',
-            appBg: '#0D0C10',
-            cardDark: '#17161C',
-            pillDark: '#1E1D24',
-            accentPink: '#E93D6B',
-            accentPinkHover: '#D42B58',
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #070709;
-      color: #FFFFFF;
-      -webkit-tap-highlight-color: transparent;
+      background: #070709;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: #0d0c10;
+      padding-bottom: 90px;
+      position: relative;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 12, 16, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .icon-btn {
+      background: #1e1d24;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e93d6b;
+    }
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      overflow-x: auto;
+    }
+    .pill-btn {
+      background: #1e1d24;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn.active {
+      background: #e93d6b;
+    }
+    .grid-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+    .card {
+      position: relative;
+      aspect-ratio: 3 / 4.3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #17161c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.15) 55%, transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .card-views {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #e93d6b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+    .customize-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      background: #e93d6b;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      background: #17161c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      background: #0d0c10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #f3f4f6;
+    }
+    .input-box, .select-box {
+      width: 100%;
+      background: #0d0c10;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+    .card-editor-item {
+      background: #0d0c10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-sm {
+      background: #272530;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-pink {
+      background: #e93d6b;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      background: #0d0c10;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 8px;
     }
   </style>
 </head>
-<body class="bg-outerBg text-white font-sans antialiased min-h-screen flex justify-center selection:bg-accentPink selection:text-white">
-
-  <!-- ===================================================================== -->
-  <!-- PURE GRID REELS PAGE (NO COVER PHOTO, NO PROFILE PIC, NO CREATOR NAME) -->
-  <!-- ===================================================================== -->
-  <div class="w-full max-w-[440px] min-h-screen bg-appBg relative shadow-2xl shadow-black border-x border-white/5 pb-24">
-
-    <!-- 1. TOP HEADER (Hamburger Left, Brand Icon Center, Search Right) -->
-    <header class="sticky top-0 z-30 bg-appBg/95 backdrop-blur-md px-4 h-14 flex items-center justify-between">
-      <button
-        type="button"
-        onclick="openStudioModal('tabGeneral')"
-        aria-label="Menu & Customize"
-        class="p-2 -ml-2 rounded-full text-white/90 hover:bg-white/10 active:scale-95 transition"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
-      </button>
-
-      <!-- Center Brand Mark -->
-      <button
-        type="button"
-        onclick="openStudioModal('tabGeneral')"
-        title="Customize Page & Ad Link"
-        class="p-1.5 rounded-full hover:bg-white/5 active:scale-95 transition flex items-center justify-center"
-      >
-        <svg class="w-8 h-8 text-accentPink" viewBox="0 0 36 36" fill="none">
-          <path d="M18 31.5C18 31.5 5.5 23.4 5.5 13.4C5.5 9.5 8.6 6.5 12.4 6.5C14.8 6.5 16.9 7.7 18 9.5C19.1 7.7 21.2 6.5 23.6 6.5C27.4 6.5 30.5 9.5 30.5 13.4C30.5 23.4 18 31.5 18 31.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
-          <circle cx="15" cy="14.5" r="2.2" stroke="currentColor" stroke-width="1.9"/>
-          <path d="M11.6 19.8C12.2 18.1 13.5 17.2 15 17.2C16.5 17.2 17.8 18.1 18.4 19.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          <circle cx="21.5" cy="15.5" r="1.9" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M18.7 20.1C19.2 18.7 20.2 18 21.5 18C22.8 18 23.8 18.7 24.3 20.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        id="toggleSearchBtn"
-        aria-label="Search"
-        class="p-2 -mr-2 rounded-full text-white/90 hover:bg-white/10 active:scale-95 transition"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-      </button>
-    </header>
-
-    <!-- Expandable Search Bar -->
-    <div id="searchBarContainer" class="hidden px-4 pb-2.5 bg-appBg">
-      <div class="relative flex items-center">
-        <svg class="w-4 h-4 text-gray-400 absolute left-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search cards..."
-          class="w-full bg-pillDark text-xs text-white placeholder-gray-400 pl-9 pr-8 py-2.5 rounded-full border border-white/10 focus:outline-none focus:border-accentPink"
-        />
-        <button type="button" id="clearSearchBtn" class="hidden absolute right-3 text-gray-400 hover:text-white text-xs">✕</button>
-      </div>
+<body>
+  <div class="app-shell">
+    <div class="top-bar">
+      <button type="button" class="icon-btn" id="openCustomizeTop" title="Customize">☰</button>
+      <div class="brand-title">Exclusive Reels</div>
+      <button type="button" class="icon-btn" id="openCustomizeLink" title="Ad Link">🔗</button>
     </div>
 
-    <!-- 2. CATEGORY PILLS BAR (All, Hot, Popular, New) -->
-    <section class="px-4 pt-1 pb-4">
-      <div id="categoryPills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
-        <button
-          type="button"
-          data-category="all"
-          class="category-pill active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-accentPink text-white shadow-sm transition active:scale-95"
-        >
-          All
-        </button>
-        <button
-          type="button"
-          data-category="hot"
-          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/95 hover:bg-white/15 transition active:scale-95 flex items-center gap-1.5"
-        >
-          <span>🔥</span>
-          <span>Hot</span>
-        </button>
-        <button
-          type="button"
-          data-category="popular"
-          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/95 hover:bg-white/15 transition active:scale-95 flex items-center gap-1.5"
-        >
-          <span>⭐</span>
-          <span>Popular</span>
-        </button>
-        <button
-          type="button"
-          data-category="new"
-          class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/95 hover:bg-white/15 transition active:scale-95 flex items-center gap-1.5"
-        >
-          <span>✨</span>
-          <span>New</span>
-        </button>
-      </div>
-    </section>
+    <div class="pills-row" id="categoryBar">
+      <button type="button" class="pill-btn active" data-cat="all">All</button>
+      <button type="button" class="pill-btn" data-cat="hot">🔥 Hot</button>
+      <button type="button" class="pill-btn" data-cat="popular">⭐ Popular</button>
+      <button type="button" class="pill-btn" data-cat="new">✨ New</button>
+    </div>
 
-    <!-- 3. 2-COLUMN SINGLE-IMAGE GRID (NO DUPLICATES, CUSTOMIZABLE VIEWS) -->
-    <main class="px-4">
-      <div id="reelsGrid" class="grid grid-cols-2 gap-3.5">
-        <!-- Cards rendered dynamically -->
-      </div>
-
-      <div id="emptyState" class="hidden text-center py-14">
-        <p class="text-gray-400 text-xs">No matching cards found.</p>
-        <button type="button" id="resetFilterBtn" class="mt-3 px-4 py-1.5 rounded-full bg-pillDark text-xs font-semibold text-accentPink">
-          Show All
-        </button>
-      </div>
-    </main>
-
-    <!-- 4. FIXED BOTTOM NAVIGATION BAR (Home, Trending) -->
-    <nav class="fixed bottom-0 w-full max-w-[440px] z-30 bg-appBg/95 backdrop-blur-md border-t border-white/5">
-      <div class="h-14 flex items-center justify-around px-8">
-        <button
-          type="button"
-          id="navHomeBtn"
-          data-tab="all"
-          class="nav-tab flex flex-col items-center justify-center gap-0.5 text-accentPink font-semibold text-[11px] transition active:scale-95"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3.2L3 10.5V20.5C3 21.05 3.45 21.5 4 21.5H9.5V14.5H14.5V21.5H20C20.55 21.5 21 21.05 21 20.5V10.5L12 3.2Z"/>
-          </svg>
-          <span>Home</span>
-        </button>
-
-        <button
-          type="button"
-          id="navTrendingBtn"
-          data-tab="hot"
-          class="nav-tab flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white font-medium text-[11px] transition active:scale-95"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-          </svg>
-          <span>Trending</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Floating Quick Customize Pill (Bottom Right) -->
-    <button
-      type="button"
-      id="quickCustomizeBtn"
-      onclick="openStudioModal('tabCards')"
-      class="fixed bottom-16 right-4 z-30 bg-[#1B1A21] hover:bg-accentPink text-white border border-white/15 px-3.5 py-2 rounded-full text-xs font-semibold shadow-xl flex items-center gap-1.5 transition active:scale-95"
-    >
-      <span>✏️</span>
-      <span>Customize</span>
-    </button>
+    <div class="grid-wrap" id="cardsGrid"></div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- CUSTOMIZATION STUDIO MODAL (AD LINK, CARDS, VIEWS & EXPORT HTML)      -->
-  <!-- ===================================================================== -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/85 backdrop-blur-sm">
-    <div class="bg-cardDark border border-white/15 rounded-2xl w-full max-w-[430px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <button type="button" class="customize-fab" id="customizeFabBtn">✏️ Customize</button>
 
-      <!-- Modal Header -->
-      <div class="px-4 py-3 border-b border-white/10 bg-appBg flex items-center justify-between">
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Customize Page</strong>
+        <button type="button" class="btn-sm" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="modal-body">
         <div>
-          <h2 class="text-sm font-extrabold text-white">Customize Reels &amp; Views</h2>
-          <p class="text-[10px] text-gray-400">Edit each card title, custom views, photo &amp; direct ad link</p>
+          <label class="field-label" for="directAdInput">Direct Ad Link</label>
+          <input type="text" class="input-box" id="directAdInput" placeholder="https://example.com" />
         </div>
-        <button type="button" id="closeStudioBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 text-sm font-bold">
-          ✕
-        </button>
+
+        <div class="row-flex">
+          <button type="button" class="btn-sm" id="addNewCardBtn">+ Add Card</button>
+          <input type="text" class="input-box" id="allViewsInput" placeholder="Set views for all (e.g. 0 or 5K)" style="flex:1;" />
+          <button type="button" class="btn-sm" id="applyAllViewsBtn">Apply Views</button>
+        </div>
+
+        <div id="editorList"></div>
       </div>
 
-      <!-- Modal Tabs -->
-      <div class="grid grid-cols-3 border-b border-white/10 bg-appBg/60 text-xs font-semibold">
-        <button type="button" data-stab="tabCards" class="studio-tab active py-2.5 text-accentPink border-b-2 border-accentPink">
-          Cards &amp; Views
-        </button>
-        <button type="button" data-stab="tabGeneral" class="studio-tab py-2.5 text-gray-400 hover:text-white">
-          Ad Link &amp; Bulk
-        </button>
-        <button type="button" data-stab="tabExport" class="studio-tab py-2.5 text-gray-400 hover:text-white">
-          Export HTML
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="p-4 overflow-y-auto space-y-3.5 flex-1">
-
-        <!-- TAB 1: INDIVIDUAL CARDS + CUSTOM VIEW COUNTER -->
-        <div id="tabCards" class="studio-panel space-y-3">
-          <div class="flex items-center justify-between bg-appBg p-2.5 rounded-xl border border-white/10">
-            <span class="text-[11px] text-gray-300">
-              Total Cards: <strong id="studioCardCount">6</strong> (Single image each)
-            </span>
-            <button
-              type="button"
-              id="addCardBtn"
-              class="px-3 py-1.5 rounded-lg bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold transition"
-            >
-              + Add Card
-            </button>
-          </div>
-
-          <div id="cardsEditorContainer" class="space-y-2.5">
-            <!-- Dynamic Card Editors -->
-          </div>
-        </div>
-
-        <!-- TAB 2: DIRECT AD LINK + BULK VIEW SETTER + BULK PHOTO UPLOAD -->
-        <div id="tabGeneral" class="studio-panel hidden space-y-3.5">
-          <div class="bg-appBg p-3 rounded-xl border border-accentPink/30 space-y-2">
-            <label class="block text-xs font-bold text-accentPink">
-              🔗 Direct Ad / CPA / SmartLink URL
-            </label>
-            <input
-              type="url"
-              id="adLinkInput"
-              placeholder="https://your-direct-ad-link.com"
-              class="w-full bg-cardDark text-xs text-white px-3 py-2.5 rounded-lg border border-white/15 focus:outline-none focus:border-accentPink"
-            />
-            <label class="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] text-gray-300 cursor-pointer">
-              <span>Open link immediately on tap</span>
-              <input type="checkbox" id="instantOpenCheckbox" class="w-4 h-4 accent-accentPink" />
-            </label>
-          </div>
-
-          <div class="bg-appBg p-3 rounded-xl border border-white/10 space-y-2">
-            <label class="block text-xs font-bold text-white">
-              👁️ Set Views for All Cards at Once
-            </label>
-            <div class="flex gap-2">
-              <input
-                type="text"
-                id="bulkViewsInput"
-                placeholder="e.g. 0 or 12.4K or 1,250"
-                class="flex-1 bg-cardDark text-xs text-white px-3 py-2 rounded-lg border border-white/10 focus:outline-none focus:border-accentPink"
-              />
-              <button
-                type="button"
-                id="applyBulkViewsBtn"
-                class="px-3 py-2 rounded-lg bg-pillDark hover:bg-accentPink text-xs font-semibold text-white transition"
-              >
-                Apply All
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-appBg p-3 rounded-xl border border-dashed border-accentPink/40 text-center">
-            <label class="cursor-pointer flex flex-col items-center gap-1">
-              <span class="text-xs font-bold text-accentPink">📁 Upload Multiple Photos from Phone/PC</span>
-              <span class="text-[10px] text-gray-400">Each photo becomes a single non-duplicate card</span>
-              <input type="file" id="bulkPhotoUpload" accept="image/*" multiple class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <!-- TAB 3: COPY OR DOWNLOAD STANDALONE HTML -->
-        <div id="tabExport" class="studio-panel hidden space-y-3">
-          <div class="bg-appBg p-3.5 rounded-xl border border-white/10 space-y-2.5">
-            <h3 class="text-xs font-bold text-white">Save Your Customized Code</h3>
-            <p class="text-[11px] text-gray-300 leading-relaxed">
-              Your edits are saved in this browser automatically. You can also download or copy the updated <strong>index.html</strong> with your custom views, titles, photos, and ad link baked into the file.
-            </p>
-            <div class="flex gap-2 pt-1">
-              <button
-                type="button"
-                id="copyUpdatedHtmlBtn"
-                class="flex-1 py-2.5 rounded-xl bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold transition"
-              >
-                📋 Copy HTML
-              </button>
-              <button
-                type="button"
-                id="downloadUpdatedHtmlBtn"
-                class="flex-1 py-2.5 rounded-xl bg-pillDark hover:bg-white/15 text-white text-xs font-bold border border-white/10 transition"
-              >
-                ⬇️ Download index.html
-              </button>
-            </div>
-            <p id="studioFeedback" class="hidden text-center text-[11px] font-semibold text-emerald-400 pt-1"></p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-4 py-3 border-t border-white/10 bg-appBg flex items-center justify-between gap-2">
-        <button
-          type="button"
-          id="resetStudioBtn"
-          class="px-3 py-2 rounded-xl bg-pillDark text-[11px] font-semibold text-gray-300 hover:text-white"
-        >
-          Reset
-        </button>
-        <button
-          type="button"
-          id="saveStudioBtn"
-          class="flex-1 py-2.5 rounded-xl bg-accentPink hover:bg-accentPinkHover text-white text-xs font-bold transition"
-        >
-          ✅ Save &amp; Apply
-        </button>
+      <div class="modal-foot">
+        <button type="button" class="btn-sm" id="resetAllBtn">Reset</button>
+        <button type="button" class="btn-pink" id="saveAllBtn">✅ Save & Apply</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION SCRIPT (EMBEDDED STATE + INLINE SVG ICONS)                -->
-  <!-- ===================================================================== -->
-  <script id="reelsStateScript">
-    const INITIAL_REELS_DATA = {
-      adLink: "https://your-direct-ad-link.com",
-      instantOpen: true,
-      cards: [
-        {
-          id: 1,
-          title: "▶️ Watch me",
-          views: "0",
-          category: "hot",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: 2,
-          title: "Shy to dance outside, but I don't...",
-          views: "0",
-          category: "popular",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: 3,
-          title: "TikTok",
-          views: "0",
-          category: "hot",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: 4,
-          title: "outfit cowok berwarna 🔥🥀🫣",
-          views: "0",
-          category: "new",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: 5,
-          title: "Late night reel ✨",
-          views: "0",
-          category: "popular",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: 6,
-          title: "Exclusive clip 👀",
-          views: "0",
-          category: "new",
-          liked: false,
-          image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
-        }
-      ]
-    };
+  <script>
+    (function () {
+      var STORAGE_KEY = "reels_simple_v1";
 
-    const REELS_STORAGE_KEY = "exclusive_reels_pure_grid_v1";
-    let reelsState = loadReelsState();
-    let currentCategory = "all";
-    let currentSearch = "";
+      var DEFAULT_STATE = {
+        adLink: "https://example.com",
+        cards: [
+          {
+            id: 1,
+            title: "Watch me",
+            views: "0",
+            cat: "hot",
+            image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: 2,
+            title: "Shy to dance outside",
+            views: "0",
+            cat: "popular",
+            image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: 3,
+            title: "TikTok clip",
+            views: "0",
+            cat: "hot",
+            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: 4,
+            title: "Outfit style",
+            views: "0",
+            cat: "new",
+            image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: 5,
+            title: "Late night reel",
+            views: "0",
+            cat: "popular",
+            image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: 6,
+            title: "Exclusive video",
+            views: "0",
+            cat: "new",
+            image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80"
+          }
+        ]
+      };
 
-    function loadReelsState() {
-      try {
-        const saved = localStorage.getItem(REELS_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return {
-            ...INITIAL_REELS_DATA,
-            ...parsed,
-            cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : INITIAL_REELS_DATA.cards
-          };
-        }
-      } catch (err) {
-        console.warn("State fallback:", err);
-      }
-      return JSON.parse(JSON.stringify(INITIAL_REELS_DATA));
-    }
-
-    function saveReelsState() {
-      try {
-        localStorage.setItem(REELS_STORAGE_KEY, JSON.stringify(reelsState));
-      } catch (err) {
-        console.warn("Storage limit:", err);
-      }
-    }
-
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function compressPhoto(file, maxWidth = 640, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
+      function cloneDefault() {
+        return {
+          adLink: DEFAULT_STATE.adLink,
+          cards: DEFAULT_STATE.cards.map(function (item) {
+            return {
+              id: item.id,
+              title: item.title,
+              views: item.views,
+              cat: item.cat,
+              image: item.image
+            };
+          })
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Deduplicate cards by image so no double/repeated images ever render in the grid
-    function getUniqueCards(list) {
-      const seenImages = new Set();
-      return list.filter((item) => {
-        const key = (item.image || "").trim();
-        if (!key) return true;
-        if (seenImages.has(key)) return false;
-        seenImages.add(key);
-        return true;
-      });
-    }
-
-    window.handleCardTap = function (cardIndex) {
-      const targetUrl = (reelsState.adLink || INITIAL_REELS_DATA.adLink).trim();
-      if (targetUrl && targetUrl !== "#") {
-        window.open(targetUrl, "_blank", "noopener,noreferrer") || (window.location.href = targetUrl);
-      }
-    };
-
-    window.toggleCardHeart = function (event, cardId) {
-      event.stopPropagation();
-      const card = reelsState.cards.find((c) => c.id === cardId);
-      if (card) {
-        card.liked = !card.liked;
-        saveReelsState();
-        renderReelsGrid();
-      }
-    };
-
-    function renderReelsGrid() {
-      const grid = document.getElementById("reelsGrid");
-      const emptyState = document.getElementById("emptyState");
-
-      const uniqueAll = getUniqueCards(reelsState.cards);
-      const filtered = uniqueAll.filter((card) => {
-        const catMatch = currentCategory === "all" || card.category === currentCategory;
-        const textMatch = (card.title || "").toLowerCase().includes(currentSearch.toLowerCase().trim());
-        return catMatch && textMatch;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
       }
 
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = filtered
-        .map(
-          (card, idx) => `
-          <article
-            onclick="handleCardTap(${idx})"
-            class="group relative aspect-[3/4.35] rounded-2xl overflow-hidden bg-cardDark cursor-pointer border border-white/10 shadow-lg active:scale-[0.98] transition-transform select-none"
-          >
-            <img
-              src="${escapeAttr(card.image)}"
-              alt="${escapeAttr(card.title)}"
-              onerror="this.onerror=null;this.src='https://placehold.co/420x580/17161C/E93D6B?text=Reel';"
-              loading="lazy"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            />
-
-            <!-- Dark Bottom Gradient for Readability -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-
-            <!-- Heart Button Top-Right -->
-            <button
-              type="button"
-              onclick="toggleCardHeart(event, ${card.id})"
-              aria-label="Like"
-              class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center text-white/90 hover:text-accentPink active:scale-90 transition"
-            >
-              <svg class="w-3.5 h-3.5 ${card.liked ? "fill-accentPink text-accentPink" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-
-            <!-- Center White Circle with Pink Play Triangle -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div class="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 text-accentPink ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- Bottom Title + Customizable Views Count -->
-            <div class="absolute bottom-0 inset-x-0 p-3">
-              <h2 class="text-[13px] font-bold text-white leading-snug line-clamp-2 drop-shadow">
-                ${escapeAttr(card.title)}
-              </h2>
-              <div class="flex items-center gap-1.5 mt-1 text-white/80 text-xs font-medium">
-                <svg class="w-3.5 h-3.5 text-white/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span>${escapeAttr(card.views)}</span>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    // Studio Editor Functions
-    function renderCardsEditor() {
-      document.getElementById("studioCardCount").textContent = reelsState.cards.length;
-      const box = document.getElementById("cardsEditorContainer");
-
-      box.innerHTML = reelsState.cards
-        .map(
-          (card, idx) => `
-          <div class="bg-appBg p-2.5 rounded-xl border border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-accentPink">Card #${idx + 1}</span>
-              <div class="flex items-center gap-1.5">
-                <label class="cursor-pointer px-2 py-0.5 rounded bg-pillDark hover:bg-white/15 text-[10px] font-semibold text-white">
-                  Photo
-                  <input type="file" accept="image/*" onchange="handleSinglePhotoUpload(event, ${idx})" class="hidden" />
-                </label>
-                ${
-                  reelsState.cards.length > 1
-                    ? `<button type="button" onclick="removeCardAt(${idx})" class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] hover:bg-red-500 hover:text-white">✕</button>`
-                    : ""
-                }
-              </div>
-            </div>
-
-            <div class="flex gap-2.5 items-center">
-              <img
-                src="${escapeAttr(card.image)}"
-                class="w-12 h-14 rounded-lg object-cover bg-cardDark shrink-0 border border-white/10"
-              />
-              <div class="flex-1 space-y-1.5">
-                <input
-                  type="text"
-                  value="${escapeAttr(card.title)}"
-                  oninput="editCardValue(${idx}, 'title', this.value)"
-                  placeholder="Card title..."
-                  class="w-full bg-cardDark text-xs text-white px-2.5 py-1.5 rounded-lg border border-white/10"
-                />
-                <div class="flex gap-1.5">
-                  <div class="w-24">
-                    <input
-                      type="text"
-                      value="${escapeAttr(card.views)}"
-                      oninput="editCardValue(${idx}, 'views', this.value)"
-                      placeholder="Views (e.g. 0)"
-                      title="Views count"
-                      class="w-full bg-cardDark text-xs text-emerald-300 font-semibold px-2 py-1 rounded-lg border border-white/10"
-                    />
-                  </div>
-                  <select
-                    onchange="editCardValue(${idx}, 'category', this.value)"
-                    class="bg-cardDark text-[11px] text-gray-200 px-2 py-1 rounded-lg border border-white/10"
-                  >
-                    <option value="hot" ${card.category === "hot" ? "selected" : ""}>🔥 Hot</option>
-                    <option value="popular" ${card.category === "popular" ? "selected" : ""}>⭐ Popular</option>
-                    <option value="new" ${card.category === "new" ? "selected" : ""}>✨ New</option>
-                  </select>
-                </div>
-                <input
-                  type="text"
-                  value="${escapeAttr(card.image)}"
-                  oninput="editCardValue(${idx}, 'image', this.value)"
-                  placeholder="Image URL..."
-                  class="w-full bg-cardDark text-[11px] text-gray-300 px-2 py-1 rounded-lg border border-white/10"
-                />
-              </div>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    window.editCardValue = function (idx, key, val) {
-      if (reelsState.cards[idx]) {
-        reelsState.cards[idx][key] = val;
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+            return cloneDefault();
+          }
+          return {
+            adLink: typeof parsed.adLink === "string" && parsed.adLink.trim() ? parsed.adLink.trim() : DEFAULT_STATE.adLink,
+            cards: parsed.cards
+          };
+        } catch (err) {
+          return cloneDefault();
+        }
       }
-    };
 
-    window.removeCardAt = function (idx) {
-      reelsState.cards.splice(idx, 1);
-      renderCardsEditor();
-    };
-
-    window.handleSinglePhotoUpload = async function (event, idx) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const compressed = await compressPhoto(file, 640, 0.78);
-      reelsState.cards[idx].image = compressed;
-      renderCardsEditor();
-    };
-
-    function switchStudioTab(tabId) {
-      document.querySelectorAll(".studio-tab").forEach((t) => {
-        const isActive = t.dataset.stab === tabId;
-        t.className = isActive
-          ? "studio-tab active py-2.5 text-accentPink border-b-2 border-accentPink"
-          : "studio-tab py-2.5 text-gray-400 hover:text-white";
-      });
-      document.querySelectorAll(".studio-panel").forEach((panel) => {
-        panel.classList.toggle("hidden", panel.id !== tabId);
-      });
-    }
-
-    window.openStudioModal = function (initialTab = "tabCards") {
-      document.getElementById("adLinkInput").value = reelsState.adLink;
-      document.getElementById("instantOpenCheckbox").checked = Boolean(reelsState.instantOpen);
-      renderCardsEditor();
-      switchStudioTab(initialTab);
-
-      const modal = document.getElementById("studioModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    };
-
-    function closeStudioModal() {
-      const modal = document.getElementById("studioModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function buildExportableHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      const modal = clone.querySelector("#studioModal");
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
+      function saveData(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {}
       }
-      const scriptEl = clone.querySelector("#reelsStateScript");
-      if (scriptEl) {
-        scriptEl.textContent = scriptEl.textContent.replace(
-          /const INITIAL_REELS_DATA = \{[\s\S]*?
-    \};/,
-          `const INITIAL_REELS_DATA = ${JSON.stringify(reelsState, null, 2)};`
-        );
-      }
-      return "<!DOCTYPE html>
-" + clone.outerHTML;
-    }
 
-    function setCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll(".category-pill").forEach((pill) => {
-        const active = pill.dataset.category === cat;
-        pill.className = active
-          ? "category-pill active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-accentPink text-white shadow-sm transition active:scale-95"
-          : "category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-pillDark text-white/95 hover:bg-white/15 transition active:scale-95 flex items-center gap-1.5";
-      });
+      var state = loadData();
+      var activeCat = "all";
 
-      const homeBtn = document.getElementById("navHomeBtn");
-      const trendBtn = document.getElementById("navTrendingBtn");
-      if (cat === "hot") {
-        trendBtn.classList.replace("text-gray-400", "text-accentPink");
-        homeBtn.classList.replace("text-accentPink", "text-gray-400");
-      } else {
-        homeBtn.classList.replace("text-gray-400", "text-accentPink");
-        trendBtn.classList.replace("text-accentPink", "text-gray-400");
-      }
-      renderReelsGrid();
-    }
+      var gridEl = document.getElementById("cardsGrid");
+      var modalEl = document.getElementById("customModal");
+      var adInputEl = document.getElementById("directAdInput");
+      var editorListEl = document.getElementById("editorList");
+      var allViewsInputEl = document.getElementById("allViewsInput");
 
-    // Wire all controls cleanly
-    document.addEventListener("DOMContentLoaded", () => {
-      renderReelsGrid();
-
-      document.querySelectorAll(".category-pill").forEach((pill) => {
-        pill.addEventListener("click", () => setCategory(pill.dataset.category));
-      });
-
-      document.querySelectorAll(".nav-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          setCategory(tab.dataset.tab);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+      function renderCards() {
+        var visibleCards = state.cards.filter(function (c) {
+          return activeCat === "all" || c.cat === activeCat;
         });
-      });
 
-      const searchContainer = document.getElementById("searchBarContainer");
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
+        gridEl.innerHTML = "";
+        visibleCards.forEach(function (card) {
+          var article = document.createElement("div");
+          article.className = "card";
 
-      document.getElementById("toggleSearchBtn").addEventListener("click", () => {
-        searchContainer.classList.toggle("hidden");
-        if (!searchContainer.classList.contains("hidden")) searchInput.focus();
-      });
+          var img = document.createElement("img");
+          img.src = card.image;
+          img.alt = card.title;
 
-      searchInput.addEventListener("input", (e) => {
-        currentSearch = e.target.value;
-        clearSearchBtn.classList.toggle("hidden", !currentSearch);
-        renderReelsGrid();
-      });
+          var play = document.createElement("div");
+          play.className = "play-circle";
+          play.textContent = "▶";
 
-      clearSearchBtn.addEventListener("click", () => {
-        currentSearch = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        renderReelsGrid();
-      });
+          var overlay = document.createElement("div");
+          overlay.className = "card-overlay";
 
-      document.getElementById("resetFilterBtn").addEventListener("click", () => {
-        currentSearch = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        setCategory("all");
-      });
+          var title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = card.title;
 
-      document.getElementById("closeStudioBtn").addEventListener("click", closeStudioModal);
+          var views = document.createElement("div");
+          views.className = "card-views";
+          views.textContent = "👁 " + card.views;
 
-      document.querySelectorAll(".studio-tab").forEach((tab) => {
-        tab.addEventListener("click", () => switchStudioTab(tab.dataset.stab));
-      });
+          overlay.appendChild(title);
+          overlay.appendChild(views);
+          article.appendChild(img);
+          article.appendChild(play);
+          article.appendChild(overlay);
 
-      document.getElementById("addCardBtn").addEventListener("click", () => {
-        const fallbackPhotos = [
-          "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80"
-        ];
-        const nextIdx = reelsState.cards.length;
-        reelsState.cards.push({
-          id: Date.now() + nextIdx,
-          title: `▶️ Reel #${nextIdx + 1}`,
+          article.addEventListener("click", function () {
+            var link = (state.adLink || "").trim();
+            if (link) {
+              window.open(link, "_blank", "noopener,noreferrer");
+            }
+          });
+
+          gridEl.appendChild(article);
+        });
+      }
+
+      function renderEditor() {
+        adInputEl.value = state.adLink || "";
+        editorListEl.innerHTML = "";
+
+        state.cards.forEach(function (card, index) {
+          var box = document.createElement("div");
+          box.className = "card-editor-item";
+
+          var topRow = document.createElement("div");
+          topRow.className = "row-flex";
+
+          var label = document.createElement("strong");
+          label.style.fontSize = "12px";
+          label.style.flex = "1";
+          label.textContent = "Card #" + (index + 1);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-sm";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function () {
+            if (state.cards.length <= 1) return;
+            state.cards.splice(index, 1);
+            renderEditor();
+          });
+
+          topRow.appendChild(label);
+          topRow.appendChild(delBtn);
+
+          var titleInput = document.createElement("input");
+          titleInput.type = "text";
+          titleInput.className = "input-box";
+          titleInput.placeholder = "Title";
+          titleInput.value = card.title;
+          titleInput.addEventListener("input", function () {
+            state.cards[index].title = titleInput.value;
+          });
+
+          var metaRow = document.createElement("div");
+          metaRow.className = "row-flex";
+
+          var viewsInput = document.createElement("input");
+          viewsInput.type = "text";
+          viewsInput.className = "input-box";
+          viewsInput.placeholder = "Views";
+          viewsInput.value = card.views;
+          viewsInput.style.flex = "1";
+          viewsInput.addEventListener("input", function () {
+            state.cards[index].views = viewsInput.value;
+          });
+
+          var catSelect = document.createElement("select");
+          catSelect.className = "select-box";
+          catSelect.style.width = "110px";
+          ["hot", "popular", "new"].forEach(function (optVal) {
+            var opt = document.createElement("option");
+            opt.value = optVal;
+            opt.textContent = optVal;
+            if (card.cat === optVal) opt.selected = true;
+            catSelect.appendChild(opt);
+          });
+          catSelect.addEventListener("change", function () {
+            state.cards[index].cat = catSelect.value;
+          });
+
+          metaRow.appendChild(viewsInput);
+          metaRow.appendChild(catSelect);
+
+          var imgInput = document.createElement("input");
+          imgInput.type = "text";
+          imgInput.className = "input-box";
+          imgInput.placeholder = "Image URL";
+          imgInput.value = card.image;
+          imgInput.addEventListener("input", function () {
+            state.cards[index].image = imgInput.value;
+          });
+
+          box.appendChild(topRow);
+          box.appendChild(titleInput);
+          box.appendChild(metaRow);
+          box.appendChild(imgInput);
+          editorListEl.appendChild(box);
+        });
+      }
+
+      function openCustomizeModal() {
+        renderEditor();
+        modalEl.classList.add("open");
+      }
+
+      function closeCustomizeModal() {
+        modalEl.classList.remove("open");
+      }
+
+      document.getElementById("customizeFabBtn").addEventListener("click", openCustomizeModal);
+      document.getElementById("openCustomizeTop").addEventListener("click", openCustomizeModal);
+      document.getElementById("openCustomizeLink").addEventListener("click", openCustomizeModal);
+      document.getElementById("closeModalBtn").addEventListener("click", closeCustomizeModal);
+
+      document.getElementById("addNewCardBtn").addEventListener("click", function () {
+        state.cards.push({
+          id: Date.now(),
+          title: "New Card " + (state.cards.length + 1),
           views: "0",
-          category: "new",
-          liked: false,
-          image: fallbackPhotos[nextIdx % fallbackPhotos.length]
+          cat: "new",
+          image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80"
         });
-        renderCardsEditor();
+        renderEditor();
       });
 
-      document.getElementById("applyBulkViewsBtn").addEventListener("click", () => {
-        const val = document.getElementById("bulkViewsInput").value.trim();
+      document.getElementById("applyAllViewsBtn").addEventListener("click", function () {
+        var val = allViewsInputEl.value.trim();
         if (!val) return;
-        reelsState.cards.forEach((c) => {
+        state.cards.forEach(function (c) {
           c.views = val;
         });
-        renderCardsEditor();
+        renderEditor();
       });
 
-      document.getElementById("bulkPhotoUpload").addEventListener("change", async (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        const freshCards = [];
-        for (let i = 0; i < files.length; i++) {
-          const imgData = await compressPhoto(files[i], 640, 0.78);
-          freshCards.push({
-            id: Date.now() + i,
-            title: `▶️ Video #${i + 1}`,
-            views: "0",
-            category: i % 3 === 0 ? "hot" : i % 3 === 1 ? "popular" : "new",
-            liked: false,
-            image: imgData
+      document.getElementById("saveAllBtn").addEventListener("click", function () {
+        state.adLink = adInputEl.value.trim() || DEFAULT_STATE.adLink;
+        saveData(state);
+        renderCards();
+        closeCustomizeModal();
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        state = cloneDefault();
+        saveData(state);
+        renderCards();
+        renderEditor();
+      });
+
+      document.querySelectorAll("#categoryBar .pill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-cat") || "all";
+          document.querySelectorAll("#categoryBar .pill-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
           });
-        }
-        reelsState.cards = freshCards;
-        renderCardsEditor();
+          renderCards();
+        });
       });
 
-      document.getElementById("saveStudioBtn").addEventListener("click", () => {
-        reelsState.adLink = document.getElementById("adLinkInput").value.trim() || INITIAL_REELS_DATA.adLink;
-        reelsState.instantOpen = document.getElementById("instantOpenCheckbox").checked;
-        saveReelsState();
-        renderReelsGrid();
-        closeStudioModal();
-      });
-
-      document.getElementById("resetStudioBtn").addEventListener("click", () => {
-        localStorage.removeItem(REELS_STORAGE_KEY);
-        reelsState = JSON.parse(JSON.stringify(INITIAL_REELS_DATA));
-        currentCategory = "all";
-        currentSearch = "";
-        renderReelsGrid();
-        openStudioModal("tabCards");
-      });
-
-      document.getElementById("copyUpdatedHtmlBtn").addEventListener("click", () => {
-        const htmlStr = buildExportableHtml();
-        const ta = document.createElement("textarea");
-        ta.value = htmlStr;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        const fb = document.getElementById("studioFeedback");
-        fb.textContent = "✅ Updated HTML copied!";
-        fb.classList.remove("hidden");
-      });
-
-      document.getElementById("downloadUpdatedHtmlBtn").addEventListener("click", () => {
-        const htmlStr = buildExportableHtml();
-        const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        const fb = document.getElementById("studioFeedback");
-        fb.textContent = "✅ index.html downloaded!";
-        fb.classList.remove("hidden");
-      });
-    });
+      renderCards();
+    })();
   </script>
 </body>
 </html>

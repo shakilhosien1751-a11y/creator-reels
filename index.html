@@ -492,9 +492,9 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const STORAGE_KEY = "rosh_cards_20first_v1";
-    const ADS_KEY = "rosh_ads_20first_v1";
-    const PIN_KEY = "rosh_pin_20first_v1";
+    const STORAGE_KEY = "rosh_final_cards_v5";
+    const ADS_KEY = "rosh_final_ads_v5";
+    const PIN_KEY = "rosh_final_pin_v5";
     const DEFAULT_PIN = "1234";
     const PER_PAGE = 20;
 
@@ -513,14 +513,14 @@
     };
 
     const PICS = [
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=500&q=75",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=75"
     ];
 
     const CAT_LIST = ["Hot", "News", "Future"];
@@ -536,7 +536,7 @@
     }));
 
     function getPin() {
-      return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+      try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; }
     }
 
     function loadAds() {
@@ -551,20 +551,29 @@
 
     window.saveAds = function (k, v) {
       ads[k] = v.trim();
-      localStorage.setItem(ADS_KEY, JSON.stringify(ads));
+      try { localStorage.setItem(ADS_KEY, JSON.stringify(ads)); } catch (e) {}
       showToast("Saved");
     };
 
     function loadItems() {
       try {
         const s = localStorage.getItem(STORAGE_KEY);
-        if (s) return JSON.parse(s);
+        if (s) {
+          const parsed = JSON.parse(s);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
     }
 
     function saveItems() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        return true;
+      } catch (e) {
+        showToast("Storage full");
+        return false;
+      }
     }
 
     let items = loadItems();
@@ -576,6 +585,7 @@
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
+      if (!el) return;
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window.__t);
@@ -605,39 +615,44 @@
       return items.filter((item) => {
         const okCat = activeCategory === "All" || item.category === activeCategory;
         const q = searchQuery.trim().toLowerCase();
-        const okSearch = !q || item.title.toLowerCase().includes(q);
+        const okSearch = !q || String(item.title || "").toLowerCase().includes(q);
         return okCat && okSearch;
       });
     }
 
     function renderGrid() {
-      const grid = document.getElementById("discoverGrid");
-      const list = getFiltered();
-      const total = Math.max(1, Math.ceil(list.length / PER_PAGE));
-      if (page > total) page = 1;
-      const start = (page - 1) * PER_PAGE;
-      const show = list.slice(start, start + PER_PAGE);
+      try {
+        const grid = document.getElementById("discoverGrid");
+        if (!grid) return;
+        const list = getFiltered();
+        const total = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        if (page > total) page = 1;
+        const start = (page - 1) * PER_PAGE;
+        const show = list.slice(start, start + PER_PAGE);
 
-      grid.innerHTML = show
-        .map(
-          (item) => `
-          <div class="grid-card" onclick="openCard('${item.id}')">
-            <img src="${escapeAttr(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <div class="card-gradient"></div>
-            <div class="center-play-btn">
-              <div class="center-play-triangle"></div>
-            </div>
-            <div class="card-overlay-info">
-              <div class="card-title">${escapeHtml(item.title)}</div>
-              <div class="view-row">
-                <span>👁</span>
-                <span>${formatViews(item.views)}</span>
+        grid.innerHTML = show
+          .map(
+            (item) => `
+            <div class="grid-card" onclick="openCard('${escapeAttr(item.id)}')">
+              <img src="${escapeAttr(item.thumbnail || PICS[0])}" alt="${escapeHtml(item.title)}" />
+              <div class="card-gradient"></div>
+              <div class="center-play-btn">
+                <div class="center-play-triangle"></div>
+              </div>
+              <div class="card-overlay-info">
+                <div class="card-title">${escapeHtml(item.title)}</div>
+                <div class="view-row">
+                  <span>👁</span>
+                  <span>${formatViews(item.views)}</span>
+                </div>
               </div>
             </div>
-          </div>
-        `
-        )
-        .join("");
+          `
+          )
+          .join("");
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     window.openCard = function (id) {
@@ -655,12 +670,13 @@
 
     window.pickFile = function (id) {
       uploadTargetId = id;
-      document.getElementById("fileInput").value = "";
-      document.getElementById("fileInput").click();
+      const input = document.getElementById("fileInput");
+      input.value = "";
+      input.click();
     };
 
     document.getElementById("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file || !uploadTargetId) return;
       const target = items.find((i) => i.id === uploadTargetId);
       uploadTargetId = null;
@@ -668,11 +684,15 @@
 
       const reader = new FileReader();
       reader.onload = (ev) => {
+        const prev = target.thumbnail;
         target.thumbnail = ev.target.result;
-        saveItems();
-        renderGrid();
-        renderAdmin();
-        showToast("Uploaded");
+        if (saveItems()) {
+          renderGrid();
+          renderAdmin();
+          showToast("Uploaded");
+        } else {
+          target.thumbnail = prev;
+        }
       };
       reader.readAsDataURL(file);
     });
@@ -689,19 +709,19 @@
           (item, i) => `
           <div class="admin-card-editor">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px;">#${i + 1} —${escapeHtml(item.title)}</strong>
-              <button class="btn-danger" onclick="removeCard('${item.id}')">Delete</button>
+              <strong style="font-size:13px;">#${i + 1} — ${escapeHtml(item.title)}</strong>
+              <button class="btn-danger" onclick="removeCard('${escapeAttr(item.id)}')">Delete</button>
             </div>
             <label class="field-label">Title</label>
-            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${item.id}', 'title', this.value)" />
+            <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${escapeAttr(item.id)}', 'title', this.value)" />
             <div class="admin-grid-2">
               <div>
                 <label class="field-label">Views</label>
-                <input class="admin-input" type="number" min="0" value="${Number(item.views) \vert{}\vert{} 0}" onchange="editCard('${item.id}', 'views', Number(this.value))" />
+                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="editCard('${escapeAttr(item.id)}', 'views', Number(this.value))" />
               </div>
               <div>
                 <label class="field-label">Category</label>
-                <select class="admin-select" onchange="editCard('${item.id}', 'category', this.value)">
+                <select class="admin-select" onchange="editCard('${escapeAttr(item.id)}', 'category', this.value)">
                   <option value="Hot" ${item.category === "Hot" ? "selected" : ""}>Hot</option>
                   <option value="News" ${item.category === "News" ? "selected" : ""}>News</option>
                   <option value="Future" ${item.category === "Future" ? "selected" : ""}>Future</option>
@@ -709,4 +729,178 @@
               </div>
             </div>
             <label class="field-label">1st Click Ads Link</label>
-            <input class="admin-input" type="url" value="${escapeAttr(
+            <input class="admin-input" type="url" value="${escapeAttr(item.adLink || '')}" onchange="editCard('${escapeAttr(item.id)}', 'adLink', this.value)" />
+            <label class="field-label">2nd Click Video Link</label>
+            <input class="admin-input" type="url" value="${escapeAttr(item.link || '')}" onchange="editCard('${escapeAttr(item.id)}', 'link', this.value)" />
+            <label class="field-label">Image / GIF URL</label>
+            <input class="admin-input" type="text" value="${escapeAttr(item.thumbnail || '')}" onchange="editCard('${escapeAttr(item.id)}', 'thumbnail', this.value)" />
+            <button class="btn-secondary" type="button" onclick="pickFile('${escapeAttr(item.id)}')">Upload Image / GIF</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.editCard = function (id, field, val) {
+      const target = items.find((i) => i.id === id);
+      if (!target) return;
+      const prev = target[field];
+      target[field] = val;
+      if (saveItems()) {
+        renderGrid();
+        showToast("Saved");
+      } else {
+        target[field] = prev;
+      }
+    };
+
+    window.removeCard = function (id) {
+      items = items.filter((i) => i.id !== id);
+      saveItems();
+      renderGrid();
+      renderAdmin();
+      showToast("Deleted");
+    };
+
+    const pinModal = document.getElementById("pinModal");
+    const adminModal = document.getElementById("adminModal");
+    const pinInput = document.getElementById("adminPinInput");
+
+    function openOwner() {
+      if (isUnlocked) {
+        renderAdmin();
+        adminModal.classList.add("open");
+      } else {
+        pinInput.value = "";
+        pinModal.classList.add("open");
+        setTimeout(() => pinInput.focus(), 100);
+      }
+    }
+
+    let taps = 0;
+    let tapTimer = null;
+    function onTap() {
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { taps = 0; }, 500);
+      if (taps >= 3) {
+        taps = 0;
+        openOwner();
+      }
+    }
+
+    document.getElementById("menuTrigger").onclick = onTap;
+    document.getElementById("brandTapZone").onclick = onTap;
+    document.getElementById("navProfile").onclick = onTap;
+
+    document.getElementById("closePinBtn").onclick = () => pinModal.classList.remove("open");
+    document.getElementById("verifyPinBtn").onclick = () => {
+      if (pinInput.value === getPin()) {
+        isUnlocked = true;
+        pinModal.classList.remove("open");
+        renderAdmin();
+        adminModal.classList.add("open");
+      } else {
+        showToast("Wrong PIN");
+      }
+    };
+
+    document.getElementById("lockAdminBtn").onclick = () => {
+      isUnlocked = false;
+      adminModal.classList.remove("open");
+      showToast("Locked");
+    };
+
+    document.getElementById("changePinBtn").onclick = () => {
+      const p = prompt("New PIN (min 4 chars):");
+      if (!p || p.trim().length < 4) return;
+      try { localStorage.setItem(PIN_KEY, p.trim()); } catch (e) {}
+      showToast("PIN updated");
+    };
+
+    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
+
+    document.getElementById("addItemBtn").onclick = () => {
+      items.unshift({
+        id: String(Date.now()),
+        title: "New Card",
+        views: 0,
+        category: "Hot",
+        adLink: "",
+        link: "https://scandales.lovable.app/new",
+        thumbnail: PICS[0]
+      });
+      saveItems();
+      renderGrid();
+      renderAdmin();
+      showToast("Added");
+    };
+
+    document.getElementById("zeroAllViewsBtn").onclick = () => {
+      items = items.map((i) => ({ ...i, views: 0 }));
+      saveItems();
+      renderGrid();
+      renderAdmin();
+      showToast("Views = 0");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify({ items, ads }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("searchToggleBtn").onclick = () => {
+      document.getElementById("searchDrawer").classList.toggle("open");
+    };
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      page = 1;
+      renderGrid();
+    });
+
+    document.getElementById("categoryPills").addEventListener("click", (e) => {
+      const pill = e.target.closest(".cat-pill");
+      if (!pill) return;
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCategory = pill.dataset.cat;
+      page = 1;
+      renderGrid();
+      if (ads[activeCategory]) goLink(ads[activeCategory]);
+    });
+
+    document.getElementById("nextBtn").onclick = () => {
+      const total = Math.max(1, Math.ceil(getFiltered().length / PER_PAGE));
+      page = page < total ? page + 1 : 1;
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (ads.Next) goLink(ads.Next);
+    };
+
+    document.getElementById("navHome").onclick = () => {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      document.getElementById("navHome").classList.add("active");
+      activeCategory = "All";
+      page = 1;
+      renderGrid();
+    };
+
+    document.getElementById("navTrending").onclick = () => {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      document.getElementById("navTrending").classList.add("active");
+      activeCategory = "Hot";
+      page = 1;
+      renderGrid();
+      if (ads.Hot) goLink(ads.Hot);
+    };
+
+    renderGrid();
+  </script>
+</body>
+</html>

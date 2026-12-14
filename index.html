@@ -654,7 +654,7 @@
           <strong style="font-size:13px; color:#ff8cb3;">Shareable Link Generator</strong>
           <button type="button" class="btn-blue" onclick="makeShareLink()">Generate Custom Link</button>
           <div id="shareBox" style="display:none; margin-top:8px;">
-            <input type="text" id="shareUrlField" readonly />
+            <input type="text" id="shareUrlField" readonly onclick="this.select()" />
             <button type="button" class="btn-pink" onclick="copyShareLink()">Copy Link</button>
           </div>
           <div class="msg-box" id="adminMsg"></div>
@@ -1123,26 +1123,59 @@
     try {
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
       const url = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
-      document.getElementById("shareUrlField").value = url;
+      const field = document.getElementById("shareUrlField");
+      field.value = url;
       document.getElementById("shareBox").style.display = "block";
-      setAdminMsg("শেয়ারযোগ্য লিংক তৈরি হয়েছে!");
+      setAdminMsg("শেয়ারযোগ্য লিংক তৈরি হয়েছে! নিচে Copy Link চাপুন।");
     } catch (e) {
-      setAdminMsg("২০টি হাই-কোয়ালিটি ইমেজ থাকায় URL অনেক বড় হয়ে গেছে; হোস্টিংয়ে সরাসরি সেভ রাখা ভালো।");
+      setAdminMsg("অনেক ইমেজ থাকায় লিংক খুব বড় হয়ে গেছে; কম ছবি দিয়ে চেষ্টা করুন বা হোস্টিংয়ে সেভ রাখুন।");
     }
   }
 
-  function copyShareLink() {
-    const f = document.getElementById("shareUrlField");
+  function selectShareField(f) {
+    f.removeAttribute("readonly");
+    f.focus();
     f.select();
-    f.setSelectionRange(0, 999999);
-    navigator.clipboard.writeText(f.value);
-    setAdminMsg("লিংক কপি হয়েছে!");
+    f.setSelectionRange(0, f.value.length);
+    f.setAttribute("readonly", "readonly");
+  }
+
+  async function copyShareLink() {
+    const f = document.getElementById("shareUrlField");
+    const text = f.value || "";
+    if (!text) return;
+
+    selectShareField(f);
+    let copied = false;
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (e) {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setAdminMsg("লিংক কপি হয়েছে!");
+    } else {
+      setAdminMsg("লিংক সিলেক্ট করা হয়েছে—হাইলাইট হওয়া বক্সে চেপে ধরে Copy চাপুন।");
+    }
   }
 
   function setAdminMsg(txt) {
     const el = document.getElementById("adminMsg");
     el.textContent = txt;
-    setTimeout(() => { el.textContent = ""; }, 3000);
+    setTimeout(() => { el.textContent = ""; }, 4000);
   }
 
   function escapeHtml(s) {

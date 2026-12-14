@@ -492,9 +492,9 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const STORAGE_KEY = "rosh_final_cards_v5";
-    const ADS_KEY = "rosh_final_ads_v5";
-    const PIN_KEY = "rosh_final_pin_v5";
+    const STORAGE_KEY = "rosh_final_cards_v6";
+    const ADS_KEY = "rosh_final_ads_v6";
+    const PIN_KEY = "rosh_final_pin_v6";
     const DEFAULT_PIN = "1234";
     const PER_PAGE = 20;
 
@@ -528,7 +528,7 @@
     const DEFAULT_ITEMS = Array.from({ length: 20 }, (_, i) => ({
       id: String(i + 1),
       title: "Card #" + (i + 1),
-      views: 0,
+      views: "0",
       category: CAT_LIST[i % 3],
       adLink: "",
       link: "https://scandales.lovable.app/" + (i + 1),
@@ -592,11 +592,16 @@
       window.__t = setTimeout(() => { el.style.display = "none"; }, 1800);
     }
 
-    function formatViews(num) {
-      const n = Number(num) || 0;
-      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-      return String(n);
+    function formatViews(val) {
+      if (val === undefined || val === null || String(val).trim() === "") return "0";
+      const str = String(val).trim();
+      if (/^\d+(\.\d+)?$/.test(str)) {
+        const n = Number(str);
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+        return String(n);
+      }
+      return str;
     }
 
     function escapeHtml(str = "") {
@@ -643,7 +648,7 @@
                 <div class="card-title">${escapeHtml(item.title)}</div>
                 <div class="view-row">
                   <span>👁</span>
-                  <span>${formatViews(item.views)}</span>
+                  <span>${escapeHtml(formatViews(item.views))}</span>
                 </div>
               </div>
             </div>
@@ -716,8 +721,8 @@
             <input class="admin-input" type="text" value="${escapeAttr(item.title)}" onchange="editCard('${escapeAttr(item.id)}', 'title', this.value)" />
             <div class="admin-grid-2">
               <div>
-                <label class="field-label">Views</label>
-                <input class="admin-input" type="number" min="0" value="${Number(item.views) || 0}" onchange="editCard('${escapeAttr(item.id)}', 'views', Number(this.value))" />
+                <label class="field-label">Views (e.g. 35K, 20K)</label>
+                <input class="admin-input" type="text" value="${escapeAttr(String(item.views ?? '0'))}" placeholder="35K" onchange="editCard('${escapeAttr(item.id)}', 'views', this.value)" />
               </div>
               <div>
                 <label class="field-label">Category</label>
@@ -824,7 +829,7 @@
       items.unshift({
         id: String(Date.now()),
         title: "New Card",
-        views: 0,
+        views: "0",
         category: "Hot",
         adLink: "",
         link: "https://scandales.lovable.app/new",
@@ -837,7 +842,7 @@
     };
 
     document.getElementById("zeroAllViewsBtn").onclick = () => {
-      items = items.map((i) => ({ ...i, views: 0 }));
+      items = items.map((i) => ({ ...i, views: "0" }));
       saveItems();
       renderGrid();
       renderAdmin();

@@ -94,7 +94,7 @@
       box-shadow: 0 4px 16px rgba(255, 42, 112, 0.45);
     }
 
-    /* Auto-Scrolling 3-Frame LIVE Strip */
+    /* Slow Auto-Scrolling 3-Frame LIVE Strip */
     .featured-live-section {
       padding: 4px 0 12px;
     }
@@ -639,7 +639,7 @@
       <button type="button" class="chip" id="chipHotGirls" onclick="handleTopBtn('HotGirls', this)">Hot Girls</button>
     </div>
 
-    <!-- Auto-Scrolling 3-Frame LIVE Strip -->
+    <!-- Slow Auto-Scrolling 3-Frame LIVE Strip -->
     <section class="featured-live-section" id="featuredLiveSection">
       <div class="live-strip" id="liveFrameStrip"></div>
     </section>
@@ -688,7 +688,7 @@
       </div>
 
       <div id="adminControlsBox" style="display:none;">
-        <strong style="font-size:13px; color:#ff8cb3;">উপরের ৩টি LIVE ফ্রেম কাস্টমাইজ (অটো-স্ক্রলিং)</strong>
+        <strong style="font-size:13px; color:#ff8cb3;">উপরের ৩টি LIVE ফ্রেম কাস্টমাইজ (স্লো অটো-স্ক্রলিং)</strong>
         <div class="live-slot-box">
           <label style="margin-top:0;">কোন LIVE ফ্রেম এডিট করবেন? (মোট ৩টি)</label>
           <select id="liveFrameSelect" onchange="loadLiveFrameToEditor()"></select>
@@ -836,9 +836,11 @@
   let editingCardIndex = null;
   let pendingEditMedia = null;
   let pendingLiveMedia = null;
-  let autoScrollTimer = null;
+  let autoScrollFrame = null;
   let resumeScrollTimeout = null;
   let isUserTouchingLive = false;
+  let lastScrollTime = 0;
+  let fractionalScroll = 0;
 
   function makePlaceholder(bgHex, label, subText = "LIVE GIF") {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="820" viewBox="0 0 540 820"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#14040b"/></linearGradient></defs><rect width="540" height="820" fill="url(#g)"/><text x="50%" y="36%" fill="rgba(255,255,255,0.3)" font-family="sans-serif" font-size="36" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="43%" fill="rgba(255,140,180,0.45)" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${subText}</text></svg>`;
@@ -1033,7 +1035,7 @@
     strip.innerHTML = "";
 
     const frames = state.liveFrames;
-    // Duplicate once so continuous auto-scroll loops smoothly from last back to first
+    // Duplicate once so slow continuous auto-scroll loops smoothly from last back to first
     frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
     frames.forEach((frame, idx) => strip.appendChild(createLiveCardElement(frame, idx)));
 
@@ -1044,9 +1046,9 @@
     const strip = document.getElementById("liveFrameStrip");
     if (!strip) return;
 
-    if (autoScrollTimer) {
-      clearInterval(autoScrollTimer);
-      autoScrollTimer = null;
+    if (autoScrollFrame) {
+      cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = null;
     }
 
     strip.ontouchstart = () => {
@@ -1054,22 +1056,41 @@
       if (resumeScrollTimeout) clearTimeout(resumeScrollTimeout);
     };
     strip.ontouchend = () => {
-      isUserTouchingLive = false;
       if (resumeScrollTimeout) clearTimeout(resumeScrollTimeout);
       resumeScrollTimeout = setTimeout(() => {
         isUserTouchingLive = false;
-      }, 1500);
+        lastScrollTime = 0;
+      }, 1600);
     };
 
-    autoScrollTimer = setInterval(() => {
-      if (isUserTouchingLive) return;
-      const halfWidth = strip.scrollWidth / 2;
-      if (halfWidth <= 0) return;
-      strip.scrollLeft += 1;
-      if (strip.scrollLeft >= halfWidth) {
-        strip.scrollLeft -= halfWidth;
+    const pixelsPerSecond = 14; // Slow, smooth motion
+
+    function step(timestamp) {
+      if (!lastScrollTime) lastScrollTime = timestamp;
+      const deltaSec = Math.min(0.1, (timestamp - lastScrollTime) / 1000);
+      lastScrollTime = timestamp;
+
+      if (!isUserTouchingLive) {
+        const halfWidth = strip.scrollWidth / 2;
+        if (halfWidth > 0) {
+          fractionalScroll += pixelsPerSecond * deltaSec;
+          if (fractionalScroll >= 1) {
+            const movePx = Math.floor(fractionalScroll);
+            fractionalScroll -= movePx;
+            strip.scrollLeft += movePx;
+            if (strip.scrollLeft >= halfWidth) {
+              strip.scrollLeft -= halfWidth;
+            }
+          }
+        }
       }
-    }, 24);
+
+      autoScrollFrame = requestAnimationFrame(step);
+    }
+
+    lastScrollTime = 0;
+    fractionalScroll = 0;
+    autoScrollFrame = requestAnimationFrame(step);
   }
 
   function populateLiveFrameSelector() {

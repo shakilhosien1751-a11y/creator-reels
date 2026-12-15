@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generate One Card V2 — Page Switch & Ad Redirect</title>
+  <title>Generate One Card V2</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,108 +14,10 @@
     }
 
     body {
-      background: #18191a;
+      background: #1b1d20;
       color: #1f2937;
       min-height: 100vh;
-    }
-
-    /* Top Admin Control Strip */
-    .admin-bar {
-      background: #111315;
-      color: #f3f4f6;
-      border-bottom: 1px solid #2b2f36;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-
-    .admin-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .admin-pill {
-      background: #23272d;
-      color: #e5e7eb;
-      border: 1px solid #343a44;
-      border-radius: 6px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .admin-pill.active {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
-    }
-
-    .fb-connect-btn {
-      background: #1877f2;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .fb-connect-btn:hover {
-      background: #1565d8;
-    }
-
-    .admin-drawer {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 14px 18px;
-      display: none;
-    }
-
-    .admin-drawer.open {
-      display: block;
-    }
-
-    .admin-grid {
-      max-width: 1020px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .admin-box {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #f9fafb;
-    }
-
-    .admin-box h4 {
-      font-size: 12px;
-      font-weight: 700;
-      color: #111827;
-      margin-bottom: 6px;
-    }
-
-    .admin-status {
-      font-size: 11.5px;
-      color: #4b5563;
-      line-height: 1.4;
-    }
-
-    /* Main Builder Modal */
-    .page-wrap {
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -122,7 +25,7 @@
 
     .modal-shell {
       width: 100%;
-      max-width: 1020px;
+      max-width: 980px;
       background: #ffffff;
       border-radius: 10px;
       overflow: hidden;
@@ -130,18 +33,40 @@
     }
 
     .modal-header {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #ffffff;
+      gap: 10px;
     }
 
     .modal-title {
       font-size: 16px;
       font-weight: 700;
       color: #111827;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-login-btn {
+      background: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fb-login-btn:hover {
+      background: #1565d8;
     }
 
     .close-btn {
@@ -164,7 +89,7 @@
       border-right: 1px solid #e5e7eb;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .row-top {
@@ -172,6 +97,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .label {
@@ -207,7 +133,7 @@
     }
 
     textarea.control {
-      min-height: 76px;
+      min-height: 74px;
       resize: vertical;
     }
 
@@ -262,7 +188,7 @@
       display: grid;
       gap: 2px;
       place-items: center;
-      min-height: 44px;
+      min-height: 42px;
       font-size: 12px;
       color: #4b5563;
       font-weight: 700;
@@ -420,6 +346,7 @@
       font-weight: 800;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .fb-brand {
@@ -438,6 +365,7 @@
       font-size: 12px;
       color: #1f2937;
       line-height: 1.35;
+      white-space: pre-line;
     }
 
     .fb-media {
@@ -450,21 +378,16 @@
     }
 
     .play-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: rgba(17, 24, 39, 0.82);
+      background: rgba(75, 85, 99, 0.78);
       color: #ffffff;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 16px;
       z-index: 2;
       cursor: pointer;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-    }
-
-    .play-circle:hover {
-      background: #16a34a;
     }
 
     .slot-overlay-grid {
@@ -486,7 +409,6 @@
       background: rgba(255, 255, 255, 0.45);
       cursor: pointer;
       overflow: hidden;
-      position: relative;
     }
 
     .slot-tile img {
@@ -514,10 +436,11 @@
     }
 
     .fb-title-prev {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #111827;
-      margin-top: 1px;
+      margin-top: 2px;
+      word-break: break-word;
     }
 
     .fb-cta {
@@ -564,261 +487,230 @@
   </style>
 </head>
 <body>
-  <!-- Hidden image input for frame slot selection -->
   <input type="file" id="slotImagePicker" accept="image/*" style="display:none;" onchange="handleSlotImageChosen(event)" />
 
-  <!-- Top Admin Control Bar -->
-  <div class="admin-bar">
-    <div class="admin-left">
-      <button type="button" class="admin-pill active" id="adminToggleBtn" onclick="toggleAdminDrawer()">
-        Admin Panel
-      </button>
-      <button type="button" class="admin-pill" onclick="openBuilderModal()">
-        Builder View
-      </button>
-      <span class="admin-status" id="topFbStatus">Facebook: Not Connected</span>
-    </div>
-
-    <button type="button" class="fb-connect-btn" onclick="openFacebookLoginFlow()">
-      Connect to Facebook
-    </button>
-  </div>
-
-  <!-- Collapsible Admin Control Drawer -->
-  <div class="admin-drawer" id="adminDrawer">
-    <div class="admin-grid">
-      <div class="admin-box">
-        <h4>Admin Page Switch & Publish Control</h4>
-        <div class="admin-status" id="adminAppInfo">
-          Select a page in Page Switch to enable Publish to Page.
-        </div>
-        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="admin-pill" onclick="addCustomPage()">+ Add Page to Switch</button>
-          <button type="button" class="admin-pill" onclick="toggleProUnlock()">Toggle Pro Lock</button>
-        </div>
-      </div>
-
-      <div class="admin-box">
-        <h4>Facebook Login & App ID</h4>
-        <div class="admin-status">
-          Enter App ID or click <strong>Connect to Facebook</strong> to continue login & load pages.
-        </div>
-        <div style="margin-top:8px;">
-          <input type="text" class="control" id="adminAppIdInput" placeholder="Enter Facebook App ID (optional)" oninput="initFbSdkIfReady()" />
-        </div>
-      </div>
-
-      <div class="admin-box">
-        <h4>Ads Redirect Link (Play Button Target)</h4>
-        <div class="admin-status">
-          Clicking the Play button redirects repeatedly to your Ads/Destination URL.
-        </div>
-        <div style="margin-top:8px;">
-          <input type="text" class="control" id="adRedirectUrlInput" placeholder="https://your-ads-link.com" oninput="syncAdUrl()" />
-        </div>
+  <div class="modal-shell" id="modalShell">
+    <div class="modal-header">
+      <div class="modal-title" id="builderModalTitle">Generate One Card V2</div>
+      <div class="header-actions">
+        <button type="button" class="fb-login-btn" onclick="loginFacebookAndLoadPages()">Login with Facebook</button>
+        <button class="close-btn" type="button" onclick="document.getElementById('modalShell').style.display='none'">×</button>
       </div>
     </div>
-  </div>
 
-  <div class="page-wrap">
-    <div class="modal-shell" id="modalShell">
-      <div class="modal-header">
-        <div class="modal-title">Generate One Card V2</div>
-        <button class="close-btn" type="button" onclick="toggleAdminDrawer()">×</button>
-      </div>
+    <div class="modal-body">
+      <div class="left-panel">
+        <!-- Page Switch Dropdown -->
+        <div>
+          <div class="row-top">
+            <span class="label">Post to Page</span>
+            <button class="refresh-link" type="button" onclick="refreshConnectedPages()">↻ Refresh</button>
+          </div>
+          <select class="control" id="pageSelect" onchange="onPageChange()">
+            <option value="">Choose pages...</option>
+          </select>
+          <div class="warn-text" id="pageAccountNotice">Login with Facebook to load all pages from your account.</div>
+        </div>
 
-      <div class="modal-body">
-        <div class="left-panel">
-          <!-- Page Switch Dropdown -->
-          <div>
-            <div class="row-top">
-              <span class="label">Post to Page (Page Switch)</span>
-              <button class="refresh-link" type="button" onclick="refreshPages()">↻ Refresh</button>
-            </div>
-            <select class="control" id="pageSelect" onchange="onPageChange()">
-              <option value="">Choose pages...</option>
-              <option value="CoraFeed Demo Page">CoraFeed Demo Page</option>
-              <option value="Growth Lab Page">Growth Lab Page</option>
-              <option value="Viral Ads Page">Viral Ads Page</option>
-            </select>
+        <!-- Layout Preset -->
+        <div>
+          <div class="row-top">
+            <span class="label">⊞ LAYOUT PRESET</span>
+            <span class="video-cover-tag">Video cover</span>
           </div>
 
-          <div>
-            <div class="row-top">
-              <span class="label">⊞ LAYOUT PRESET</span>
-              <span class="video-cover-tag">Video cover</span>
-            </div>
-
-            <div class="preset-grid">
-              <button type="button" class="preset-box" title="Single Frame (1 Image)" onclick="choosePreset(1, 1, this)">
-                <div class="mini-grid" style="grid-template-columns: 1fr;">
-                  <span class="mini-cell">+</span>
-                </div>
-              </button>
-              <button type="button" class="preset-box" title="2 Frames (2 Images)" onclick="choosePreset(2, 2, this)">
-                <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span>
-                </div>
-              </button>
-              <button type="button" class="preset-box" title="4 Frames (4 Images)" onclick="choosePreset(4, 2, this)">
-                <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span>
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span>
-                </div>
-              </button>
-              <button type="button" class="preset-box" title="6 Frames (6 Images)" onclick="choosePreset(6, 3, this)">
-                <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
-                </div>
-              </button>
-              <button type="button" class="preset-box" title="3 Frames (3 Images)" onclick="choosePreset(3, 3, this)">
-                <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
-                  <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
-                </div>
-              </button>
-            </div>
-
-            <div class="preset-row-two">
-              <button type="button" class="preset-box active" style="width:46px;" title="Play Button Frame" onclick="choosePlayFrame(this)">▶</button>
-              <button type="button" class="preset-box" style="width:46px;" title="Add Single Image Frame" onclick="choosePreset(1, 1, this)">+</button>
-            </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-box" onclick="choosePreset(4, 2, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(4, 2, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
           </div>
 
-          <div>
-            <div class="row-top">
-              <span class="label">Ads Account</span>
-              <button class="refresh-link" type="button">↻ Refresh</button>
-            </div>
-            <select class="control">
-              <option>No active ad accounts found</option>
-            </select>
-            <div class="warn-text">To use this tool, you need an active ad account.</div>
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">Primary text <span class="pro-badge">Pro</span></span>
-            </div>
-            <textarea class="control" id="primaryInput" oninput="syncPreview()">Smartly generated by CoraFeed.com</textarea>
-            <div class="pro-note" id="primaryProNote">Upgrade your account to Pro to use this field</div>
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">∞ Destination URL</span>
-            </div>
-            <input type="text" class="control" id="destInput" placeholder="https://yourwebsite.com/page" oninput="syncPreview()" />
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">❖ Display URL <span class="pro-badge">Pro</span></span>
-            </div>
-            <input type="text" class="control" id="displayInput" value="x.com? by app.corafeed.com" oninput="syncPreview()" />
-            <div class="pro-note" id="displayProNote">Upgrade your account to Pro to use this field</div>
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">❖ Card Title (Headline)</span>
-            </div>
-            <input type="text" class="control" id="headlineInput" placeholder="Headline for your link" oninput="syncPreview()" />
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">❖ CTA Button</span>
-            </div>
-            <select class="control" id="ctaInput" onchange="syncPreview()">
-              <option value="Video">Video</option>
-              <option value="Watch More">Watch More</option>
-              <option value="Install Now">Install Now</option>
-              <option value="Open Link">Open Link</option>
-              <option value="Listen Music" selected>Listen Music</option>
-              <option value="Learn More">Learn More</option>
-              <option value="Shop Now">Shop Now</option>
-              <option value="Sign Up">Sign Up</option>
-              <option value="Download">Download</option>
-            </select>
-          </div>
-
-          <div>
-            <div class="row-top">
-              <span class="label">Fake more</span>
-            </div>
-            <input type="number" class="control" id="fakeMoreInput" value="9" />
-          </div>
-
-          <div class="schedule-bar">
-            <span>🗓 Schedule Post</span>
-            <label class="switch">
-              <input type="checkbox" id="scheduleCheck" />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div class="helper-note">
-            Click any '+' frame in the preview to choose an image from your device. Click the Play button on the preview to redirect to your Ads link.
-          </div>
-
-          <div class="footer-action">
-            <div class="select-page-hint" id="pageHint">Select a page first</div>
-            <button type="button" class="publish-btn" id="publishBtn" onclick="handlePublish()">Publish to Page</button>
+          <div class="preset-row-two">
+            <button type="button" class="preset-box active" style="width:46px;" onclick="choosePlayFrame(this)">▶</button>
+            <button type="button" class="preset-box" style="width:46px;" onclick="choosePreset(1, 1, this)">+</button>
           </div>
         </div>
 
-        <div class="right-panel">
-          <div class="fb-card">
-            <div class="fb-head">
-              <div class="fb-logo">CO</div>
-              <div>
-                <div class="fb-brand" id="prevBrand">CoraFeed</div>
-                <div class="fb-sub">Sponsored · 🌐</div>
-              </div>
-            </div>
+        <!-- Ads Account -->
+        <div>
+          <div class="row-top">
+            <span class="label">Ads Account</span>
+            <button class="refresh-link" type="button">↻ Refresh</button>
+          </div>
+          <select class="control">
+            <option>No active ad accounts found</option>
+          </select>
+          <div class="warn-text">To use this tool, you need an active ad account.</div>
+        </div>
 
-            <div class="fb-copy" id="prevCopy">Smartly generated by CoraFeed.com</div>
+        <!-- Primary Text -->
+        <div>
+          <div class="row-top">
+            <span class="label">Primary text <span class="pro-badge">Pro</span></span>
+          </div>
+          <textarea class="control" id="primaryInput" oninput="syncPreview()">Smartly generated by CoraFeed.com</textarea>
+          <div class="pro-note">Upgrade your account to Pro to use this field</div>
+        </div>
 
-            <div class="fb-media" id="prevMedia">
-              <div class="play-circle" id="playIcon" title="Click to redirect to Ads link" onclick="redirectToAdsLink()">▶</div>
-              <div class="slot-overlay-grid" id="slotOverlay" style="display:none;"></div>
-            </div>
+        <!-- Destination URL -->
+        <div>
+          <div class="row-top">
+            <span class="label">∞ Destination URL</span>
+          </div>
+          <input type="text" class="control" id="destInput" placeholder="https://yourwebsite.com/page" oninput="syncPreview()" />
+        </div>
 
-            <div class="fb-link-bar">
-              <div style="min-width:0;">
-                <div class="fb-url" id="prevUrl">x.com? by app.corafeed.com</div>
-                <div class="fb-title-prev" id="prevHeadline"></div>
-              </div>
-              <button type="button" class="fb-cta" id="prevCta" onclick="redirectToAdsLink()">Listen Music</button>
-            </div>
+        <!-- Display URL -->
+        <div>
+          <div class="row-top">
+            <span class="label">❖ Display URL <span class="pro-badge">Pro</span></span>
+          </div>
+          <input type="text" class="control" id="displayInput" value="x.com? by app.corafeed.com" oninput="syncPreview()" />
+          <div class="pro-note">Upgrade your account to Pro to use this field</div>
+        </div>
 
-            <div class="fb-reactions">
-              <div>👍 Like</div>
-              <div>💬 Comment</div>
-              <div>↗ Share</div>
+        <!-- Card Title (Headline) -->
+        <div>
+          <div class="row-top">
+            <span class="label">❖ Card Title (Headline)</span>
+          </div>
+          <input type="text" class="control" id="headlineInput" placeholder="Headline for your link" oninput="syncPreview()" />
+        </div>
+
+        <!-- Custom Title Below Link -->
+        <div>
+          <div class="row-top">
+            <span class="label">❖ Custom Title</span>
+          </div>
+          <input type="text" class="control" id="customTitleInput" placeholder="Enter your custom title" oninput="syncPreview()" />
+        </div>
+
+        <!-- CTA Button -->
+        <div>
+          <div class="row-top">
+            <span class="label">❖ CTA Button</span>
+          </div>
+          <select class="control" id="ctaInput" onchange="syncPreview()">
+            <option value="Listen Music" selected>Listen Music</option>
+            <option value="Learn More">Learn More</option>
+            <option value="Shop Now">Shop Now</option>
+            <option value="Watch More">Watch More</option>
+            <option value="Install Now">Install Now</option>
+            <option value="Open Link">Open Link</option>
+          </select>
+        </div>
+
+        <!-- Fake more -->
+        <div>
+          <div class="row-top">
+            <span class="label">Fake more</span>
+          </div>
+          <input type="number" class="control" id="fakeMoreInput" value="9" />
+        </div>
+
+        <!-- Schedule Post -->
+        <div class="schedule-bar">
+          <span>🗓 Schedule Post</span>
+          <label class="switch">
+            <input type="checkbox" id="scheduleCheck" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="helper-note">
+          Click any '+' frame in the preview to choose an image from your device. Images stay local until you publish.
+        </div>
+
+        <div class="footer-action">
+          <div class="select-page-hint" id="pageHint">Select a page first</div>
+          <button type="button" class="publish-btn" id="publishBtn" onclick="handlePublish()">Publish to Page</button>
+        </div>
+      </div>
+
+      <!-- Right Preview Panel -->
+      <div class="right-panel">
+        <div class="fb-card">
+          <div class="fb-head">
+            <div class="fb-logo" id="prevAvatar">CF</div>
+            <div>
+              <div class="fb-brand" id="prevBrand">Select a Page</div>
+              <div class="fb-sub">Sponsored · 🌐</div>
             </div>
           </div>
 
-          <div class="disclaimer">
-            This high-fidelity preview represents the desktop version of your post. The final appearance may vary slightly based on mobile device rendering and Facebook's dynamic layout updates.
+          <div class="fb-copy" id="prevCopy">Smartly generated by CoraFeed.com</div>
+
+          <div class="fb-media" id="prevMedia">
+            <div class="play-circle" id="playIcon" onclick="handlePlayClick()">▶</div>
+            <div class="slot-overlay-grid" id="slotOverlay" style="display:none;"></div>
           </div>
+
+          <div class="fb-link-bar">
+            <div style="min-width:0;">
+              <div class="fb-url" id="prevUrl">x.com? by app.corafeed.com</div>
+              <div class="fb-title-prev" id="prevCustomTitle"></div>
+            </div>
+            <button type="button" class="fb-cta" id="prevCta">Listen Music</button>
+          </div>
+
+          <div class="fb-reactions">
+            <div>👍 Like</div>
+            <div>💬 Comment</div>
+            <div>↗ Share</div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          This high-fidelity preview represents the desktop version of your post. The final appearance may vary slightly based on mobile device rendering and Facebook's dynamic layout updates.
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    const FB_APP_ID = ""; // Optional: put your Meta App ID here for live FB login
+
     let activeSlots = 0;
     let activeCols = 1;
     let currentTargetSlot = null;
     const slotImages = {};
-    let proUnlocked = false;
-    let pageTokens = {};
-    let fbSdkInitialized = false;
+    const pageMap = {};
 
     window.fbAsyncInit = function () {
-      initFbSdkIfReady();
+      if (!FB_APP_ID || typeof FB === "undefined") return;
+      FB.init({
+        appId: FB_APP_ID,
+        cookie: true,
+        xfbml: false,
+        version: "v22.0"
+      });
     };
 
     (function (d, s, id) {
@@ -829,122 +721,103 @@
       d.getElementsByTagName(s)[0].parentNode.insertBefore(js, d.getElementsByTagName(s)[0]);
     })(document, "script", "facebook-jssdk");
 
-    function initFbSdkIfReady() {
-      const appId = document.getElementById("adminAppIdInput").value.trim();
-      if (!appId || typeof FB === "undefined") return;
-      FB.init({
-        appId: appId,
-        cookie: true,
-        xfbml: false,
-        version: "v22.0"
-      });
-      fbSdkInitialized = true;
-    }
-
-    function toggleAdminDrawer() {
-      document.getElementById("adminDrawer").classList.toggle("open");
-    }
-
-    function openBuilderModal() {
-      document.getElementById("modalShell").style.display = "block";
-    }
-
-    function populatePagesIntoSwitch(pagesList) {
+    function setPagesInDropdown(pages) {
       const select = document.getElementById("pageSelect");
-      const currentVal = select.value;
+      const notice = document.getElementById("pageAccountNotice");
       select.innerHTML = `<option value="">Choose pages...</option>`;
-      pagesList.forEach(p => {
+
+      Object.keys(pageMap).forEach(k => delete pageMap[k]);
+
+      if (!pages || pages.length === 0) {
+        notice.textContent = "No Facebook pages found on this account.";
+        onPageChange();
+        return;
+      }
+
+      pages.forEach(p => {
+        pageMap[p.id] = p;
         const opt = document.createElement("option");
-        opt.value = p.name;
+        opt.value = p.id;
         opt.textContent = p.name;
-        if (p.access_token) {
-          pageTokens[p.name] = { id: p.id, token: p.access_token };
-        }
         select.appendChild(opt);
       });
-      if (currentVal && Array.from(select.options).some(o => o.value === currentVal)) {
-        select.value = currentVal;
-      }
+
+      notice.textContent = `${pages.length} page(s) loaded from Facebook account.`;
+      notice.style.color = "#15803d";
       onPageChange();
     }
 
-    function openFacebookLoginFlow() {
-      const appId = document.getElementById("adminAppIdInput").value.trim();
-      const statusText = document.getElementById("topFbStatus");
-      statusText.textContent = "Facebook: Connecting & loading pages...";
+    function loginFacebookAndLoadPages() {
+      const notice = document.getElementById("pageAccountNotice");
 
-      if (appId && typeof FB !== "undefined") {
-        initFbSdkIfReady();
+      if (FB_APP_ID && typeof FB !== "undefined") {
+        notice.textContent = "Connecting to Facebook...";
+        notice.style.color = "#374151";
+
         FB.login(
           function (res) {
             if (res.authResponse) {
-              statusText.textContent = "Facebook: Connected · Fetching Pages...";
               FB.api("/me/accounts", { fields: "id,name,access_token" }, function (pagesRes) {
-                if (pagesRes && Array.isArray(pagesRes.data) && pagesRes.data.length > 0) {
-                  populatePagesIntoSwitch(pagesRes.data);
-                  statusText.textContent = `Facebook: Connected (${pagesRes.data.length} pages loaded in Page Switch)`;
+                if (pagesRes && Array.isArray(pagesRes.data)) {
+                  setPagesInDropdown(pagesRes.data);
                 } else {
-                  statusText.textContent = "Facebook: Connected (No FB pages found; add or select page in Page Switch)";
+                  notice.textContent = "Could not load pages from Facebook account.";
+                  notice.style.color = "#ef4444";
                 }
               });
             } else {
-              statusText.textContent = "Facebook: Login cancelled";
+              notice.textContent = "Facebook login cancelled.";
+              notice.style.color = "#ef4444";
             }
           },
           { scope: "pages_show_list,pages_read_engagement,pages_manage_posts" }
         );
       } else {
-        const targetAuth = appId
-          ? `https://www.facebook.com/v22.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(window.location.href)}&scope=pages_show_list,pages_manage_posts&response_type=token`
-          : "https://www.facebook.com/login/";
-        window.open(targetAuth, "_blank", "noopener,noreferrer");
-        statusText.textContent = "Facebook: Redirected to Facebook Login";
+        window.open("https://www.facebook.com/login/", "_blank", "noopener,noreferrer");
+        const manualPages = prompt("Enter your Facebook Page name(s) separated by comma:");
+        if (manualPages && manualPages.trim()) {
+          const list = manualPages
+            .split(",")
+            .map((name, idx) => ({ id: "page_" + (idx + 1), name: name.trim(), access_token: "" }))
+            .filter(p => p.name);
+          setPagesInDropdown(list);
+        }
       }
     }
 
-    function addCustomPage() {
-      const name = prompt("Enter Facebook Page Name for Page Switch:");
-      if (!name || !name.trim()) return;
-      const select = document.getElementById("pageSelect");
-      const exists = Array.from(select.options).some(o => o.value === name.trim());
-      if (!exists) {
-        const opt = document.createElement("option");
-        opt.value = name.trim();
-        opt.textContent = name.trim();
-        select.appendChild(opt);
-      }
-      select.value = name.trim();
-      onPageChange();
-    }
-
-    function toggleProUnlock() {
-      proUnlocked = !proUnlocked;
-      const msg = proUnlocked ? "Pro mode enabled by Admin" : "Upgrade your account to Pro to use this field";
-      document.getElementById("primaryProNote").textContent = msg;
-      document.getElementById("displayProNote").textContent = msg;
-    }
-
-    function syncAdUrl() {
-      const adUrl = document.getElementById("adRedirectUrlInput").value.trim();
-      if (adUrl) {
-        document.getElementById("destInput").value = adUrl;
-        syncPreview();
+    function refreshConnectedPages() {
+      if (FB_APP_ID && typeof FB !== "undefined") {
+        FB.api("/me/accounts", { fields: "id,name,access_token" }, function (pagesRes) {
+          if (pagesRes && Array.isArray(pagesRes.data)) {
+            setPagesInDropdown(pagesRes.data);
+          }
+        });
+      } else {
+        onPageChange();
       }
     }
 
-    function redirectToAdsLink() {
-      const adUrl =
-        document.getElementById("adRedirectUrlInput").value.trim() ||
-        document.getElementById("destInput").value.trim() ||
-        "https://yourwebsite.com/page";
+    function onPageChange() {
+      const pageId = document.getElementById("pageSelect").value;
+      const hint = document.getElementById("pageHint");
+      const btn = document.getElementById("publishBtn");
+      const prevBrand = document.getElementById("prevBrand");
+      const prevAvatar = document.getElementById("prevAvatar");
 
-      const normalized = /^https?:\/\//i.test(adUrl) ? adUrl : "https://" + adUrl;
-
-      // Repeated redirect trigger on every Play button click
-      for (let i = 0; i < 2; i++) {
-        window.open(normalized, "_blank", "noopener,noreferrer");
+      if (pageId && pageMap[pageId]) {
+        const pageName = pageMap[pageId].name;
+        prevBrand.textContent = pageName;
+        prevAvatar.textContent = pageName.slice(0, 2).toUpperCase();
+        hint.textContent = `Selected: ${pageName}`;
+        hint.style.color = "#15803d";
+        btn.classList.add("ready");
+      } else {
+        prevBrand.textContent = "Select a Page";
+        prevAvatar.textContent = "CF";
+        hint.textContent = "Select a page first";
+        hint.style.color = "#ef4444";
+        btn.classList.remove("ready");
       }
-      window.location.assign(normalized);
     }
 
     function choosePreset(slots, cols, btn) {
@@ -962,7 +835,7 @@
 
       overlay.innerHTML = Array.from({ length: slots }, (_, i) => {
         const imgSrc = slotImages[i];
-        const inner = imgSrc ? `<img src="${imgSrc}" alt="Slot ${i + 1}" />` : `+`;
+        const inner = imgSrc ? `<img src="${imgSrc}" alt="Frame ${i + 1}" />` : `+`;
         return `<div class="slot-tile" onclick="pickImageForSlot(${i})">${inner}</div>`;
       }).join("");
     }
@@ -996,88 +869,67 @@
       event.target.value = "";
     }
 
-    function onPageChange() {
-      const pageVal = document.getElementById("pageSelect").value;
-      const hint = document.getElementById("pageHint");
-      const btn = document.getElementById("publishBtn");
-
-      if (pageVal) {
-        hint.textContent = "Selected Page: " + pageVal + " · Ready to Publish";
-        hint.style.color = "#15803d";
-        btn.classList.add("ready");
-        document.getElementById("prevBrand").textContent = pageVal;
-      } else {
-        hint.textContent = "Select a page first";
-        hint.style.color = "#ef4444";
-        btn.classList.remove("ready");
-        document.getElementById("prevBrand").textContent = "CoraFeed";
+    function handlePlayClick() {
+      const dest = document.getElementById("destInput").value.trim();
+      if (dest) {
+        const target = /^https?:\/\//i.test(dest) ? dest : "https://" + dest;
+        window.open(target, "_blank", "noopener,noreferrer");
       }
-    }
-
-    function refreshPages() {
-      const appId = document.getElementById("adminAppIdInput").value.trim();
-      if (appId && typeof FB !== "undefined" && fbSdkInitialized) {
-        FB.api("/me/accounts", { fields: "id,name,access_token" }, function (pagesRes) {
-          if (pagesRes && Array.isArray(pagesRes.data) && pagesRes.data.length > 0) {
-            populatePagesIntoSwitch(pagesRes.data);
-          }
-        });
-      }
-      onPageChange();
     }
 
     function syncPreview() {
-      document.getElementById("prevCopy").textContent =
-        document.getElementById("primaryInput").value || "Smartly generated by CoraFeed.com";
-      document.getElementById("prevUrl").textContent =
-        document.getElementById("displayInput").value ||
-        document.getElementById("destInput").value ||
-        "x.com? by app.corafeed.com";
-      document.getElementById("prevHeadline").textContent = document.getElementById("headlineInput").value;
-      document.getElementById("prevCta").textContent = document.getElementById("ctaInput").value;
+      const copyVal = document.getElementById("primaryInput").value;
+      const displayVal = document.getElementById("displayInput").value;
+      const destVal = document.getElementById("destInput").value;
+      const headlineVal = document.getElementById("headlineInput").value;
+      const customTitleVal = document.getElementById("customTitleInput").value;
+      const ctaVal = document.getElementById("ctaInput").value;
+
+      document.getElementById("prevCopy").textContent = copyVal || "Smartly generated by CoraFeed.com";
+      document.getElementById("prevUrl").textContent = displayVal || destVal || "x.com? by app.corafeed.com";
+      document.getElementById("prevCustomTitle").textContent = customTitleVal || headlineVal || "";
+      document.getElementById("prevCta").textContent = ctaVal;
     }
 
     async function handlePublish() {
-      const pageVal = document.getElementById("pageSelect").value;
+      const pageId = document.getElementById("pageSelect").value;
       const hint = document.getElementById("pageHint");
 
-      if (!pageVal) {
+      if (!pageId || !pageMap[pageId]) {
         hint.textContent = "Select a page first";
         hint.style.color = "#ef4444";
         return;
       }
 
+      const selectedPage = pageMap[pageId];
       const message = document.getElementById("primaryInput").value.trim();
-      const link =
-        document.getElementById("adRedirectUrlInput").value.trim() ||
-        document.getElementById("destInput").value.trim();
+      const link = document.getElementById("destInput").value.trim();
 
-      const connectedPage = pageTokens[pageVal];
-      if (connectedPage && connectedPage.id && connectedPage.token) {
-        hint.textContent = `Publishing to "${pageVal}"...`;
+      if (selectedPage.access_token) {
+        hint.textContent = `Publishing to ${selectedPage.name}...`;
         hint.style.color = "#15803d";
         try {
           const params = new URLSearchParams();
           if (message) params.append("message", message);
           if (link) params.append("link", link);
-          params.append("access_token", connectedPage.token);
+          params.append("access_token", selectedPage.access_token);
 
-          const res = await fetch(`https://graph.facebook.com/v22.0/${encodeURIComponent(connectedPage.id)}/feed`, {
+          const res = await fetch(`https://graph.facebook.com/v22.0/${encodeURIComponent(selectedPage.id)}/feed`, {
             method: "POST",
             body: params
           });
           const data = await res.json();
           if (!res.ok || data.error) {
-            throw new Error(data.error?.message || "Publish failed");
+            throw new Error(data.error?.message || "Failed to publish");
           }
-          hint.textContent = `Published to "${pageVal}"! Post ID: ${data.id}`;
+          hint.textContent = `Published to ${selectedPage.name} (ID: ${data.id})`;
           hint.style.color = "#15803d";
         } catch (err) {
-          hint.textContent = `Publish error on "${pageVal}": ${err.message}`;
+          hint.textContent = `Error: ${err.message}`;
           hint.style.color = "#ef4444";
         }
       } else {
-        hint.textContent = `Publish enabled for "${pageVal}" (CTA: ${document.getElementById("ctaInput").value})`;
+        hint.textContent = `Ready to publish to ${selectedPage.name}`;
         hint.style.color = "#15803d";
       }
     }

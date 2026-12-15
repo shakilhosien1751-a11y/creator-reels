@@ -1,340 +1,388 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMO Call Service</title>
-  <style>
-    :root {
-      --bg-main: #12050d;
-      --bg-card: #1d0915;
-      --bg-elevated: #270c1c;
-      --accent-pink: #ff2e88;
-      --accent-pink-soft: rgba(255, 46, 136, 0.22);
-      --accent-rose: #ff5da2;
-      --text-primary: #ffffff;
-      --text-muted: #c7a6b7;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --danger: #ff3b5c;
-      --success: #22c55e;
-      --play-zoom: 1;
-      --copy-gap: 6px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: radial-gradient(circle at top, #240919 0%, var(--bg-main) 58%, #090206 100%);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 48px;
-    }
-    .app-shell { max-width: 480px; margin: 0 auto; padding: 14px 14px 32px; }
-    .top-header { display: flex; align-items: center; gap: 10px; padding: 8px 4px 16px; user-select: none; cursor: pointer; }
-    .imo-profile-icon {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, #1ea7ff 0%, #0077ff 100%);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(0, 119, 255, 0.35);
-    }
-    .imo-profile-icon span { color: #ffffff; font-weight: 800; font-size: 13px; letter-spacing: -0.4px; text-transform: lowercase; }
-    .header-title { font-size: 20px; font-weight: 700; color: var(--text-primary); letter-spacing: 0.2px; }
-    .cards-list { display: flex; flex-direction: column; gap: 22px; }
-    .call-card {
-      background: linear-gradient(180deg, rgba(36, 11, 26, 0.92) 0%, rgba(19, 6, 14, 0.96) 100%);
-      border: 1px solid var(--border-subtle); border-radius: 22px; padding: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-    }
-    .frame-916 {
-      position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px;
-      overflow: hidden; background: #170610; border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .main-media { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .frame-vignette {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(10, 2, 7, 0.25) 0%, rgba(10, 2, 7, 0.08) 40%, rgba(10, 2, 7, 0.72) 100%);
-      pointer-events: none;
-    }
-    .you-pip {
-      position: absolute; top: 12px; right: 12px; width: 78px; aspect-ratio: 9 / 14;
-      border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.28);
-      background: #230918; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); z-index: 3;
-    }
-    .you-pip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .you-label {
-      position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
-      background: rgba(10, 2, 7, 0.72); color: #ffffff; font-size: 10px; font-weight: 600;
-      padding: 1px 7px; border-radius: 999px; letter-spacing: 0.2px; pointer-events: none;
-    }
-    .play-btn {
-      position: absolute; top: 50%; left: 50%; width: 66px; height: 66px; border-radius: 50%;
-      border: none; background: linear-gradient(135deg, #ff3b93 0%, #e0156d 100%);
-      color: #ffffff; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 4; box-shadow: 0 10px 26px rgba(255, 46, 136, 0.45);
-      transform: translate(-50%, -50%) scale(var(--play-zoom, 1));
-    }
-    .play-triangle {
-      width: 0; height: 0; margin-left: 4px; border-style: solid;
-      border-width: 11px 0 11px 20px; border-color: transparent transparent transparent #ffffff;
-    }
-    .bottom-controls {
-      position: absolute; left: 0; right: 0; bottom: 14px;
-      display: flex; align-items: center; justify-content: center; gap: 14px; z-index: 4;
-    }
-    .ctrl-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(24, 8, 18, 0.78); backdrop-filter: blur(8px); color: #ffffff;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .ctrl-btn.muted { background: rgba(255, 255, 255, 0.18); color: #ff9ec7; }
-    .ctrl-btn.hangup {
-      width: 48px; height: 48px; background: var(--danger);
-      border-color: rgba(255, 255, 255, 0.25); box-shadow: 0 6px 18px rgba(255, 59, 92, 0.42);
-    }
-    .ctrl-btn svg { width: 20px; height: 20px; fill: currentColor; }
-    .below-frame { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .card-title { font-size: 16px; font-weight: 700; color: var(--text-primary); padding: 0 2px; word-break: break-word; }
-    @keyframes pulseCall {
-      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 8px 22px rgba(255, 46, 136, 0.36); }
-      50% { transform: translateY(-2px) scale(1.015); box-shadow: 0 12px 28px rgba(255, 46, 136, 0.56); }
-    }
-    .call-now-btn {
-      width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
-      background: linear-gradient(90deg, #ff2e88 0%, #ff63a5 100%);
-      color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: 0.6px;
-      text-transform: uppercase; cursor: pointer; animation: pulseCall 2.2s ease-in-out infinite;
-    }
-    .number-row { display: flex; align-items: center; justify-content: flex-start; gap: var(--copy-gap, 6px); }
-    .number-box {
-      display: inline-flex; align-items: center; background: var(--bg-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 8px 12px;
-      font-size: 14px; font-weight: 600; color: #f4dce8; letter-spacing: 0.4px;
-      max-width: 165px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .copy-btn {
-      background: rgba(255, 46, 136, 0.16); border: 1px solid rgba(255, 46, 136, 0.42);
-      color: #ff85ba; border-radius: 10px; padding: 8px 14px; font-size: 13px;
-      font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
-    .copy-btn.copied { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
-    .pagination-bar { margin-top: 26px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
-    .page-btn {
-      border: 1px solid rgba(255, 255, 255, 0.12); background: var(--bg-card); color: var(--text-primary);
-      border-radius: 11px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .page-btn.next-btn { background: linear-gradient(90deg, #ff2e88 0%, #e0176e 100%); border-color: transparent; color: #ffffff; padding: 10px 18px; }
-    .page-btn.active { background: var(--accent-pink-soft); border-color: var(--accent-pink); color: #ff8dc0; }
-    .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
-      background: rgba(26, 8, 19, 0.96); border: 1px solid rgba(255, 46, 136, 0.45);
-      color: #ffffff; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 999;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(6, 1, 4, 0.82); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto;
-      background: #1b0713; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 18px;
-    }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-title { font-size: 17px; font-weight: 800; }
-    .close-modal-btn { background: rgba(255, 255, 255, 0.08); border: none; color: #ffffff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
-    .field-group { margin-bottom: 12px; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
-    .text-input { width: 100%; background: #11040c; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px 12px; color: #ffffff; font-size: 14px; }
-    .hint-text { font-size: 12px; color: #ff9bc7; margin-top: 6px; }
-    .slot-editor { background: #13040d; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
-    .slot-heading { font-size: 14px; font-weight: 800; color: #ff77b2; margin-bottom: 10px; }
-    .upload-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .upload-btn { flex: 1; min-width: 130px; background: rgba(255, 46, 136, 0.15); border: 1px dashed rgba(255, 46, 136, 0.55); color: #ffd3e6; border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
-    .upload-btn input { display: none; }
-    .action-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .btn-primary { flex: 1; background: linear-gradient(90deg, #ff2e88 0%, #e0176e 100%); border: none; color: #ffffff; border-radius: 11px; padding: 11px 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff; border-radius: 11px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IMO Call Service</title>
+<style>
+:root {
+--bg-main: #12050d;
+--bg-card: #1d0915;
+--bg-elevated: #270c1c;
+--accent-pink: #ff2e88;
+--accent-pink-soft: rgba(255, 46, 136, 0.22);
+--accent-rose: #ff5da2;
+--text-primary: #ffffff;
+--text-muted: #c7a6b7;
+--border-subtle: rgba(255, 255, 255, 0.08);
+--danger: #ff3b5c;
+--success: #22c55e;
+--play-zoom: 1;
+--copy-gap: 6px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+background: radial-gradient(circle at top, #240919 0%, var(--bg-main) 58%, #090206 100%);
+color: var(--text-primary);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+min-height: 100vh;
+line-height: 1.45;
+padding-bottom: 48px;
+}
+.app-shell { max-width: 480px; margin: 0 auto; padding: 14px 14px 32px; }
+.top-header { display: flex; align-items: center; gap: 10px; padding: 8px 4px 16px; user-select: none; cursor: pointer; }
+.imo-profile-icon {
+width: 38px; height: 38px; border-radius: 50%;
+background: linear-gradient(135deg, #1ea7ff 0%, #0077ff 100%);
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+box-shadow: 0 4px 14px rgba(0, 119, 255, 0.35);
+}
+.imo-profile-icon span { color: #ffffff; font-weight: 800; font-size: 13px; letter-spacing: -0.4px; text-transform: lowercase; }
+.header-title { font-size: 20px; font-weight: 700; color: var(--text-primary); letter-spacing: 0.2px; }
+.cards-list { display: flex; flex-direction: column; gap: 22px; }
+.call-card {
+background: linear-gradient(180deg, rgba(36, 11, 26, 0.92) 0%, rgba(19, 6, 14, 0.96) 100%);
+border: 1px solid var(--border-subtle); border-radius: 22px; padding: 12px;
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+.frame-916 {
+position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px;
+overflow: hidden; background: #170610; border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.main-media { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame-vignette {
+position: absolute; inset: 0;
+background: linear-gradient(180deg, rgba(10, 2, 7, 0.25) 0%, rgba(10, 2, 7, 0.08) 40%, rgba(10, 2, 7, 0.72) 100%);
+pointer-events: none;
+}
+.you-pip {
+position: absolute; top: 12px; right: 12px; width: 78px; aspect-ratio: 9 / 14;
+border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.28);
+background: #230918; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); z-index: 3;
+}
+.you-pip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.you-label {
+position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+background: rgba(10, 2, 7, 0.72); color: #ffffff; font-size: 10px; font-weight: 600;
+padding: 1px 7px; border-radius: 999px; letter-spacing: 0.2px; pointer-events: none;
+}
+.play-btn {
+position: absolute; top: 50%; left: 50%; width: 66px; height: 66px; border-radius: 50%;
+border: none; background: linear-gradient(135deg, #ff3b93 0%, #e0156d 100%);
+color: #ffffff; display: flex; align-items: center; justify-content: center;
+cursor: pointer; z-index: 4; box-shadow: 0 10px 26px rgba(255, 46, 136, 0.45);
+transform: translate(-50%, -50%) scale(var(--play-zoom, 1));
+}
+.play-triangle {
+width: 0; height: 0; margin-left: 4px; border-style: solid;
+border-width: 11px 0 11px 20px; border-color: transparent transparent transparent #ffffff;
+}
+.bottom-controls {
+position: absolute; left: 0; right: 0; bottom: 14px;
+display: flex; align-items: center; justify-content: center; gap: 14px; z-index: 4;
+}
+.ctrl-btn {
+width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16);
+background: rgba(24, 8, 18, 0.78); backdrop-filter: blur(8px); color: #ffffff;
+display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ctrl-btn.muted { background: rgba(255, 255, 255, 0.18); color: #ff9ec7; }
+.ctrl-btn.hangup {
+width: 48px; height: 48px; background: var(--danger);
+border-color: rgba(255, 255, 255, 0.25); box-shadow: 0 6px 18px rgba(255, 59, 92, 0.42);
+}
+.ctrl-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.below-frame { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--text-primary); padding: 0 2px; word-break: break-word; }
+@keyframes pulseCall {
+0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 8px 22px rgba(255, 46, 136, 0.36); }
+50% { transform: translateY(-2px) scale(1.015); box-shadow: 0 12px 28px rgba(255, 46, 136, 0.56); }
+}
+.call-now-btn {
+width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
+background: linear-gradient(90deg, #ff2e88 0%, #ff63a5 100%);
+color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: 0.6px;
+text-transform: uppercase; cursor: pointer; animation: pulseCall 2.2s ease-in-out infinite;
+}
+.number-row { display: flex; align-items: center; justify-content: flex-start; gap: var(--copy-gap, 6px); }
+.number-box {
+display: inline-flex; align-items: center; background: var(--bg-elevated);
+border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 8px 12px;
+font-size: 14px; font-weight: 600; color: #f4dce8; letter-spacing: 0.4px;
+max-width: 165px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.copy-btn {
+background: rgba(255, 46, 136, 0.16); border: 1px solid rgba(255, 46, 136, 0.42);
+color: #ff85ba; border-radius: 10px; padding: 8px 14px; font-size: 13px;
+font-weight: 700; cursor: pointer; flex-shrink: 0;
+}
+.copy-btn.copied { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+.pagination-bar { margin-top: 26px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
+.page-btn {
+border: 1px solid rgba(255, 255, 255, 0.12); background: var(--bg-card); color: var(--text-primary);
+border-radius: 11px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.page-btn.next-btn { background: linear-gradient(90deg, #ff2e88 0%, #e0176e 100%); border-color: transparent; color: #ffffff; padding: 10px 18px; }
+.page-btn.active { background: var(--accent-pink-soft); border-color: var(--accent-pink); color: #ff8dc0; }
+.toast {
+position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
+background: rgba(26, 8, 19, 0.96); border: 1px solid rgba(255, 46, 136, 0.45);
+color: #ffffff; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.modal-backdrop {
+position: fixed; inset: 0; background: rgba(6, 1, 4, 0.82); backdrop-filter: blur(6px);
+display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1000;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto;
+background: #1b0713; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 18px;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-title { font-size: 17px; font-weight: 800; }
+.close-modal-btn { background: rgba(255, 255, 255, 0.08); border: none; color: #ffffff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+.field-group { margin-bottom: 12px; }
+.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+.text-input { width: 100%; background: #11040c; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px 12px; color: #ffffff; font-size: 14px; }
+.hint-text { font-size: 12px; color: #ff9bc7; margin-top: 6px; }
+.slot-editor { background: #13040d; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+.slot-heading { font-size: 14px; font-weight: 800; color: #ff77b2; margin-bottom: 10px; }
+.upload-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.upload-btn { flex: 1; min-width: 130px; background: rgba(255, 46, 136, 0.15); border: 1px dashed rgba(255, 46, 136, 0.55); color: #ffd3e6; border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
+.upload-btn input { display: none; }
+.action-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.btn-primary { flex: 1; background: linear-gradient(90deg, #ff2e88 0%, #e0176e 100%); border: none; color: #ffffff; border-radius: 11px; padding: 11px 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
+.btn-secondary { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff; border-radius: 11px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header" id="secretHeader" title="Tap 5 times for Admin">
-      <div class="imo-profile-icon" aria-hidden="true"><span>imo</span></div>
-      <h1 class="header-title">IMO Call Service</h1>
-    </header>
-    <main class="cards-list" id="cardsContainer"></main>
-    <nav class="pagination-bar" aria-label="Pagination">
-      <button type="button" class="page-btn next-btn" id="nextNavBtn">Next &rarr;</button>
-      <button type="button" class="page-btn active" data-page="1">1</button>
-      <button type="button" class="page-btn" data-page="2">2</button>
-      <button type="button" class="page-btn" data-page="3">3</button>
-    </nav>
-  </div>
-  <div class="toast" id="toastBox"></div>
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 class="modal-title" id="adminModalTitle">Admin Login</h2>
-        <button type="button" class="close-modal-btn" id="closeAdminModal">&times;</button>
-      </div>
-      <div id="adminLoginView">
-        <div class="field-group">
-          <label class="field-label" for="adminPassInput">Password</label>
-          <input type="password" id="adminPassInput" class="text-input" placeholder="Enter admin password" />
-          <p class="hint-text" id="oneTimeHint">One-time initial password: 123456</p>
-        </div>
-        <div class="action-row">
-          <button type="button" class="btn-primary" id="adminLoginBtn">Unlock Panel</button>
-        </div>
-      </div>
-      <div id="adminPanelView" style="display: none;">
-        <div class="field-group">
-          <label class="field-label" for="defaultRedirectInput">Default Target / Adsterra Redirect URL</label>
-          <input type="url" id="defaultRedirectInput" class="text-input" placeholder="https://example.com/adsterra" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="nextNavLinkInput">Next &rarr; Link (Applies to Next &rarr;, 1, 2, 3)</label>
-          <input type="url" id="nextNavLinkInput" class="text-input" placeholder="https://example.com/next-adsterra" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="playZoomInput">Play Button Zoom Scale (0.6 - 1.6)</label>
-          <input type="number" id="playZoomInput" class="text-input" step="0.05" min="0.6" max="1.6" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="newPassInput">Change Admin Password (Optional)</label>
-          <input type="password" id="newPassInput" class="text-input" placeholder="Set custom password" />
-        </div>
-        <div id="slotsEditorContainer"></div>
-        <div class="action-row">
-          <button type="button" class="btn-primary" id="saveAdminBtn">Save Changes</button>
-          <button type="button" class="btn-secondary" id="resetDefaultBtn">Reset</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-    const STORAGE_KEY = "imo_call_service_state_v1";
-    const EMBEDDED_STATE = {"password":"","oneTimeUsed":false,"defaultRedirectUrl":"https://example.com","nextNavUrl":"","playZoom":1,"copyGap":6,"activePage":1,"slots":[{"id":1,"title":"Video Call #1","phone":"01712345678","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23380d28%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23160510%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%231%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ELive%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":2,"title":"","phone":"01819876543","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23420e2e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23190612%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff5da2%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%232%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3EHD%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":3,"title":"Video Call #3","phone":"01911223344","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232e0b22%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2314040e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%233%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3EOnline%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":4,"title":"","phone":"01677889900","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233d0d2b%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23170511%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff4797%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%234%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ECall%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":5,"title":"Video Call #5","phone":"01555667788","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23340c25%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2315040f%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%235%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ELive%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"}]};
-    let state = EMBEDDED_STATE;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) state = { ...EMBEDDED_STATE, ...JSON.parse(saved) };
-    } catch (e) {}
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-    function applyPlayZoom() {
-      const zoomVal = Math.min(1.6, Math.max(0.6, parseFloat(state.playZoom) || 1));
-      document.documentElement.style.setProperty("--play-zoom", String(zoomVal));
-    }
-    function formatCompactNumberBox(rawPhone) {
-      const clean = String(rawPhone || "").trim();
-      return clean ? clean.slice(0, 8) + "..." : "01712345...";
-    }
-    function getNavTargetUrl() {
-      return (state.nextNavUrl || "").trim() || (state.defaultRedirectUrl || "").trim() || "https://example.com";
-    }
-    function redirectToUrl(url) {
-      window.open((url || "").trim() || "https://example.com", "_blank", "noopener,noreferrer");
-    }
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById("toastBox");
-      toast.textContent = msg; toast.classList.add("show");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
-    }
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function escapeAttr(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-    function renderCards() {
-      applyPlayZoom();
-      const container = document.getElementById("cardsContainer");
-      container.innerHTML = "";
-      state.slots.forEach((slot) => {
-        const card = document.createElement("article");
-        card.className = "call-card";
-        const titleHtml = slot.title && slot.title.trim().length > 0 ? '<div class="card-title">' + escapeHtml(slot.title.trim()) + '</div>' : "";
-        card.innerHTML = '<div class="frame-916"><img class="main-media" src="' + slot.mainMedia + '" alt="Call Frame ' + slot.id + '" /><div class="frame-vignette"></div><div class="you-pip"><img src="' + slot.youMedia + '" alt="You" /><span class="you-label">You</span></div><button type="button" class="play-btn" aria-label="Play Call ' + slot.id + '"><span class="play-triangle"></span></button><div class="bottom-controls"><button type="button" class="ctrl-btn mic-btn" title="Mic" aria-label="Mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><button type="button" class="ctrl-btn flip-btn" title="Flip Camera" aria-label="Flip Camera"><svg viewBox="0 0 24 24"><path d="M9 5l-1.4 1.6H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.6a2 2 0 0 0-2-2h-3.6L15 5H9zm3 4.5A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5z"/></svg></button><button type="button" class="ctrl-btn cam-btn" title="Camera" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4z"/></svg></button><button type="button" class="ctrl-btn hangup" title="End Call" aria-label="End Call"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.71 2.71c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button></div></div><div class="below-frame">' + titleHtml + '<button type="button" class="call-now-btn">CALL NOW</button><div class="number-row"><div class="number-box">' + escapeHtml(formatCompactNumberBox(slot.phone)) + '</div><button type="button" class="copy-btn">Copy</button></div></div>';
-        card.querySelector(".mic-btn").addEventListener("click", (e) => { e.currentTarget.classList.toggle("muted"); showToast(e.currentTarget.classList.contains("muted") ? "Mic muted" : "Mic active"); });
-        card.querySelector(".flip-btn").addEventListener("click", () => showToast("Camera switched"));
-        card.querySelector(".cam-btn").addEventListener("click", (e) => { e.currentTarget.classList.toggle("muted"); showToast(e.currentTarget.classList.contains("muted") ? "Camera paused" : "Camera active"); });
-        card.querySelector(".hangup").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
-        card.querySelector(".play-btn").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
-        card.querySelector(".call-now-btn").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
-        const copyBtn = card.querySelector(".copy-btn");
-        copyBtn.addEventListener("click", async () => {
-          const textToCopy = (slot.phone || "").trim();
-          try { await navigator.clipboard.writeText(textToCopy); } catch (e) {
-            const ta = document.createElement("textarea"); ta.value = textToCopy; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-          }
-          copyBtn.textContent = "Copied"; copyBtn.classList.add("copied"); showToast("Number copied");
-          setTimeout(() => { copyBtn.textContent = "Copy"; copyBtn.classList.remove("copied"); }, 1600);
-        });
-        container.appendChild(card);
-      });
-    }
-    function updatePaginationUI() {
-      document.querySelectorAll(".page-btn[data-page]").forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.page) === Number(state.activePage)));
-    }
-    document.getElementById("nextNavBtn").addEventListener("click", () => { state.activePage = (Number(state.activePage) % 3) + 1; saveState(); updatePaginationUI(); redirectToUrl(getNavTargetUrl()); });
-    document.querySelectorAll(".page-btn[data-page]").forEach((btn) => btn.addEventListener("click", () => { state.activePage = Number(btn.dataset.page); saveState(); updatePaginationUI(); redirectToUrl(getNavTargetUrl()); }));
-    let tapCount = 0, tapTimer = null;
-    function openAdminModal() {
-      const modal = document.getElementById("adminModal");
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("oneTimeHint").style.display = state.oneTimeUsed ? "none" : "block";
-      document.getElementById("adminModalTitle").textContent = "Admin Login";
-      document.getElementById("adminLoginView").style.display = "block";
-      document.getElementById("adminPanelView").style.display = "none";
-      modal.classList.add("open");
-    }
-    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
-    function buildSlotsEditor() {
-      const editor = document.getElementById("slotsEditorContainer"); editor.innerHTML = "";
-      state.slots.forEach((slot, idx) => {
-        const box = document.createElement("div"); box.className = "slot-editor";
-        box.innerHTML = '<div class="slot-heading">Slot #' + (idx + 1) + '</div><div class="field-group"><label class="field-label">Title</label><input type="text" class="text-input slot-title-input" data-idx="' + idx + '" value="' + escapeAttr(slot.title || "") + '" /></div><div class="field-group"><label class="field-label">Phone Number</label><input type="text" class="text-input slot-phone-input" data-idx="' + idx + '" value="' + escapeAttr(slot.phone || "") + '" /></div><div class="upload-row"><label class="upload-btn">Main 9:16<input type="file" accept="image/gif,image/*" class="slot-main-file" data-idx="' + idx + '" /></label><label class="upload-btn">"You" Box<input type="file" accept="image/gif,image/*" class="slot-you-file" data-idx="' + idx + '" /></label></div>';
-        editor.appendChild(box);
-      });
-      editor.querySelectorAll(".slot-main-file").forEach((input) => input.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; const idx = Number(e.target.dataset.idx); if (!f) return; const r = new FileReader(); r.onload = () => { state.slots[idx].mainMedia = r.result; showToast("Main media loaded"); }; r.readAsDataURL(f); }));
-      editor.querySelectorAll(".slot-you-file").forEach((input) => input.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; const idx = Number(e.target.dataset.idx); if (!f) return; const r = new FileReader(); r.onload = () => { state.slots[idx].youMedia = r.result; showToast('"You" media loaded'); }; r.readAsDataURL(f); }));
-    }
-    document.getElementById("secretHeader").addEventListener("click", () => { tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1400); if (tapCount >= 5) { tapCount = 0; openAdminModal(); } });
-    document.getElementById("closeAdminModal").addEventListener("click", closeAdminModal);
-    document.getElementById("adminModal").addEventListener("click", (e) => { if (e.target.id === "adminModal") closeAdminModal(); });
-    document.getElementById("adminLoginBtn").addEventListener("click", () => {
-      const entered = document.getElementById("adminPassInput").value;
-      if ((state.password && entered === state.password) || (!state.oneTimeUsed && entered === "123456")) {
-        if (!state.oneTimeUsed && entered === "123456") { state.oneTimeUsed = true; saveState(); }
-        document.getElementById("adminModalTitle").textContent = "Admin Panel";
-        document.getElementById("adminLoginView").style.display = "none";
-        document.getElementById("adminPanelView").style.display = "block";
-        document.getElementById("defaultRedirectInput").value = state.defaultRedirectUrl || "";
-        document.getElementById("nextNavLinkInput").value = state.nextNavUrl || "";
-        document.getElementById("playZoomInput").value = state.playZoom ?? 1;
-        document.getElementById("newPassInput").value = "";
-        buildSlotsEditor();
-      } else { showToast("Invalid password"); }
-    });
-    document.getElementById("saveAdminBtn").addEventListener("click", () => {
-      state.defaultRedirectUrl = document.getElementById("defaultRedirectInput").value.trim() || "https://example.com";
-      state.nextNavUrl = document.getElementById("nextNavLinkInput").value.trim();
-      const zoomNum = parseFloat(document.getElementById("playZoomInput").value);
-      state.playZoom = Number.isFinite(zoomNum) ? Math.min(1.6, Math.max(0.6, zoomNum)) : 1;
-      const customPass = document.getElementById("newPassInput").value;
-      if (customPass && customPass.trim().length > 0) { state.password = customPass.trim(); state.oneTimeUsed = true; }
-      document.querySelectorAll(".slot-title-input").forEach((inp) => { state.slots[Number(inp.dataset.idx)].title = inp.value; });
-      document.querySelectorAll(".slot-phone-input").forEach((inp) => { state.slots[Number(inp.dataset.idx)].phone = inp.value; });
-      saveState(); renderCards(); closeAdminModal(); showToast("Saved");
-    });
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      const p = state.password, o = state.oneTimeUsed;
-      state = EMBEDDED_STATE; state.password = p; state.oneTimeUsed = o;
-      saveState(); renderCards(); updatePaginationUI(); showToast("Reset");
-    });
-    renderCards(); updatePaginationUI();
-  </script>
+<div class="app-shell">
+<header class="top-header" id="secretHeader" title="Tap 5 times for Admin">
+<div class="imo-profile-icon" aria-hidden="true"><span>imo</span></div>
+<h1 class="header-title">IMO Call Service</h1>
+</header>
+<main class="cards-list" id="cardsContainer"></main>
+<nav class="pagination-bar" aria-label="Pagination">
+<button type="button" class="page-btn next-btn" id="nextNavBtn">Next →</button>
+<button type="button" class="page-btn active" data-page="1">1</button>
+<button type="button" class="page-btn" data-page="2">2</button>
+<button type="button" class="page-btn" data-page="3">3</button>
+</nav>
+</div>
+<div class="toast" id="toastBox"></div>
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<div class="modal-header">
+<h2 class="modal-title" id="adminModalTitle">Admin Login</h2>
+<button type="button" class="close-modal-btn" id="closeAdminModal">×</button>
+</div>
+​<!-- Step 1: Login with existing custom password or one-time reset password -->
+<div id="adminLoginView">
+<div class="field-group">
+<label class="field-label" for="adminPassInput">Password</label>
+<input type="password" id="adminPassInput" class="text-input" autocomplete="off" placeholder="Enter admin password" />
+</div>
+<div class="action-row">
+<button type="button" class="btn-primary" id="adminLoginBtn">Unlock Panel</button>
+</div>
+</div>
+<div id="adminPanelView" style="display: none;">
+<div class="field-group">
+<label class="field-label" for="defaultRedirectInput">Default Target / Adsterra Redirect URL</label>
+<input type="url" id="defaultRedirectInput" class="text-input" placeholder="https://example.com/adsterra" />
+</div>
+<div class="field-group">
+<label class="field-label" for="nextNavLinkInput">Next → Link (Applies to Next →, 1, 2, 3)</label>
+<input type="url" id="nextNavLinkInput" class="text-input" placeholder="https://example.com/next-adsterra" />
+</div>
+<div class="field-group">
+<label class="field-label" for="playZoomInput">Play Button Zoom Scale (0.6 - 1.6)</label>
+<input type="number" id="playZoomInput" class="text-input" step="0.05" min="0.6" max="1.6" />
+</div>
+<div class="field-group">
+<label class="field-label" for="newPassInput">Change Admin Password (Optional)</label>
+<input type="password" id="newPassInput" class="text-input" placeholder="Set custom password" />
+</div>
+<div id="slotsEditorContainer"></div>
+<div class="action-row">
+<button type="button" class="btn-primary" id="saveAdminBtn">Save Changes</button>
+<button type="button" class="btn-secondary" id="resetDefaultBtn">Reset</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const STORAGE_KEY = "imo_call_service_state_otp_v3";
+const ONE_TIME_PASSWORD = "123456";
+const EMBEDDED_STATE = {"password":"","oneTimeUsed":false,"defaultRedirectUrl":"https://example.com","nextNavUrl":"","playZoom":1,"copyGap":6,"activePage":1,"slots":[{"id":1,"title":"Video Call #1","phone":"01712345678","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23380d28%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23160510%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%231%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ELive%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":2,"title":"","phone":"01819876543","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23420e2e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23190612%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff5da2%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%232%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3EHD%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":3,"title":"Video Call #3","phone":"01911223344","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232e0b22%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2314040e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%233%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3EOnline%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":4,"title":"","phone":"01677889900","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233d0d2b%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23170511%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff4797%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%234%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ECall%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"},{"id":5,"title":"Video Call #5","phone":"01555667788","mainMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22960%22%20viewBox%3D%220%200%20540%20960%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23340c25%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2315040f%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22540%22%20height%3D%22960%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22360%22%20r%3D%22115%22%20fill%3D%22%23ff2e88%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22330%22%20r%3D%2264%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M155%20495%20C155%20425%2C%20385%20425%2C%20385%20495%20Z%22%20fill%3D%22%23f5d6c6%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22270%22%20y%3D%22575%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20opacity%3D%220.88%22%3EVideo%20Call%20%235%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E","youMedia":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22280%22%20viewBox%3D%220%200%20180%20280%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22180%22%20height%3D%22280%22%20fill%3D%22%232c0d20%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22102%22%20r%3D%2234%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M36%20196%20C36%20152%2C%20144%20152%2C%20144%20196%20Z%22%20fill%3D%22%23f3d2c1%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2290%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb8d9%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3ELive%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"}]};
+let state = {
+...EMBEDDED_STATE,
+slots: EMBEDDED_STATE.slots.map((s) => ({ ...s }))
+};
+try {
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+const parsed = JSON.parse(saved);
+state = {
+...EMBEDDED_STATE,
+...parsed,
+slots: Array.isArray(parsed.slots) && parsed.slots.length > 0
+? parsed.slots.map((s, i) => ({ ...(EMBEDDED_STATE.slots[i] || {}), ...s }))
+: EMBEDDED_STATE.slots.map((s) => ({ ...s }))
+};
+}
+} catch (e) {}
+​function saveState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+} catch (e) {
+try {
+const lightState = {
+...state,
+slots: state.slots.map(({ id, title, phone }) => ({ id, title, phone }))
+};
+localStorage.setItem(STORAGE_KEY, JSON.stringify(lightState));
+} catch (e2) {}
+}
+}
+function applyPlayZoom() {
+const zoomVal = Math.min(1.6, Math.max(0.6, parseFloat(state.playZoom) || 1));
+document.documentElement.style.setProperty("--play-zoom", String(zoomVal));
+}
+function formatCompactNumberBox(rawPhone) {
+const clean = String(rawPhone || "").trim();
+return clean ? clean.slice(0, 8) + "..." : "01712345...";
+}
+function getNavTargetUrl() {
+return (state.nextNavUrl || "").trim() || (state.defaultRedirectUrl || "").trim() || "https://example.com";
+}
+function redirectToUrl(url) {
+window.open((url || "").trim() || "https://example.com", "_blank", "noopener,noreferrer");
+}
+let toastTimer = null;
+function showToast(msg) {
+const toast = document.getElementById("toastBox");
+toast.textContent = msg; toast.classList.add("show");
+clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+}
+function escapeHtml(str) {
+return String(str).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+}
+function escapeAttr(str) {
+return String(str).replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<").replace(/>/g, ">");
+}
+function renderCards() {
+applyPlayZoom();
+const container = document.getElementById("cardsContainer");
+container.innerHTML = "";
+state.slots.forEach((slot) => {
+const card = document.createElement("article");
+card.className = "call-card";
+const titleHtml = slot.title && slot.title.trim().length > 0 ? '<div class="card-title">' + escapeHtml(slot.title.trim()) + '</div>' : "";
+card.innerHTML = '<div class="frame-916"><img class="main-media" src="' + slot.mainMedia + '" alt="Call Frame ' + slot.id + '" /><div class="frame-vignette"></div><div class="you-pip"><img src="' + slot.youMedia + '" alt="You" /><span class="you-label">You</span></div><button type="button" class="play-btn" aria-label="Play Call ' + slot.id + '"><span class="play-triangle"></span></button><div class="bottom-controls"><button type="button" class="ctrl-btn mic-btn" title="Mic" aria-label="Mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><button type="button" class="ctrl-btn flip-btn" title="Flip Camera" aria-label="Flip Camera"><svg viewBox="0 0 24 24"><path d="M9 5l-1.4 1.6H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.6a2 2 0 0 0-2-2h-3.6L15 5H9zm3 4.5A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5z"/></svg></button><button type="button" class="ctrl-btn cam-btn" title="Camera" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4z"/></svg></button><button type="button" class="ctrl-btn hangup" title="End Call" aria-label="End Call"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.71 2.71c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button></div></div><div class="below-frame">' + titleHtml + '<button type="button" class="call-now-btn">CALL NOW</button><div class="number-row"><div class="number-box">' + escapeHtml(formatCompactNumberBox(slot.phone)) + '</div><button type="button" class="copy-btn">Copy</button></div></div>';
+card.querySelector(".mic-btn").addEventListener("click", (e) => { e.currentTarget.classList.toggle("muted"); showToast(e.currentTarget.classList.contains("muted") ? "Mic muted" : "Mic active"); });
+card.querySelector(".flip-btn").addEventListener("click", () => showToast("Camera switched"));
+card.querySelector(".cam-btn").addEventListener("click", (e) => { e.currentTarget.classList.toggle("muted"); showToast(e.currentTarget.classList.contains("muted") ? "Camera paused" : "Camera active"); });
+card.querySelector(".hangup").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
+card.querySelector(".play-btn").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
+card.querySelector(".call-now-btn").addEventListener("click", () => redirectToUrl(state.defaultRedirectUrl));
+const copyBtn = card.querySelector(".copy-btn");
+copyBtn.addEventListener("click", async () => {
+const textToCopy = (slot.phone || "").trim();
+try { await navigator.clipboard.writeText(textToCopy); } catch (e) {
+const ta = document.createElement("textarea"); ta.value = textToCopy; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+}
+copyBtn.textContent = "Copied"; copyBtn.classList.add("copied"); showToast("Number copied");
+setTimeout(() => { copyBtn.textContent = "Copy"; copyBtn.classList.remove("copied"); }, 1600);
+});
+container.appendChild(card);
+});
+}
+function updatePaginationUI() {
+document.querySelectorAll(".page-btn[data-page]").forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.page) === Number(state.activePage)));
+}
+document.getElementById("nextNavBtn").addEventListener("click", () => { state.activePage = (Number(state.activePage) % 3) + 1; saveState(); updatePaginationUI(); redirectToUrl(getNavTargetUrl()); });
+document.querySelectorAll(".page-btn[data-page]").forEach((btn) => btn.addEventListener("click", () => { state.activePage = Number(btn.dataset.page); saveState(); updatePaginationUI(); redirectToUrl(getNavTargetUrl()); }));
+​let tapCount = 0, tapTimer = null;
+function openAdminPanelView() {
+document.getElementById("adminModalTitle").textContent = "Admin Panel";
+document.getElementById("adminLoginView").style.display = "none";
+document.getElementById("adminPanelView").style.display = "block";
+document.getElementById("defaultRedirectInput").value = state.defaultRedirectUrl || "";
+document.getElementById("nextNavLinkInput").value = state.nextNavUrl || "";
+document.getElementById("playZoomInput").value = state.playZoom ?? 1;
+document.getElementById("newPassInput").value = "";
+buildSlotsEditor();
+}
+function openAdminModal() {
+const modal = document.getElementById("adminModal");
+const passInput = document.getElementById("adminPassInput");
+passInput.value = "";
+document.getElementById("adminModalTitle").textContent = "Admin Login";
+document.getElementById("adminLoginView").style.display = "block";
+document.getElementById("adminPanelView").style.display = "none";
+modal.classList.add("open");
+setTimeout(() => passInput.focus(), 10);
+}
+function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+function buildSlotsEditor() {
+const editor = document.getElementById("slotsEditorContainer"); editor.innerHTML = "";
+state.slots.forEach((slot, idx) => {
+const box = document.createElement("div"); box.className = "slot-editor";
+box.innerHTML = '<div class="slot-heading">Slot #' + (idx + 1) + '</div><div class="field-group"><label class="field-label">Title</label><input type="text" class="text-input slot-title-input" data-idx="' + idx + '" value="' + escapeAttr(slot.title || "") + '" /></div><div class="field-group"><label class="field-label">Phone Number</label><input type="text" class="text-input slot-phone-input" data-idx="' + idx + '" value="' + escapeAttr(slot.phone || "") + '" /></div><div class="upload-row"><label class="upload-btn">Main 9:16<input type="file" accept="image/gif,image/*" class="slot-main-file" data-idx="' + idx + '" /></label><label class="upload-btn">"You" Box<input type="file" accept="image/gif,image/*" class="slot-you-file" data-idx="' + idx + '" /></label></div>';
+editor.appendChild(box);
+});
+editor.querySelectorAll(".slot-main-file").forEach((input) => input.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; const idx = Number(e.target.dataset.idx); if (!f) return; const r = new FileReader(); r.onload = () => { state.slots[idx].mainMedia = r.result; showToast("Main media loaded"); }; r.readAsDataURL(f); }));
+editor.querySelectorAll(".slot-you-file").forEach((input) => input.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; const idx = Number(e.target.dataset.idx); if (!f) return; const r = new FileReader(); r.onload = () => { state.slots[idx].youMedia = r.result; showToast('"You" media loaded'); }; r.readAsDataURL(f); }));
+}
+document.getElementById("secretHeader").addEventListener("click", () => { tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1400); if (tapCount >= 5) { tapCount = 0; openAdminModal(); } });
+document.getElementById("closeAdminModal").addEventListener("click", closeAdminModal);
+document.getElementById("adminModal").addEventListener("click", (e) => { if (e.target.id === "adminModal") closeAdminModal(); });
+function unlockAdminPanelIfValid() {
+const entered = (document.getElementById("adminPassInput").value || "").trim();
+if (!state.oneTimeUsed && entered === ONE_TIME_PASSWORD) {
+state.oneTimeUsed = true;
+state.password = "";
+saveState();
+openAdminPanelView();
+showToast("Admin Panel unlocked");
+} else if (state.password && entered === state.password) {
+openAdminPanelView();
+showToast("Admin Panel unlocked");
+} else {
+showToast("Invalid password");
+}
+}
+document.getElementById("adminLoginBtn").addEventListener("click", unlockAdminPanelIfValid);
+document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+unlockAdminPanelIfValid();
+}
+});
+document.getElementById("saveAdminBtn").addEventListener("click", () => {
+state.defaultRedirectUrl = document.getElementById("defaultRedirectInput").value.trim() || "https://example.com";
+state.nextNavUrl = document.getElementById("nextNavLinkInput").value.trim();
+const zoomNum = parseFloat(document.getElementById("playZoomInput").value);
+state.playZoom = Number.isFinite(zoomNum) ? Math.min(1.6, Math.max(0.6, zoomNum)) : 1;
+const customPass = document.getElementById("newPassInput").value;
+if (customPass && customPass.trim().length > 0) {
+state.password = customPass.trim();
+state.oneTimeUsed = true;
+}
+document.querySelectorAll(".slot-title-input").forEach((inp) => { state.slots[Number(inp.dataset.idx)].title = inp.value; });
+document.querySelectorAll(".slot-phone-input").forEach((inp) => { state.slots[Number(inp.dataset.idx)].phone = inp.value; });
+saveState(); renderCards(); closeAdminModal(); showToast("Saved");
+});
+document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+const p = state.password, o = state.oneTimeUsed;
+state = { ...EMBEDDED_STATE, slots: EMBEDDED_STATE.slots.map((s) => ({ ...s })) };
+state.password = p; state.oneTimeUsed = o;
+saveState(); renderCards(); updatePaginationUI(); showToast("Reset");
+});
+renderCards(); updatePaginationUI();
+</script>
 </body>
 </html>

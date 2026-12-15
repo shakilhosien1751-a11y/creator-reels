@@ -891,8 +891,8 @@
           <strong style="font-size:13px; color:#ff8cb3;">Shareable Link Generator</strong>
           <button type="button" class="btn-blue" onclick="makeShareLink()">Generate Custom Link</button>
           <div id="shareBox" style="display:none; margin-top:8px;">
-            <input type="text" id="shareUrlField" readonly onclick="this.select()" />
-            <button type="button" class="btn-pink" onclick="copyShareLink()">Copy Link</button>
+            <input type="text" id="shareUrlField" readonly onclick="selectShareField(this)" />
+            <button type="button" class="btn-pink" id="copyShareBtn" onclick="copyShareLink()">Copy Link</button>
           </div>
           <div class="msg-box" id="adminMsg"></div>
         </div>
@@ -991,6 +991,27 @@
     cards: buildDefault10Cards()
   };
 
+  function encodeUtf8Base64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeUtf8Base64Url(b64url) {
+    let norm = String(b64url || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (norm.length % 4) norm += "=";
+    const bin = atob(norm);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
   function handleThreeMenuClick() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1038,7 +1059,8 @@
     if (window.location.hash && window.location.hash.startsWith("#data=")) {
       try {
         const raw = window.location.hash.slice(6);
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        const decodedJson = decodeUtf8Base64Url(raw);
+        const parsed = JSON.parse(decodedJson);
         if (parsed && Array.isArray(parsed.cards)) {
           state = Object.assign(state, parsed);
           state.cards = state.cards.slice(0, MAX_CARDS);
@@ -1073,7 +1095,12 @@
     try {
       const db = await openDatabase();
       const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put(state, "mainState");
+      await new Promise((resolve, reject) => {
+        const req = tx.objectStore(STORE_NAME).put(state, "mainState");
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+      refreshShareLinkPreview(false);
     } catch (e) {
       setAdminMsg("Storage error occurred.");
     }
@@ -1246,7 +1273,7 @@
     populateLiveFrameSelector();
     sel.value = String(idx);
     loadLiveFrameToEditor();
-    setAdminMsg(`LIVE Frame #${idx + 1} সেভ হয়েছে!`);
+    setAdminMsg(`LIVE Frame #${idx + 1} সেভ হয়েছে ও শেয়ার লিংক রেডি!`);
   }
 
   function handleTopBtn(type, el) {
@@ -1422,6 +1449,7 @@
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#ff2a70";
     cancelCardEdit();
     renderAdminCardList();
+    refreshShareLinkPreview(false);
   }
 
   async function saveAllLinksAndSettings() {
@@ -1434,7 +1462,7 @@
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
     await saveState();
     renderCards();
-    setAdminMsg("সব বাটনের অ্যাডস্টেরা লিংক ও সেটিংস সেভ হয়েছে!");
+    setAdminMsg("সব বাটনের অ্যাডস্টেরা লিংক ও সেটিংস সেভ হয়েছে! নিচে শেয়ার লিংক তৈরি হয়েছে।");
   }
 
   function processCardFile(file, cb) {
@@ -1625,36 +1653,66 @@
     renderAdminCardList();
   }
 
-  function makeShareLink() {
+  function buildShareableUrl() {
+    const payload = {
+      triangleColor: state.triangleColor,
+      defaultLink: state.defaultLink,
+      allLink: state.allLink,
+      hotLink: state.hotLink,
+      sexyLink: state.sexyLink,
+      hotGirlsLink: state.hotGirlsLink,
+      nextLink: state.nextLink,
+      liveFrames: state.liveFrames,
+      cards: state.cards
+    };
+    const encoded = encodeUtf8Base64Url(JSON.stringify(payload));
+    const cleanBase = `${window.location.origin}${window.location.pathname}`;
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      return `${cleanBase}#data=${encoded}`;
+    }
+    return `${window.location.href.split("#")[0]}#data=${encoded}`;
+  }
+
+  function refreshShareLinkPreview(showBox) {
     try {
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-      const url = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
+      const url = buildShareableUrl();
       const field = document.getElementById("shareUrlField");
-      field.value = url;
-      document.getElementById("shareBox").style.display = "block";
-      setAdminMsg("শেয়ারযোগ্য লিংক তৈরি হয়েছে! নিচে Copy Link চাপুন।");
+      if (field) field.value = url;
+      if (showBox) {
+        document.getElementById("shareBox").style.display = "block";
+      }
+      return url;
     } catch (e) {
-      setAdminMsg("লিংক তৈরি করা যায়নি; কম ছবি দিয়ে চেষ্টা করুন।");
+      return "";
+    }
+  }
+
+  function makeShareLink() {
+    const url = refreshShareLinkPreview(true);
+    if (url) {
+      const field = document.getElementById("shareUrlField");
+      selectShareField(field);
+      setAdminMsg("নতুন কাস্টম লিংক তৈরি হয়েছে! নিচে Copy Link চাপুন বা সরাসরি কপি করুন।");
+    } else {
+      setAdminMsg("লিংক তৈরি করা যায়নি; বড় ইমেজ বা GIF কমিয়ে আবার চেষ্টা করুন।");
     }
   }
 
   function selectShareField(f) {
+    if (!f) return;
     f.removeAttribute("readonly");
     f.focus();
     f.select();
-    f.setSelectionRange(0, f.value.length);
+    try {
+      f.setSelectionRange(0, f.value.length);
+    } catch (e) {}
     f.setAttribute("readonly", "readonly");
   }
 
-  async function copyShareLink() {
-    const f = document.getElementById("shareUrlField");
-    const text = f.value || "";
-    if (!text) return;
-
-    selectShareField(f);
+  async function copyTextFallback(text, inputEl) {
     let copied = false;
 
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(text);
         copied = true;
@@ -1664,6 +1722,27 @@
     }
 
     if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (!copied && inputEl) {
+      selectShareField(inputEl);
       try {
         copied = document.execCommand("copy");
       } catch (e) {
@@ -1671,9 +1750,25 @@
       }
     }
 
+    return copied;
+  }
+
+  async function copyShareLink() {
+    const f = document.getElementById("shareUrlField");
+    let text = (f && f.value) ? f.value.trim() : "";
+    if (!text) {
+      text = refreshShareLinkPreview(true);
+    }
+    if (!text) {
+      setAdminMsg("কপি করার মতো লিংক পাওয়া যায়নি।");
+      return;
+    }
+
+    const copied = await copyTextFallback(text, f);
     if (copied) {
-      setAdminMsg("লিংক কপি হয়েছে!");
+      setAdminMsg("লিংক কপি হয়েছে! এখন Facebook, Instagram বা যেকোনো জায়গায় পেস্ট করতে পারবেন।");
     } else {
+      selectShareField(f);
       setAdminMsg("লিংক সিলেক্ট করা হয়েছে—হাইলাইট হওয়া বক্সে চেপে ধরে Copy চাপুন।");
     }
   }
@@ -1681,7 +1776,7 @@
   function setAdminMsg(txt) {
     const el = document.getElementById("adminMsg");
     el.textContent = txt;
-    setTimeout(() => { el.textContent = ""; }, 4000);
+    setTimeout(() => { el.textContent = ""; }, 5000);
   }
 
   function escapeHtml(s) {

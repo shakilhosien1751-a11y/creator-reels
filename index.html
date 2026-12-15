@@ -3,26 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FeedPulse — Login & Post to Your Facebook Page</title>
+  <title>Generate One Card V2</title>
   <style>
-    :root {
-      --sidebar-bg: #181a1b;
-      --sidebar-border: #2b2f31;
-      --main-bg: #f4f6f8;
-      --card-bg: #ffffff;
-      --text-main: #18191a;
-      --text-muted: #65676b;
-      --border-color: #e4e6eb;
-      --green: #22c55e;
-      --green-dark: #16a34a;
-      --green-soft: #dcfce7;
-      --warn-bg: #fef2f2;
-      --warn-text: #b91c1c;
-      --fb-blue: #1877f2;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -31,651 +13,684 @@
     }
 
     body {
-      background: var(--main-bg);
-      color: var(--text-main);
-      display: flex;
+      background: #1f2124;
       min-height: 100vh;
-    }
-
-    .sidebar {
-      width: 250px;
-      background: var(--sidebar-bg);
-      color: #e4e6eb;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      padding: 18px 14px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid var(--sidebar-border);
-      z-index: 100;
-      transition: transform 0.25s ease;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      color: #1f2937;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--sidebar-border);
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      font-size: 18px;
-    }
-
-    .auth-box {
-      background: #222628;
-      border: 1px solid var(--sidebar-border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 14px;
-    }
-
-    .fb-login-btn {
+    .modal-shell {
       width: 100%;
-      background: var(--fb-blue);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-
-    .fb-login-btn:hover {
-      background: #1565d8;
-    }
-
-    .logout-btn {
-      width: 100%;
-      background: #33383b;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .main-wrap {
-      flex: 1;
-      margin-left: 250px;
-      min-width: 0;
-    }
-
-    .topbar {
-      background: var(--card-bg);
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--main-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .container {
-      padding: 22px;
-      max-width: 1220px;
-      margin: 0 auto;
-    }
-
-    .alert-no-page {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid #fecaca;
+      max-width: 980px;
+      background: #ffffff;
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .builder-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
       overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .builder-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-color);
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      background: #ffffff;
     }
 
-    .badge-free {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      font-size: 11px;
+    .modal-title {
+      font-size: 16px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: #111827;
     }
 
-    .builder-grid {
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-body {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
     }
 
-    .form-pane {
-      padding: 20px;
-      border-right: 1px solid var(--border-color);
+    .left-panel {
+      padding: 16px 18px;
+      border-right: 1px solid #e5e7eb;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .field-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 6px;
     }
 
-    .form-control, .form-select, textarea.form-control {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 13.5px;
-      background: #fff;
-      color: var(--text-main);
-    }
-
-    .form-control:disabled, .form-select:disabled, textarea.form-control:disabled {
-      background: #f3f4f6;
-      color: #9ca3af;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--green-dark);
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 11px 16px;
+    .label {
+      font-size: 12.5px;
       font-weight: 700;
-      font-size: 14px;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .refresh-link {
+      font-size: 11.5px;
+      color: #16a34a;
+      font-weight: 600;
+      background: none;
+      border: none;
       cursor: pointer;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: #15803d;
+    .control {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: #111827;
+      background: #ffffff;
     }
 
-    .btn-primary:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
+    .control::placeholder {
+      color: #9ca3af;
     }
 
-    .preview-pane {
-      padding: 20px;
-      background: #f0f2f5;
+    textarea.control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .warn-text {
+      font-size: 11px;
+      color: #ef4444;
+      margin-top: 4px;
+    }
+
+    .pro-badge {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .pro-note {
+      font-size: 10.5px;
+      color: #d97706;
+      margin-top: 4px;
+    }
+
+    .video-cover-tag {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .preset-row-two {
+      display: flex;
+      gap: 8px;
+    }
+
+    .preset-box {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 7px 4px;
+      background: #f9fafb;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      place-items: center;
+      min-height: 44px;
+      font-size: 11px;
+      color: #4b5563;
+      font-weight: 700;
+    }
+
+    .preset-box.active {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .mini-cell {
+      background: #e5e7eb;
+      color: #6b7280;
+      font-size: 9px;
+      line-height: 1;
+      padding: 3px 0;
+      text-align: center;
+      border-radius: 2px;
+    }
+
+    .schedule-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      padding: 9px 12px;
+      background: #f9fafb;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #d1d5db;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: #22c55e;
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .helper-note {
+      font-size: 10.5px;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+
+    .footer-action {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+      text-align: center;
+    }
+
+    .select-page-hint {
+      font-size: 11px;
+      color: #ef4444;
+      margin-bottom: 8px;
+    }
+
+    .publish-btn {
+      width: 100%;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #86efac;
+      cursor: pointer;
+    }
+
+    .publish-btn.ready {
+      background: #16a34a;
+    }
+
+    /* Right Preview Panel */
+    .right-panel {
+      padding: 18px;
+      background: #f9fafb;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .preview-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 12px;
-      align-self: flex-start;
-    }
-
-    .fb-post {
+    .fb-card {
       width: 100%;
-      max-width: 390px;
-      background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      max-width: 320px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #dddfe2;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
 
-    .fb-post-header {
-      padding: 12px;
+    .fb-head {
+      padding: 10px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .fb-page-avatar {
-      width: 38px;
-      height: 38px;
+    .fb-logo {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--green-dark);
-      color: #fff;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
       display: grid;
       place-items: center;
-      font-weight: 700;
     }
 
-    .fb-page-name {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .fb-sponsored {
-      font-size: 11px;
-      color: #65676b;
-    }
-
-    .fb-primary-text {
-      padding: 0 12px 10px;
-      font-size: 13.5px;
-      line-height: 1.4;
-      white-space: pre-line;
-    }
-
-    .fb-link-card {
-      background: #f0f2f5;
-      border-top: 1px solid #e4e6eb;
-      padding: 12px;
-    }
-
-    .fb-domain {
-      font-size: 11px;
-      color: #65676b;
-      text-transform: uppercase;
-    }
-
-    .fb-headline {
-      font-size: 14px;
-      font-weight: 700;
-      color: #050505;
-      margin-top: 2px;
-    }
-
-    .status-box {
-      margin-top: 14px;
-      width: 100%;
-      max-width: 390px;
-      background: #fff;
-      border: 1px solid #dddfe2;
-      border-radius: 8px;
-      padding: 10px 12px;
+    .fb-brand {
       font-size: 12.5px;
-      color: var(--text-muted);
-      word-break: break-word;
+      font-weight: 700;
+      color: #111827;
     }
 
-    @media (max-width: 900px) {
-      .builder-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-pane {
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-      }
+    .fb-sub {
+      font-size: 10.5px;
+      color: #6b7280;
+    }
+
+    .fb-copy {
+      padding: 0 12px 10px;
+      font-size: 12px;
+      color: #1f2937;
+      line-height: 1.35;
+    }
+
+    .fb-media {
+      background: #e5e7eb;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(75, 85, 99, 0.75);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .slot-overlay-grid {
+      position: absolute;
+      inset: 8px;
+      display: grid;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .slot-tile {
+      border: 1px dashed rgba(55, 65, 81, 0.45);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #374151;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .fb-link-bar {
+      padding: 9px 12px;
+      background: #f3f4f6;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fb-url {
+      font-size: 10.5px;
+      color: #6b7280;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fb-title-prev {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 1px;
+    }
+
+    .fb-cta {
+      border: 1px solid #d1d5db;
+      background: #e5e7eb;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .fb-reactions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 7px 10px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .disclaimer {
+      max-width: 320px;
+      margin-top: 12px;
+      font-size: 10.5px;
+      color: #9ca3af;
+      text-align: center;
+      line-height: 1.45;
     }
 
     @media (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
+      .modal-body {
+        grid-template-columns: 1fr;
       }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .main-wrap {
-        margin-left: 0;
-      }
-      .menu-toggle {
-        display: inline-block;
+      .left-panel {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
       }
     }
   </style>
 </head>
 <body>
-
-  <aside class="sidebar" id="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-logo">F</div>
-        <div>
-          <div style="font-size:17px;font-weight:700;">FeedPulse</div>
-          <div style="font-size:10px;color:#9ca3af;letter-spacing:1px;">PAGE ACCOUNT POSTER</div>
-        </div>
-      </div>
-
-      <div class="auth-box">
-        <div id="accountStatusText" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">
-          Facebook অ্যাকাউন্টে লগইন করা নেই।
-        </div>
-        <button type="button" class="fb-login-btn" id="loginBtn" onclick="loginWithFacebook()">
-          Continue with Facebook
-        </button>
-        <button type="button" class="logout-btn" id="logoutBtn" style="display:none;" onclick="logoutFacebook()">
-          Log out
-        </button>
-      </div>
+  <div class="modal-shell" id="modalShell">
+    <div class="modal-header">
+      <div class="modal-title">Generate One Card V2</div>
+      <button class="close-btn" type="button" onclick="document.getElementById('modalShell').style.display='none'">×</button>
     </div>
 
-    <div style="font-size:12px;color:#9ca3af;">Page Required to Post</div>
-  </aside>
-
-  <div class="main-wrap">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button class="menu-toggle" id="menuToggle">☰</button>
-        <strong>Facebook Page Publisher</strong>
-      </div>
-      <span class="badge-free" id="topBadge">LOGIN REQUIRED</span>
-    </header>
-
-    <main class="container">
-      <section class="builder-card">
-        <div class="builder-header">
-          <div>
-            <h2 style="font-size:17px;">Create Post for Connected Facebook Page</h2>
-            <p style="font-size:13px;color:var(--text-muted);">লগইন করা ফেসবুক অ্যাকাউন্টে পেজ না থাকলে পোস্ট হবে না।</p>
+    <div class="modal-body">
+      <div class="left-panel">
+        <div>
+          <div class="row-top">
+            <span class="label">Post to Page</span>
+            <button class="refresh-link" type="button" onclick="refreshPages()">↻ Refresh</button>
           </div>
-          <span class="badge-free">PAGE CHECK ACTIVE</span>
+          <select class="control" id="pageSelect" onchange="onPageChange()">
+            <option value="">Choose pages...</option>
+            <option value="CoraFeed Demo Page">CoraFeed Demo Page</option>
+            <option value="Growth Lab Page">Growth Lab Page</option>
+          </select>
         </div>
 
-        <div class="builder-grid">
-          <form class="form-pane" id="postForm" onsubmit="publishToSelectedPage(event)">
-            <div class="alert-no-page" id="noPageAlert">
-              এই ফেসবুক অ্যাকাউন্টের সাথে কোনো Facebook Page পাওয়া যায়নি। তাই পোস্ট করা যাবে না—প্রথমে আপনার অ্যাকাউন্টে একটি Facebook Page তৈরি বা যুক্ত করুন।
-            </div>
+        <div>
+          <div class="row-top">
+            <span class="label">⊞ LAYOUT PRESET</span>
+            <span class="video-cover-tag">Video cover</span>
+          </div>
 
-            <div class="field-group">
-              <label>Select Your Facebook Page (লগইন করা অ্যাকাউন্টের পেজ)</label>
-              <select class="form-select" id="pageSelect" disabled onchange="updatePreview()">
-                <option value="">-- প্রথমে Facebook লগইন করুন --</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label>Post Message / Primary Text</label>
-              <textarea class="form-control" rows="3" id="messageInput" disabled oninput="updatePreview()">আমাদের পেজের নতুন আপডেটটি দেখে নিন!</textarea>
-            </div>
-
-            <div class="field-group">
-              <label>Link URL (ঐচ্ছিক)</label>
-              <input type="url" class="form-control" id="linkInput" disabled placeholder="https://example.com" oninput="updatePreview()" />
-            </div>
-
-            <div class="field-group">
-              <label>Card Headline (প্রিভিউ-এর জন্য)</label>
-              <input type="text" class="form-control" id="headlineInput" disabled value="New Page Update" oninput="updatePreview()" />
-            </div>
-
-            <button type="submit" class="btn-primary" id="publishBtn" disabled>
-              Publish to Facebook Page
+          <div class="preset-grid">
+            <button type="button" class="preset-box" onclick="choosePreset(4, 2, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
             </button>
-          </form>
-
-          <div class="preview-pane">
-            <div class="preview-label">Live Page Post Preview</div>
-
-            <div class="fb-post">
-              <div class="fb-post-header">
-                <div class="fb-page-avatar" id="prevAvatar">P</div>
-                <div>
-                  <div class="fb-page-name" id="prevPageName">No Page Selected</div>
-                  <div class="fb-sponsored">Page Post · 🌐</div>
-                </div>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
               </div>
-
-              <div class="fb-primary-text" id="prevMessage">আমাদের পেজের নতুন আপডেটটি দেখে নিন!</div>
-
-              <div class="fb-link-card" id="prevLinkCard" style="display:none;">
-                <div class="fb-domain" id="prevDomain">EXAMPLE.COM</div>
-                <div class="fb-headline" id="prevHeadline">New Page Update</div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(4, 2, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span>
               </div>
-            </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+            <button type="button" class="preset-box" onclick="choosePreset(6, 3, this)">
+              <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+                <span class="mini-cell">+</span><span class="mini-cell">+</span><span class="mini-cell">+</span>
+              </div>
+            </button>
+          </div>
 
-            <div class="status-box" id="statusBox">
-              Status: Facebook অ্যাকাউন্টে লগইন করুন এবং আপনার পেজ সিলেক্ট করুন।
-            </div>
+          <div class="preset-row-two">
+            <button type="button" class="preset-box active" style="width:46px;" onclick="choosePreset(0, 1, this)">◎</button>
+            <button type="button" class="preset-box" style="width:46px;" onclick="choosePreset(1, 1, this)">+</button>
           </div>
         </div>
-      </section>
-    </main>
+
+        <div>
+          <div class="row-top">
+            <span class="label">Ads Account</span>
+            <button class="refresh-link" type="button">↻ Refresh</button>
+          </div>
+          <select class="control">
+            <option>No active ad accounts found</option>
+          </select>
+          <div class="warn-text">To use this tool, you need an active ad account.</div>
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">Primary text <span class="pro-badge">Pro</span></span>
+          </div>
+          <textarea class="control" id="primaryInput" oninput="syncPreview()">Smartly generated by CoraFeed.com</textarea>
+          <div class="pro-note">Upgrade your account to Pro to use this field</div>
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">∞ Destination URL</span>
+          </div>
+          <input type="text" class="control" id="destInput" placeholder="https://yourwebsite.com/page" oninput="syncPreview()" />
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">❖ Display URL <span class="pro-badge">Pro</span></span>
+          </div>
+          <input type="text" class="control" id="displayInput" value="x.com? by app.corafeed.com" oninput="syncPreview()" />
+          <div class="pro-note">Upgrade your account to Pro to use this field</div>
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">❖ Card Title (Headline)</span>
+          </div>
+          <input type="text" class="control" id="headlineInput" placeholder="Headline for your link" oninput="syncPreview()" />
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">❖ CTA Button</span>
+          </div>
+          <select class="control" id="ctaInput" onchange="syncPreview()">
+            <option value="Listen Music" selected>Listen Music</option>
+            <option value="Learn More">Learn More</option>
+            <option value="Shop Now">Shop Now</option>
+            <option value="Sign Up">Sign Up</option>
+            <option value="Download">Download</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="row-top">
+            <span class="label">Fake more</span>
+          </div>
+          <input type="number" class="control" id="fakeMoreInput" value="9" />
+        </div>
+
+        <div class="schedule-bar">
+          <span>🗓 Schedule Post</span>
+          <label class="switch">
+            <input type="checkbox" id="scheduleCheck" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="helper-note">
+          Click any '+' frame in the preview to choose an image from your device. Images stay local until you publish.
+        </div>
+
+        <div class="footer-action">
+          <div class="select-page-hint" id="pageHint">Select a page first</div>
+          <button type="button" class="publish-btn" id="publishBtn" onclick="handlePublish()">Publish to Page</button>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="fb-card">
+          <div class="fb-head">
+            <div class="fb-logo">CO</div>
+            <div>
+              <div class="fb-brand" id="prevBrand">CoraFeed</div>
+              <div class="fb-sub">Sponsored · 🌐</div>
+            </div>
+          </div>
+
+          <div class="fb-copy" id="prevCopy">Smartly generated by CoraFeed.com</div>
+
+          <div class="fb-media" id="prevMedia">
+            <div class="play-circle" id="playIcon">▶</div>
+            <div class="slot-overlay-grid" id="slotOverlay" style="display:none;"></div>
+          </div>
+
+          <div class="fb-link-bar">
+            <div style="min-width:0;">
+              <div class="fb-url" id="prevUrl">x.com? by app.corafeed.com</div>
+              <div class="fb-title-prev" id="prevHeadline"></div>
+            </div>
+            <button type="button" class="fb-cta" id="prevCta">Listen Music</button>
+          </div>
+
+          <div class="fb-reactions">
+            <div>👍 Like</div>
+            <div>💬 Comment</div>
+            <div>↗ Share</div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          This high-fidelity preview represents the desktop version of your post. The final appearance may vary slightly based on mobile device rendering and Facebook's dynamic layout updates.
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const FB_APP_ID = "YOUR_FACEBOOK_APP_ID"; // এখানে আপনার Meta App ID বসান
+    let activeSlots = 0;
+    let activeCols = 1;
 
-    let userPages = [];
-    let isLoggedIn = false;
+    function choosePreset(slots, cols, btn) {
+      activeSlots = slots;
+      activeCols = cols;
+      document.querySelectorAll(".preset-box").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
 
-    const sidebar = document.getElementById("sidebar");
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      sidebar.classList.toggle("open");
-    });
+      const overlay = document.getElementById("slotOverlay");
+      const playIcon = document.getElementById("playIcon");
 
-    window.fbAsyncInit = function () {
-      if (FB_APP_ID === "YOUR_FACEBOOK_APP_ID") return;
-      FB.init({
-        appId: FB_APP_ID,
-        cookie: true,
-        xfbml: false,
-        version: "v22.0"
-      });
-    };
-
-    (function (d, s, id) {
-      if (d.getElementById(id)) return;
-      const js = d.createElement(s);
-      js.id = id;
-      js.src = "https://connect.facebook.net/en_US/sdk.js";
-      d.getElementsByTagName(s)[0].parentNode.insertBefore(js, d.getElementsByTagName(s)[0]);
-    })(document, "script", "facebook-jssdk");
-
-    function setFormEnabled(enabled) {
-      ["pageSelect", "messageInput", "linkInput", "headlineInput", "publishBtn"].forEach(id => {
-        document.getElementById(id).disabled = !enabled;
-      });
-    }
-
-    function loginWithFacebook() {
-      const statusBox = document.getElementById("statusBox");
-      const noPageAlert = document.getElementById("noPageAlert");
-
-      if (FB_APP_ID === "YOUR_FACEBOOK_APP_ID" || typeof FB === "undefined") {
-        statusBox.textContent = "Status: কোডের ভেতরে 'YOUR_FACEBOOK_APP_ID' বদলে আপনার আসল Meta App ID বসান এবং HTTPS লিংকে ওপেন করুন।";
-        return;
-      }
-
-      statusBox.textContent = "Status: Facebook লগইন এবং পেজ যাচাই করা হচ্ছে...";
-
-      FB.login(
-        function (response) {
-          if (response.authResponse) {
-            isLoggedIn = true;
-            document.getElementById("loginBtn").style.display = "none";
-            document.getElementById("logoutBtn").style.display = "block";
-            document.getElementById("topBadge").textContent = "LOGGED IN";
-
-            FB.api("/me", { fields: "name" }, function (me) {
-              document.getElementById("accountStatusText").textContent =
-                "লগইনকৃত অ্যাকাউন্ট: " + (me && me.name ? me.name : "Facebook User");
-            });
-
-            loadUserPages();
-          } else {
-            statusBox.textContent = "Status: Facebook লগইন বাতিল করা হয়েছে বা পারমিশন দেওয়া হয়নি।";
-          }
-        },
-        { scope: "pages_show_list,pages_read_engagement,pages_manage_posts" }
-      );
-    }
-
-    function loadUserPages() {
-      const pageSelect = document.getElementById("pageSelect");
-      const noPageAlert = document.getElementById("noPageAlert");
-      const statusBox = document.getElementById("statusBox");
-
-      FB.api("/me/accounts", { fields: "id,name,access_token" }, function (res) {
-        if (!res || res.error) {
-          userPages = [];
-          pageSelect.innerHTML = `<option value="">পেজ লোড করা যায়নি</option>`;
-          setFormEnabled(false);
-          noPageAlert.style.display = "block";
-          statusBox.textContent = "Status: পেজ তালিকা আনতে সমস্যা হয়েছে — " + (res?.error?.message || "Unknown error");
-          return;
-        }
-
-        userPages = res.data || [];
-
-        if (userPages.length === 0) {
-          pageSelect.innerHTML = `<option value="">কোনো পেজ পাওয়া যায়নি</option>`;
-          setFormEnabled(false);
-          noPageAlert.style.display = "block";
-          document.getElementById("prevPageName").textContent = "No Page Found";
-          document.getElementById("prevAvatar").textContent = "!";
-          statusBox.textContent = "Status: এই অ্যাকাউন্টে কোনো Facebook Page নেই, তাই পোস্ট করা যাবে না।";
-          return;
-        }
-
-        noPageAlert.style.display = "none";
-        pageSelect.innerHTML = userPages
-          .map(p => `<option value="${p.id}">${p.name}</option>`)
-          .join("");
-
-        setFormEnabled(true);
-        updatePreview();
-        statusBox.textContent = `Status: ${userPages.length}টি Facebook Page পাওয়া গেছে। পেজ সিলেক্ট করে পোস্ট করুন।`;
-      });
-    }
-
-    function logoutFacebook() {
-      if (typeof FB !== "undefined" && isLoggedIn) {
-        FB.logout(() => {});
-      }
-      isLoggedIn = false;
-      userPages = [];
-      document.getElementById("loginBtn").style.display = "block";
-      document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("topBadge").textContent = "LOGIN REQUIRED";
-      document.getElementById("accountStatusText").textContent = "Facebook অ্যাকাউন্টে লগইন করা নেই।";
-      document.getElementById("noPageAlert").style.display = "none";
-      document.getElementById("pageSelect").innerHTML = `<option value="">-- প্রথমে Facebook লগইন করুন --</option>`;
-      document.getElementById("prevPageName").textContent = "No Page Selected";
-      document.getElementById("prevAvatar").textContent = "P";
-      setFormEnabled(false);
-      document.getElementById("statusBox").textContent = "Status: লগআউট সম্পন্ন হয়েছে। আবার লগইন করুন।";
-    }
-
-    function updatePreview() {
-      const selectedId = document.getElementById("pageSelect").value;
-      const selectedPage = userPages.find(p => p.id === selectedId);
-      const pageName = selectedPage ? selectedPage.name : "No Page Selected";
-
-      const message = document.getElementById("messageInput").value;
-      const link = document.getElementById("linkInput").value.trim();
-      const headline = document.getElementById("headlineInput").value.trim() || "Link Preview";
-
-      document.getElementById("prevPageName").textContent = pageName;
-      document.getElementById("prevAvatar").textContent = pageName.charAt(0).toUpperCase() || "P";
-      document.getElementById("prevMessage").textContent = message || " ";
-
-      const linkCard = document.getElementById("prevLinkCard");
-      if (link) {
-        linkCard.style.display = "block";
-        try {
-          const host = new URL(link).hostname.replace(/^www\./, "").toUpperCase();
-          document.getElementById("prevDomain").textContent = host;
-        } catch {
-          document.getElementById("prevDomain").textContent = link.toUpperCase();
-        }
-        document.getElementById("prevHeadline").textContent = headline;
+      if (slots > 0) {
+        playIcon.style.display = "none";
+        overlay.style.display = "grid";
+        overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        overlay.innerHTML = Array.from({ length: slots }, (_, i) => `<div class="slot-tile">+ ${i + 1}</div>`).join("");
       } else {
-        linkCard.style.display = "none";
+        overlay.style.display = "none";
+        playIcon.style.display = "grid";
       }
     }
 
-    async function publishToSelectedPage(e) {
-      e.preventDefault();
-      const statusBox = document.getElementById("statusBox");
+    function onPageChange() {
+      const pageVal = document.getElementById("pageSelect").value;
+      const hint = document.getElementById("pageHint");
       const btn = document.getElementById("publishBtn");
-
-      if (!isLoggedIn || userPages.length === 0) {
-        statusBox.textContent = "Status: লগইন করা অ্যাকাউন্টের সাথে কোনো পেজ যুক্ত নেই, তাই পোস্ট করা যাবে না।";
-        return;
-      }
-
-      const selectedId = document.getElementById("pageSelect").value;
-      const pageObj = userPages.find(p => p.id === selectedId);
-      if (!pageObj || !pageObj.access_token) {
-        statusBox.textContent = "Status: বৈধ Facebook Page সিলেক্ট করা হয়নি।";
-        return;
-      }
-
-      const message = document.getElementById("messageInput").value.trim();
-      const link = document.getElementById("linkInput").value.trim();
-
-      if (!message && !link) {
-        statusBox.textContent = "Status: পোস্ট করার জন্য মেসেজ বা লিংক লিখুন।";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Publishing to Page...";
-      statusBox.textContent = `Status: "${pageObj.name}" পেজে পোস্ট পাঠানো হচ্ছে...`;
-
-      try {
-        const params = new URLSearchParams();
-        if (message) params.append("message", message);
-        if (link) params.append("link", link);
-        params.append("access_token", pageObj.access_token);
-
-        const res = await fetch(`https://graph.facebook.com/v22.0/${encodeURIComponent(pageObj.id)}/feed`, {
-          method: "POST",
-          body: params
-        });
-
-        const data = await res.json();
-        if (!res.ok || data.error) {
-          throw new Error(data.error?.message || "পোস্ট পাবলিশ করা যায়নি।");
-        }
-
-        statusBox.textContent = `Status: "${pageObj.name}" পেজে সফলভাবে পোস্ট হয়েছে! Post ID: ${data.id}`;
-      } catch (err) {
-        statusBox.textContent = `Status: ত্রুটি — ${err.message}`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish to Facebook Page";
+      if (pageVal) {
+        hint.textContent = "Selected: " + pageVal;
+        hint.style.color = "#15803d";
+        btn.classList.add("ready");
+      } else {
+        hint.textContent = "Select a page first";
+        hint.style.color = "#ef4444";
+        btn.classList.remove("ready");
       }
     }
 
-    updatePreview();
+    function refreshPages() {
+      onPageChange();
+    }
+
+    function syncPreview() {
+      document.getElementById("prevCopy").textContent =
+        document.getElementById("primaryInput").value || "Smartly generated by CoraFeed.com";
+      document.getElementById("prevUrl").textContent =
+        document.getElementById("displayInput").value ||
+        document.getElementById("destInput").value ||
+        "x.com? by app.corafeed.com";
+      document.getElementById("prevHeadline").textContent = document.getElementById("headlineInput").value;
+      document.getElementById("prevCta").textContent = document.getElementById("ctaInput").value;
+    }
+
+    function handlePublish() {
+      const pageVal = document.getElementById("pageSelect").value;
+      const hint = document.getElementById("pageHint");
+      if (!pageVal) {
+        hint.textContent = "Select a page first";
+        hint.style.color = "#ef4444";
+        return;
+      }
+      hint.textContent = `Ready to publish on "${pageVal}" (${document.getElementById("ctaInput").value})`;
+      hint.style.color = "#15803d";
+    }
   </script>
 </body>
 </html>

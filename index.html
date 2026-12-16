@@ -455,7 +455,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(14, 3, 8, 0.95);
+      background: rgba(14, 3, 8, 0.96);
       z-index: 999;
       overflow-y: auto;
       padding: 16px 12px 48px;
@@ -465,9 +465,10 @@
       max-width: 450px;
       margin: 0 auto;
       background: #260816;
-      border: 1px solid rgba(255, 92, 148, 0.24);
+      border: 1px solid rgba(255, 92, 148, 0.28);
       border-radius: 18px;
       padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
     }
 
     .modal-head {
@@ -489,9 +490,9 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -502,7 +503,7 @@
       margin: 10px 0 5px;
     }
 
-    input[type="text"], input[type="url"], input[type="password"], select {
+    input[type="text"], input[type="url"], select {
       width: 100%;
       padding: 10px 12px;
       background: #16040c;
@@ -567,7 +568,7 @@
 
     .item-list {
       margin-top: 10px;
-      max-height: 260px;
+      max-height: 290px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -586,8 +587,8 @@
     }
 
     .item-row img {
-      width: 34px;
-      height: 54px;
+      width: 36px;
+      height: 58px;
       object-fit: cover;
       border-radius: 5px;
       background: #330d1e;
@@ -605,10 +606,10 @@
     }
 
     .mini-btn {
-      padding: 5px 8px;
+      padding: 6px 10px;
       border: none;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
@@ -628,40 +629,50 @@
       padding-top: 12px;
     }
 
-    .card-editor-box {
-      display: none;
-      background: #330c1e;
-      border: 1px solid rgba(255, 42, 112, 0.65);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .edit-media-preview-wrap {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #1b050f;
-      padding: 8px;
-      border-radius: 9px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .edit-media-preview-wrap img {
-      width: 48px;
-      height: 84px;
-      object-fit: cover;
-      border-radius: 6px;
-      background: #330d1e;
-    }
-
     .live-slot-box {
       background: #1a050f;
       border: 1px solid rgba(255, 77, 136, 0.25);
       border-radius: 12px;
       padding: 10px;
       margin-top: 10px;
+    }
+
+    /* Full-Screen Dedicated Card Editor Modal with Large Preview */
+    .large-preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #14030b;
+      border: 1px solid rgba(255, 77, 136, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .large-preview-card {
+      position: relative;
+      width: 190px;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #290b19;
+      border: 1px solid rgba(255, 77, 136, 0.38);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .large-preview-card img,
+    .large-preview-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .large-preview-badge {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #f4c6d9;
+      text-align: center;
     }
   </style>
 </head>
@@ -708,7 +719,7 @@
       <div class="live-strip" id="liveFrameStrip"></div>
     </section>
 
-    <!-- Plain Profile Tab View (No Admin / Customize Controls) -->
+    <!-- Plain Profile Tab View -->
     <section class="profile-view-box" id="profileTabView">
       <div class="profile-view-avatar">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
@@ -722,13 +733,13 @@
     <main class="grid-2col" id="cardsGrid"></main>
 
     <div class="pagination-wrap" id="paginationWrap">
-      <button type="button" class="next-main-btn" onclick="openNextAdsterra()">
+      <button type="button" class="next-main-btn" onclick="openMasterLink()">
         <span>Next ➔</span>
       </button>
-      <button type="button" class="page-pill active-num" onclick="openNextAdsterra()">1</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">2</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">3</button>
-      <button type="button" class="page-pill" onclick="openNextAdsterra()">4</button>
+      <button type="button" class="page-pill active-num" onclick="openMasterLink()">1</button>
+      <button type="button" class="page-pill" onclick="openMasterLink()">2</button>
+      <button type="button" class="page-pill" onclick="openMasterLink()">3</button>
+      <button type="button" class="page-pill" onclick="openMasterLink()">4</button>
     </div>
 
     <nav class="bottom-nav">
@@ -747,7 +758,7 @@
     </nav>
   </div>
 
-  <!-- Admin & Customize Modal (Unlocked after 5 taps on 3rd ❤️) -->
+  <!-- Admin & Customize Modal (Direct unlock after 5 taps on 3rd ❤️ - No Password) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -755,54 +766,11 @@
         <button type="button" class="btn-close" onclick="closeAdminModal()">Close</button>
       </div>
 
-      <div id="passGateBox">
-        <label>অ্যাডমিন ও কাস্টমাইজ প্যানেল খুলতে পাসওয়ার্ড দিন (Initial: 1234)</label>
-        <input type="password" id="adminPassInput" autocomplete="off" placeholder="Enter Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
-        <button type="button" class="btn-pink" onclick="unlockAdmin()">Unlock Panel</button>
-        <div class="msg-box" id="gateMsg"></div>
-      </div>
-
-      <div id="adminControlsBox" style="display:none;">
-        <strong style="font-size:13px; color:#ff8cb3;">উপরের ৩টি LIVE ফ্রেম কাস্টমাইজ (স্লো অটো-স্ক্রলিং)</strong>
-        <div class="live-slot-box">
-          <label style="margin-top:0;">কোন LIVE ফ্রেম এডিট করবেন? (মোট ৩টি)</label>
-          <select id="liveFrameSelect" onchange="loadLiveFrameToEditor()"></select>
-
-          <label>GIF ইমেজ বা ছবি আপলোড করুন (LIVE ফ্রেমে বসবে)</label>
-          <input type="file" id="liveFrameGifInput" accept="image/gif,.gif,image/*,video/*" onchange="handleLiveGifUpload(this.files[0])" />
-
-          <label>LIVE ফ্রেমের টাইটেল</label>
-          <input type="text" id="liveFrameTitleInput" placeholder="Just You And Me" />
-
-          <label>LIVE ফ্রেমের ভিউ সংখ্যা</label>
-          <input type="text" id="liveFrameViewsInput" placeholder="0" />
-
-          <label>LIVE ফ্রেমে ক্লিক করলে যে লিংকে যাবে</label>
-          <input type="url" id="liveFrameLinkInput" placeholder="https://your-adsterra-link.com" />
-
-          <button type="button" class="btn-pink" onclick="saveLiveFrame()">Save LIVE Frame</button>
-        </div>
-
-        <div class="divider">
-          <strong style="font-size:13px; color:#ff8cb3;">সব বাটনের অ্যাডস্টেরা (Adsterra) লিংক সেটআপ</strong>
-
-          <label>Default Card Redirect Link (ছবি/কার্ডে ক্লিক করলে যাবে)</label>
-          <input type="url" id="cfgDefaultLink" placeholder="https://your-adsterra-direct-link.com" />
-
-          <label>১. All বাটন লিংক (ওপরের All বাটন)</label>
-          <input type="url" id="cfgAllLink" placeholder="https://adsterra-link-for-all.com" />
-
-          <label>২. Hot বাটন লিংক (ওপরের Hot বাটন)</label>
-          <input type="url" id="cfgHotLink" placeholder="https://adsterra-link-for-hot.com" />
-
-          <label>৩. Sexy বাটন লিংক (ওপরের Sexy বাটন)</label>
-          <input type="url" id="cfgSexyLink" placeholder="https://adsterra-link-for-sexy.com" />
-
-          <label>৪. Hot Girls বাটন লিংক (ওপরের Hot Girls বাটন)</label>
-          <input type="url" id="cfgHotGirlsLink" placeholder="https://adsterra-link-for-hot-girls.com" />
-
-          <label>৫. Next ও পেজ নম্বর (Next 1 2 3 4) বাটন লিংক</label>
-          <input type="url" id="cfgNextLink" placeholder="https://adsterra-link-for-next.com" />
+      <div id="adminControlsBox">
+        <div class="live-slot-box" style="margin-top:0; border-color: rgba(255, 42, 112, 0.5);">
+          <strong style="font-size:13px; color:#ff8cb3;">এক জায়গায় Master Adsterra Link সেটআপ</strong>
+          <label>Master Redirect Link (এখানে ১টি লিংক দিলে All, Hot, Sexy, Hot Girls, Next 1 2 3 4 এবং সব কার্ডে কাজ করবে)</label>
+          <input type="url" id="cfgMasterLink" placeholder="https://your-adsterra-direct-link.com" />
 
           <div class="row-2">
             <div>
@@ -819,7 +787,29 @@
             </div>
           </div>
 
-          <button type="button" class="btn-pink" onclick="saveAllLinksAndSettings()">Save All Links & Settings</button>
+          <button type="button" class="btn-pink" onclick="saveMasterLinkAndSettings()">Save Master Link & Settings</button>
+        </div>
+
+        <div class="divider">
+          <strong style="font-size:13px; color:#ff8cb3;">উপরের ৩টি LIVE ফ্রেম কাস্টমাইজ (স্লো অটো-স্ক্রলিং)</strong>
+          <div class="live-slot-box">
+            <label style="margin-top:0;">কোন LIVE ফ্রেম এডিট করবেন? (মোট ৩টি)</label>
+            <select id="liveFrameSelect" onchange="loadLiveFrameToEditor()"></select>
+
+            <label>GIF ইমেজ বা ছবি আপলোড করুন (LIVE ফ্রেমে বসবে)</label>
+            <input type="file" id="liveFrameGifInput" accept="image/gif,.gif,image/*,video/*" onchange="handleLiveGifUpload(this.files[0])" />
+
+            <label>LIVE ফ্রেমের টাইটেল</label>
+            <input type="text" id="liveFrameTitleInput" placeholder="Just You And Me" />
+
+            <label>LIVE ফ্রেমের ভিউ সংখ্যা</label>
+            <input type="text" id="liveFrameViewsInput" placeholder="0" />
+
+            <label>আলাদা লিংক (খালি রাখলে উপরের Master Link কাজ করবে)</label>
+            <input type="url" id="liveFrameLinkInput" placeholder="Optional custom link" />
+
+            <button type="button" class="btn-pink" onclick="saveLiveFrame()">Save LIVE Frame</button>
+          </div>
         </div>
 
         <div class="divider">
@@ -838,50 +828,9 @@
             </div>
           </div>
 
-          <label>Individual Card Link (খালি রাখলে Default Link কাজ করবে)</label>
-          <input type="url" id="newCardLink" placeholder="Optional custom link for this batch" />
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
             <span style="font-size:12px; color:#d5bcc7;" id="slotCounterLabel">মোট কার্ড: 10 / 10</span>
             <button type="button" class="mini-btn" style="background:#7f1d1d;" onclick="clearAllCards()">সব কার্ড মুছুন</button>
-          </div>
-
-          <div class="card-editor-box" id="cardEditorBox">
-            <strong style="font-size:13px; color:#ff8cb3;" id="editingCardBadge">কার্ড এডিট করুন</strong>
-
-            <label>GIF ইমেজ বা নতুন ছবি সিলেক্ট করুন (ইমেজের পরিবর্তে GIF দিতে পারবেন)</label>
-            <input type="file" id="editCardGifOrImgInput" accept="image/gif,.gif,image/*" onchange="handleEditMediaSelect(this.files[0])" />
-
-            <div class="edit-media-preview-wrap">
-              <img id="editCardPreviewImg" src="" alt="Preview" />
-              <div style="font-size:12px; color:#e6d3dc;" id="editMediaStatusText">বর্তমান মিডিয়া সেট আছে</div>
-            </div>
-
-            <label>Card Title (টাইটেল কাস্টমাইজ করুন)</label>
-            <input type="text" id="editCardTitleInput" placeholder="নতুন টাইটেল লিখুন" />
-
-            <label>Adsterra Link (এই কার্ডের অ্যাড লিংক দিন)</label>
-            <input type="url" id="editCardLinkInput" placeholder="https://your-adsterra-link.com" />
-
-            <div class="row-2">
-              <div>
-                <label>Views</label>
-                <input type="text" id="editCardViewsInput" placeholder="145K" />
-              </div>
-              <div>
-                <label>Category Tag</label>
-                <select id="editCardCatInput">
-                  <option value="Hot">Hot</option>
-                  <option value="Sexy">Sexy</option>
-                  <option value="HotGirls">HotGirls</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="row-2" style="margin-top:8px;">
-              <button type="button" class="btn-pink" style="margin-top:0;" onclick="saveEditedCard()">Save Card & Link</button>
-              <button type="button" class="btn-close" style="padding:11px;" onclick="cancelCardEdit()">Cancel</button>
-            </div>
           </div>
 
           <div class="item-list" id="adminCardList"></div>
@@ -900,10 +849,71 @@
     </div>
   </div>
 
+  <!-- Dedicated Large-Preview Card Editor Modal (Opens on single click of Edit button) -->
+  <div class="modal-backdrop" id="cardEditorModal" style="z-index: 1050;">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editingCardBadge">কার্ড এডিট করুন</h3>
+        <button type="button" class="btn-close" onclick="closeCardEditorModal()">Back</button>
+      </div>
+
+      <div class="large-preview-stage">
+        <div class="large-preview-card" id="largePreviewCardBox">
+          <img id="editCardPreviewImg" src="" alt="Preview" />
+          <div class="card-gradient"></div>
+          <div class="center-play">
+            <svg viewBox="0 0 24 24" id="previewPlaySvg" fill="#ff2a70">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+          <div class="card-bottom">
+            <div class="card-title" id="previewCardTitleText">Card Title</div>
+            <div class="card-views">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span id="previewCardViewsText">145K</span>
+            </div>
+          </div>
+        </div>
+        <div class="large-preview-badge" id="editMediaStatusText">লাইভ বড় প্রিভিউ — নিচে থেকে সব কন্ট্রোল করুন</div>
+      </div>
+
+      <label>নতুন GIF ইমেজ বা ছবি আপলোড করুন (বড় প্রিভিউতে সাথে সাথে দেখা যাবে)</label>
+      <input type="file" id="editCardGifOrImgInput" accept="image/gif,.gif,image/*,video/*" onchange="handleEditMediaSelect(this.files[0])" />
+
+      <label>Card Title (টাইটেল লিখুন)</label>
+      <input type="text" id="editCardTitleInput" placeholder="নতুন টাইটেল লিখুন" oninput="updateLiveEditorPreview()" />
+
+      <div class="row-2">
+        <div>
+          <label>Views (ভিউ সংখ্যা)</label>
+          <input type="text" id="editCardViewsInput" placeholder="145K" oninput="updateLiveEditorPreview()" />
+        </div>
+        <div>
+          <label>Category Tag</label>
+          <select id="editCardCatInput">
+            <option value="Hot">Hot</option>
+            <option value="Sexy">Sexy</option>
+            <option value="HotGirls">HotGirls</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Custom Link (খালি রাখলে Master Link কাজ করবে)</label>
+      <input type="url" id="editCardLinkInput" placeholder="Optional custom link for this card" />
+
+      <div class="row-2" style="margin-top:14px;">
+        <button type="button" class="btn-pink" style="margin-top:0;" onclick="saveEditedCard()">Save Changes</button>
+        <button type="button" class="btn-close" style="padding:11px;" onclick="closeCardEditorModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   const DB_NAME = "HeartFeedStudioDB";
   const STORE_NAME = "appStateStore";
-  const AUTH_KEY = "heart_feed_admin_pass";
   const MAX_CARDS = 10;
   const LIVE_COUNT = 3;
 
@@ -982,11 +992,6 @@
   let state = {
     triangleColor: "#ff2a70",
     defaultLink: "https://example.com",
-    allLink: "",
-    hotLink: "",
-    sexyLink: "",
-    hotGirlsLink: "",
-    nextLink: "",
     liveFrames: buildDefaultLiveFrames(),
     cards: buildDefault10Cards()
   };
@@ -1092,7 +1097,7 @@
     const card = document.createElement("div");
     card.className = "live-frame-card";
     card.onclick = () => {
-      const dest = (frame.link && frame.link.trim()) || state.defaultLink;
+      const dest = (frame.link && frame.link.trim()) || (state.defaultLink && state.defaultLink.trim());
       if (dest) window.location.href = dest;
     };
 
@@ -1249,36 +1254,24 @@
     setAdminMsg(`LIVE Frame #${idx + 1} সেভ হয়েছে!`);
   }
 
+  function openMasterLink() {
+    const target = state.defaultLink && state.defaultLink.trim();
+    if (target) {
+      window.location.href = target;
+    }
+  }
+
   function handleTopBtn(type, el) {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     if (el) el.classList.add("active");
 
-    if (type === "All" && state.allLink && state.allLink.trim()) {
-      window.location.href = state.allLink.trim();
-      return;
-    }
-    if (type === "Hot" && state.hotLink && state.hotLink.trim()) {
-      window.location.href = state.hotLink.trim();
-      return;
-    }
-    if (type === "Sexy" && state.sexyLink && state.sexyLink.trim()) {
-      window.location.href = state.sexyLink.trim();
-      return;
-    }
-    if (type === "HotGirls" && state.hotGirlsLink && state.hotGirlsLink.trim()) {
-      window.location.href = state.hotGirlsLink.trim();
+    if (state.defaultLink && state.defaultLink.trim()) {
+      window.location.href = state.defaultLink.trim();
       return;
     }
 
     activeCategory = type;
     renderCards();
-  }
-
-  function openNextAdsterra() {
-    const target = (state.nextLink && state.nextLink.trim()) || state.defaultLink;
-    if (target) {
-      window.location.href = target;
-    }
   }
 
   function setBottomTab(tab) {
@@ -1300,8 +1293,8 @@
       renderCards();
     } else if (tab === "Hot") {
       document.getElementById("navHot").classList.add("active");
-      if (state.hotLink && state.hotLink.trim()) {
-        window.location.href = state.hotLink.trim();
+      if (state.defaultLink && state.defaultLink.trim()) {
+        window.location.href = state.defaultLink.trim();
         return;
       }
       profileView.style.display = "none";
@@ -1345,7 +1338,7 @@
       const el = document.createElement("div");
       el.className = "media-card";
       el.onclick = () => {
-        const dest = (card.link && card.link.trim()) || state.defaultLink;
+        const dest = (card.link && card.link.trim()) || (state.defaultLink && state.defaultLink.trim());
         if (dest) window.location.href = dest;
       };
 
@@ -1376,65 +1369,29 @@
     });
   }
 
-  function getSavedPass() {
-    try {
-      return localStorage.getItem(AUTH_KEY) || "1234";
-    } catch (e) {
-      return "1234";
-    }
-  }
-
   function openAdminPanel() {
-    document.getElementById("adminPassInput").value = "";
-    document.getElementById("gateMsg").textContent = "";
-    document.getElementById("passGateBox").style.display = "block";
-    document.getElementById("adminControlsBox").style.display = "none";
+    syncPanelInputs();
     document.getElementById("adminModal").style.display = "block";
-    setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
   }
 
   function closeAdminModal() {
-    cancelCardEdit();
+    closeCardEditorModal();
     document.getElementById("adminModal").style.display = "none";
-  }
-
-  function unlockAdmin() {
-    const typed = document.getElementById("adminPassInput").value.trim();
-    const activePass = window.__customAdminPass || getSavedPass();
-    if (typed === activePass) {
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("passGateBox").style.display = "none";
-      document.getElementById("adminControlsBox").style.display = "block";
-      syncPanelInputs();
-    } else {
-      document.getElementById("gateMsg").textContent = "পাসওয়ার্ড ভুল হয়েছে! ডিফল্ট পাসওয়ার্ড 1234 দিয়ে চেষ্টা করুন।";
-    }
   }
 
   function syncPanelInputs() {
     populateLiveFrameSelector();
-    document.getElementById("cfgDefaultLink").value = state.defaultLink || "";
-    document.getElementById("cfgAllLink").value = state.allLink || "";
-    document.getElementById("cfgHotLink").value = state.hotLink || "";
-    document.getElementById("cfgSexyLink").value = state.sexyLink || "";
-    document.getElementById("cfgHotGirlsLink").value = state.hotGirlsLink || "";
-    document.getElementById("cfgNextLink").value = state.nextLink || "";
+    document.getElementById("cfgMasterLink").value = state.defaultLink || "";
     document.getElementById("cfgTriangleColor").value = state.triangleColor || "#ff2a70";
-    cancelCardEdit();
     renderAdminCardList();
   }
 
-  async function saveAllLinksAndSettings() {
-    state.defaultLink = document.getElementById("cfgDefaultLink").value.trim();
-    state.allLink = document.getElementById("cfgAllLink").value.trim();
-    state.hotLink = document.getElementById("cfgHotLink").value.trim();
-    state.sexyLink = document.getElementById("cfgSexyLink").value.trim();
-    state.hotGirlsLink = document.getElementById("cfgHotGirlsLink").value.trim();
-    state.nextLink = document.getElementById("cfgNextLink").value.trim();
+  async function saveMasterLinkAndSettings() {
+    state.defaultLink = document.getElementById("cfgMasterLink").value.trim();
     state.triangleColor = document.getElementById("cfgTriangleColor").value;
     await saveState();
     renderCards();
-    setAdminMsg("সব বাটনের অ্যাডস্টেরা লিংক ও সেটিংস সেভ হয়েছে!");
+    setAdminMsg("Master Link ও সেটিংস সব বাটন ও কার্ডের জন্য সেভ হয়েছে!");
   }
 
   function processCardFile(file, cb) {
@@ -1499,7 +1456,6 @@
     const baseTitle = document.getElementById("newCardTitle").value.trim() || "Watch Full Video";
     const baseViews = document.getElementById("newCardViews").value.trim() || "145K";
     const baseCat = document.getElementById("cfgDefaultCat").value || "Hot";
-    const baseLink = document.getElementById("newCardLink").value.trim();
 
     let done = 0;
     const newItems = new Array(batch.length);
@@ -1511,7 +1467,7 @@
           title: batch.length > 1 ? `${baseTitle} #${idx + 1}` : baseTitle,
           views: baseViews,
           cat: baseCat,
-          link: baseLink,
+          link: "",
           type: mediaObj.type,
           isGif: mediaObj.isGif,
           src: mediaObj.src
@@ -1530,7 +1486,7 @@
 
   async function clearAllCards() {
     state.cards = [];
-    cancelCardEdit();
+    closeCardEditorModal();
     await saveState();
     renderCards();
     renderAdminCardList();
@@ -1546,7 +1502,7 @@
       row.className = "item-row";
       const thumb = c.type === "video" ? makePlaceholder("#330d1e", "VID") : c.src;
       const mediaBadge = c.isGif ? " • GIF" : "";
-      const linkBadge = c.link ? " • Custom Link Set" : "";
+      const linkBadge = c.link ? " • Custom Link" : " • Master Link";
       row.innerHTML = `
         <img src="${thumb}" alt="item" />
         <div class="item-meta">
@@ -1560,32 +1516,66 @@
     });
   }
 
+  function setLargePreviewMedia(mediaObj) {
+    const box = document.getElementById("largePreviewCardBox");
+    const existingMedia = box.querySelector("img, video");
+    if (existingMedia) existingMedia.remove();
+
+    if (mediaObj.type === "video") {
+      const vid = document.createElement("video");
+      vid.src = mediaObj.src;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      box.insertBefore(vid, box.firstChild);
+    } else {
+      const img = document.createElement("img");
+      img.id = "editCardPreviewImg";
+      img.src = mediaObj.src;
+      img.alt = "Preview";
+      box.insertBefore(img, box.firstChild);
+    }
+  }
+
+  function updateLiveEditorPreview() {
+    const titleVal = document.getElementById("editCardTitleInput").value.trim() || "Card Title";
+    const viewsVal = document.getElementById("editCardViewsInput").value.trim() || "0";
+    document.getElementById("previewCardTitleText").textContent = titleVal;
+    document.getElementById("previewCardViewsText").textContent = viewsVal;
+  }
+
   function editCard(idx) {
     const c = state.cards[idx];
     if (!c) return;
     editingCardIndex = idx;
     pendingEditMedia = null;
     document.getElementById("editCardGifOrImgInput").value = "";
-    document.getElementById("editingCardBadge").textContent = `কার্ড #${idx + 1} কাস্টমাইজ (GIF/Image + Title + Link)`;
-    document.getElementById("editCardPreviewImg").src = c.type === "video" ? makePlaceholder("#330d1e", "VID") : c.src;
-    document.getElementById("editMediaStatusText").textContent = c.isGif ? "বর্তমানে GIF ইমেজ সেট আছে" : "বর্তমান ইমেজ সেট আছে";
+    document.getElementById("editingCardBadge").textContent = `কার্ড #${idx + 1} বড় প্রিভিউ এডিটর`;
+    document.getElementById("previewPlaySvg").setAttribute("fill", state.triangleColor || "#ff2a70");
+
+    setLargePreviewMedia({ type: c.type, src: c.src });
+    document.getElementById("editMediaStatusText").textContent = c.isGif
+      ? "বর্তমানে GIF ইমেজ সেট আছে (নিচে থেকে পরিবর্তন করুন)"
+      : "বর্তমান ইমেজ সেট আছে (নিচে থেকে পরিবর্তন করুন)";
+
     document.getElementById("editCardTitleInput").value = c.title || "";
     document.getElementById("editCardLinkInput").value = c.link || "";
     document.getElementById("editCardViewsInput").value = c.views || "145K";
     document.getElementById("editCardCatInput").value = c.cat || "Hot";
-    const editor = document.getElementById("cardEditorBox");
-    editor.style.display = "block";
-    editor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    updateLiveEditorPreview();
+
+    document.getElementById("cardEditorModal").style.display = "block";
   }
 
   function handleEditMediaSelect(file) {
     if (!file) return;
     processCardFile(file, (mediaObj) => {
       pendingEditMedia = mediaObj;
-      document.getElementById("editCardPreviewImg").src = mediaObj.type === "video" ? makePlaceholder("#330d1e", "VID") : mediaObj.src;
+      setLargePreviewMedia(mediaObj);
       document.getElementById("editMediaStatusText").textContent = mediaObj.isGif
-        ? `নতুন GIF সিলেক্ট হয়েছে: ${file.name}`
-        : `নতুন ইমেজ সিলেক্ট হয়েছে: ${file.name}`;
+        ? `নতুন GIF প্রিভিউ: ${file.name}`
+        : `নতুন ইমেজ প্রিভিউ: ${file.name}`;
     });
   }
 
@@ -1602,24 +1592,26 @@
     c.views = document.getElementById("editCardViewsInput").value.trim() || c.views;
     c.cat = document.getElementById("editCardCatInput").value || c.cat;
 
+    const savedIndex = editingCardIndex + 1;
     await saveState();
     renderCards();
     renderAdminCardList();
-    setAdminMsg(`কার্ড #${editingCardIndex + 1} আপডেট ও সেভ হয়েছে!`);
-    cancelCardEdit();
+    closeCardEditorModal();
+    setAdminMsg(`কার্ড #${savedIndex} আপডেট ও সেভ হয়েছে!`);
   }
 
-  function cancelCardEdit() {
+  function closeCardEditorModal() {
     editingCardIndex = null;
     pendingEditMedia = null;
     const fileInput = document.getElementById("editCardGifOrImgInput");
     if (fileInput) fileInput.value = "";
-    document.getElementById("cardEditorBox").style.display = "none";
+    const modal = document.getElementById("cardEditorModal");
+    if (modal) modal.style.display = "none";
   }
 
   async function deleteCard(idx) {
     state.cards.splice(idx, 1);
-    if (editingCardIndex === idx) cancelCardEdit();
+    if (editingCardIndex === idx) closeCardEditorModal();
     await saveState();
     renderCards();
     renderAdminCardList();

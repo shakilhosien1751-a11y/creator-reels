@@ -1,1943 +1,1891 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CoinForge BD - সম্পূর্ণ ফ্রি কয়েন ও টাস্ক প্ল্যাটফর্ম</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg-primary: #060913;
-    --bg-secondary: #0c1222;
-    --bg-card: #11192e;
-    --bg-card-hover: #17223d;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-gold: rgba(245, 184, 46, 0.45);
-    --gold-main: #f5b82e;
-    --gold-bright: #ffd966;
-    --gold-dark: #b87b08;
-    --cyan-accent: #22d3ee;
-    --emerald-accent: #10b981;
-    --rose-accent: #f43f5e;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --radius-sm: 10px;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    line-height: 1.5;
-  }
-
-  body {
-    background:
-      radial-gradient(circle at 15% 5%, rgba(245, 184, 46, 0.14), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.11), transparent 38%),
-      radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08), transparent 45%),
-      var(--bg-primary);
-    padding-bottom: 92px;
-  }
-
-  .app-shell {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 14px 14px 28px;
-    position: relative;
-  }
-
-  /* Top Header */
-  .top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: rgba(17, 25, 46, 0.88);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 12px 14px;
-    box-shadow: var(--shadow-card);
-    position: sticky;
-    top: 10px;
-    z-index: 40;
-  }
-
-  .brand-trigger {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .brand-logo {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #ffd966 0%, #f5b82e 55%, #b87b08 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #161003;
-    font-weight: 800;
-    font-size: 19px;
-    box-shadow: 0 6px 18px rgba(245, 184, 46, 0.35);
-    transition: transform 0.15s ease;
-  }
-
-  .brand-trigger:active .brand-logo {
-    transform: scale(0.94);
-  }
-
-  .brand-title-wrap h1 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .brand-badge {
-    font-size: 10px;
-    font-weight: 700;
-    background: rgba(34, 211, 238, 0.14);
-    color: var(--cyan-accent);
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    padding: 1px 6px;
-    border-radius: 999px;
-  }
-
-  .brand-subtitle {
-    font-size: 11.5px;
-    color: var(--text-secondary);
-  }
-
-  .header-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-  }
-
-  .online-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #a7f3d0;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.32);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-
-  .online-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--emerald-accent);
-    box-shadow: 0 0 8px var(--emerald-accent);
-    animation: pulseDot 1.6s infinite;
-  }
-
-  @keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.65; }
-  }
-
-  .device-tag {
-    font-family: 'Plus Jakarta Sans', monospace;
-    font-size: 10.5px;
-    color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-subtle);
-    padding: 2px 7px;
-    border-radius: 7px;
-  }
-
-  /* Balance Hero Card */
-  .balance-card {
-    margin-top: 14px;
-    background: linear-gradient(145deg, rgba(23, 34, 61, 0.95) 0%, rgba(12, 18, 34, 0.96) 100%);
-    border: 1px solid var(--border-gold);
-    border-radius: var(--radius-lg);
-    padding: 18px;
-    box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .balance-card::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    right: -45px;
-    top: -55px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 184, 46, 0.2), transparent 70%);
-    pointer-events: none;
-  }
-
-  .balance-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .balance-label {
-    font-size: 13px;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .lock-pill {
-    font-size: 11px;
-    color: var(--gold-bright);
-    background: rgba(245, 184, 46, 0.14);
-    border: 1px solid rgba(245, 184, 46, 0.35);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-
-  .balance-main {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 8px;
-  }
-
-  .coin-icon-lg {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #ffe27a, #f5b82e 60%, #a86c04);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1f1400;
-    font-weight: 800;
-    font-size: 22px;
-    box-shadow: 0 8px 20px rgba(245, 184, 46, 0.35);
-    flex-shrink: 0;
-  }
-
-  .balance-number {
-    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--gold-bright);
-    line-height: 1.1;
-  }
-
-  .balance-sub {
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    margin-top: 2px;
-  }
-
-  .progress-wrap {
-    margin-top: 14px;
-  }
-
-  .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    color: var(--text-secondary);
-    margin-bottom: 6px;
-  }
-
-  .progress-track {
-    width: 100%;
-    height: 9px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #22d3ee 0%, #10b981 55%, #f5b82e 100%);
-    border-radius: 999px;
-    transition: width 0.35s ease;
-  }
-
-  /* Tab Panels */
-  .tab-panel {
-    display: none;
-    margin-top: 16px;
-    animation: fadeInTab 0.22s ease;
-  }
-
-  .tab-panel.active {
-    display: block;
-  }
-
-  @keyframes fadeInTab {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .section-heading h2 {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .section-pill {
-    font-size: 11.5px;
-    color: var(--cyan-accent);
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.25);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-
-  /* Task Cards */
-  .task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .task-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 13px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .task-card:hover {
-    border-color: rgba(245, 184, 46, 0.28);
-    background: var(--bg-card-hover);
-  }
-
-  .task-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .play-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(245, 184, 46, 0.2));
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--gold-bright);
-  }
-
-  .task-info {
-    min-width: 0;
-  }
-
-  .task-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .task-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 3px;
-    font-size: 12px;
-    color: var(--text-secondary);
-  }
-
-  .reward-tag {
-    color: var(--gold-bright);
-    font-weight: 700;
-  }
-
-  .task-btn {
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 9px 13px;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: transform 0.14s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .task-btn.ready {
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
-    color: #191102;
-    box-shadow: 0 6px 16px rgba(245, 184, 46, 0.28);
-  }
-
-  .task-btn.ready:active {
-    transform: scale(0.95);
-  }
-
-  .task-btn.running {
-    background: rgba(34, 211, 238, 0.16);
-    color: var(--cyan-accent);
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    cursor: not-allowed;
-  }
-
-  .task-btn.cooldown {
-    background: rgba(148, 163, 184, 0.12);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-    cursor: not-allowed;
-    font-size: 11.5px;
-  }
-
-  /* Lucky Spin Section */
-  .spin-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 20px 16px;
-    text-align: center;
-    box-shadow: var(--shadow-card);
-  }
-
-  .wheel-stage {
-    position: relative;
-    width: 268px;
-    height: 268px;
-    margin: 6px auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .wheel-pointer {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 12;
-    width: 0;
-    height: 0;
-    border-left: 14px solid transparent;
-    border-right: 14px solid transparent;
-    border-top: 26px solid var(--gold-bright);
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
-  }
-
-  .spin-wheel {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 6px solid rgba(245, 184, 46, 0.65);
-    box-shadow:
-      0 0 0 4px rgba(17, 25, 46, 0.95),
-      0 14px 32px rgba(0, 0, 0, 0.6);
-    background: conic-gradient(
-      #1e293b 0deg 60deg,
-      #0f766e 60deg 120deg,
-      #7c2d12 120deg 180deg,
-      #4338ca 180deg 240deg,
-      #0369a1 240deg 300deg,
-      #92400e 300deg 360deg
-    );
-    transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.22, 1);
-    position: relative;
-  }
-
-  .wheel-center-cap {
-    position: absolute;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #ffd966, #f5b82e);
-    border: 3px solid #0b1020;
-    z-index: 10;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
-  }
-
-  .spin-cta-btn {
-    width: 100%;
-    max-width: 320px;
-    border: none;
-    border-radius: 15px;
-    padding: 13px 20px;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: #191102;
-    background: linear-gradient(135deg, #ffe07d 0%, #f5b82e 60%, #d9930e 100%);
-    box-shadow: 0 10px 24px rgba(245, 184, 46, 0.35);
-    cursor: pointer;
-    animation: spinPulse 2.1s infinite ease-in-out;
-    transition: transform 0.15s ease, opacity 0.2s ease;
-  }
-
-  .spin-cta-btn:active {
-    transform: scale(0.97);
-  }
-
-  .spin-cta-btn:disabled {
-    animation: none;
-    opacity: 0.65;
-    cursor: not-allowed;
-  }
-
-  @keyframes spinPulse {
-    0%, 100% { box-shadow: 0 10px 24px rgba(245, 184, 46, 0.35); }
-    50% { box-shadow: 0 10px 32px rgba(255, 217, 102, 0.65); }
-  }
-
-  .spin-status-note {
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    min-height: 20px;
-  }
-
-  /* Referral Tab */
-  .ref-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 18px 16px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .ref-headline {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--gold-bright);
-    margin-bottom: 14px;
-  }
-
-  .ref-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .ref-stat-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 12px;
-    text-align: center;
-  }
-
-  .ref-stat-num {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--emerald-accent);
-  }
-
-  .ref-stat-lbl {
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-top: 2px;
-  }
-
-  .ref-link-label {
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    margin-bottom: 7px;
-    display: block;
-  }
-
-  .ref-link-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(6, 9, 19, 0.75);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 6px 6px 6px 12px;
-  }
-
-  .ref-link-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', monospace;
-    font-size: 12.5px;
-    outline: none;
-    min-width: 0;
-  }
-
-  .copy-btn {
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
-    color: #191102;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .copy-btn:active {
-    transform: scale(0.96);
-  }
-
-  /* Withdraw Tab */
-  .withdraw-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 18px 16px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .method-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-    margin-bottom: 14px;
-  }
-
-  .method-btn {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 10px 8px;
-    color: var(--text-secondary);
-    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.16s ease;
-  }
-
-  .method-btn.active {
-    background: rgba(245, 184, 46, 0.16);
-    border-color: var(--gold-main);
-    color: var(--gold-bright);
-    box-shadow: 0 4px 14px rgba(245, 184, 46, 0.18);
-  }
-
-  .form-group {
-    margin-bottom: 12px;
-  }
-
-  .form-label {
-    display: block;
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    margin-bottom: 5px;
-  }
-
-  .form-input {
-    width: 100%;
-    background: rgba(6, 9, 19, 0.75);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    color: var(--text-primary);
-    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-  }
-
-  .form-input:focus {
-    border-color: var(--gold-main);
-  }
-
-  .countdown-banner {
-    background: rgba(34, 211, 238, 0.08);
-    border: 1px solid rgba(34, 211, 238, 0.24);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: #bae6fd;
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .withdraw-submit-btn {
-    width: 100%;
-    border: none;
-    border-radius: var(--radius-md);
-    padding: 13px 16px;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .withdraw-submit-btn.locked {
-    background: rgba(148, 163, 184, 0.14);
-    color: var(--text-muted);
-    border: 1px solid var(--border-subtle);
-    cursor: not-allowed;
-  }
-
-  .withdraw-submit-btn.golden {
-    background: linear-gradient(135deg, #ffe27a 0%, #f5b82e 55%, #c98609 100%);
-    color: #191102;
-    box-shadow: 0 10px 24px rgba(245, 184, 46, 0.42);
-    animation: spinPulse 2s infinite ease-in-out;
-  }
-
-  .withdraw-submit-btn.golden:active {
-    transform: scale(0.98);
-  }
-
-  .history-list {
-    margin-top: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .history-item {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 12.5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Animated Floating Telegram Support Icon */
-  .tg-fab {
-    position: fixed;
-    right: 16px;
-    bottom: 84px;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #38bdf8, #0284c7);
-    color: #ffffff;
-    border: 2px solid rgba(255, 255, 255, 0.28);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.45);
-    cursor: pointer;
-    z-index: 45;
-    text-decoration: none;
-    animation: tgFloat 2.4s ease-in-out infinite;
-  }
-
-  .tg-fab:active {
-    transform: scale(0.92);
-  }
-
-  @keyframes tgFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-
-  /* Bottom Navigation */
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(10, 15, 29, 0.94);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border-subtle);
-    z-index: 50;
-  }
-
-  .bottom-nav-inner {
-    max-width: 520px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 7px 8px 9px;
-    gap: 4px;
-  }
-
-  .nav-btn {
-    background: transparent;
-    border: none;
-    border-radius: 12px;
-    padding: 7px 4px;
-    color: var(--text-secondary);
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    transition: all 0.16s ease;
-  }
-
-  .nav-btn.active {
-    color: var(--gold-bright);
-    background: rgba(245, 184, 46, 0.12);
-  }
-
-  /* Toast */
-  .toast-msg {
-    position: fixed;
-    left: 50%;
-    top: 22px;
-    transform: translateX(-50%) translateY(-20px);
-    background: #0f172a;
-    color: #f8fafc;
-    border: 1px solid rgba(245, 184, 46, 0.45);
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 120;
-    transition: all 0.22s ease;
-    white-space: nowrap;
-  }
-
-  .toast-msg.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* Admin Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 17, 0.82);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    z-index: 100;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 490px;
-    max-height: 88vh;
-    overflow-y: auto;
-    background: #0e1528;
-    border: 1px solid rgba(245, 184, 46, 0.35);
-    border-radius: var(--radius-lg);
-    padding: 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-  }
-
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .modal-header h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--gold-bright);
-  }
-
-  .close-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  .admin-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .admin-task-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 10px;
-    margin-bottom: 9px;
-  }
-
-  .admin-save-btn {
-    width: 100%;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 11px;
-    background: linear-gradient(135deg, var(--emerald-accent), #059669);
-    color: #ffffff;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-
-  .admin-sub-btn {
-    border: 1px solid var(--border-subtle);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: 'Hind Siliguri', sans-serif;
-  }
-
-  .device-log-box {
-    background: rgba(6, 9, 19, 0.8);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 9px;
-    max-height: 120px;
-    overflow-y: auto;
-    font-family: 'Plus Jakarta Sans', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    margin-top: 6px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CoinForge BD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+Bengali:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090c14;
+      --card: #0d121f;
+      --card-2: #111827;
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --emerald: #10b981;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172038 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    /* Animated buttons with hover/active feedback */
+    .anim-btn {
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, opacity 0.2s ease;
+    }
+
+    .anim-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+    }
+
+    .anim-btn:not(:disabled):active {
+      transform: scale(0.95);
+    }
+
+    .anim-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #090c14;
+      font-weight: 800;
+      border-radius: 13px;
+      padding: 11px 16px;
+      font-size: 13px;
+      animation: softPulse 2.4s infinite ease-in-out;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.36); }
+      50% { box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.22); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -60%; }
+      55%, 100% { left: 140%; }
+    }
+
+    .btn-dark {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-muted-inactive {
+      background: #141c2e;
+      color: #64748b;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: dotBlink 1.6s infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .play-icon-pulse {
+      animation: iconBounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Animated Telegram live chat support badge */
+    .tg-float-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 50;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      animation: tgFloatPulse 2.4s infinite ease-in-out;
+      transition: transform 0.18s ease;
+    }
+
+    .tg-float-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .tg-float-btn:active {
+      transform: scale(0.93);
+    }
+
+    @keyframes tgFloatPulse {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), 0 8px 22px rgba(14, 165, 233, 0.4);
+      }
+      50% {
+        transform: translateY(-4px);
+        box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 12px 26px rgba(14, 165, 233, 0.55);
+      }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Circular Spin Wheel (Text-free segments) */
+    .pointer-arrow {
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold-2);
+      margin-bottom: -14px;
+      z-index: 6;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .wheel-stage {
+      width: 260px;
+      height: 260px;
+      max-width: 72vw;
+      max-height: 72vw;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.28), 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background: conic-gradient(
+        #1e293b 0deg 60deg,
+        #d97706 60deg 120deg,
+        #0f172a 120deg 180deg,
+        #b45309 180deg 240deg,
+        #1e293b 240deg 300deg,
+        #f59e0b 300deg 360deg
+      );
+      transition: transform 4.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .wheel-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #090c14;
+      border: 3px solid var(--gold-2);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold-2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      z-index: 4;
+    }
+
+    .slice-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .method-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .method-btn:active {
+      transform: scale(0.95);
+    }
+
+    .method-btn.active {
+      border-color: var(--gold-2);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-2);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-2);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: #141c2e;
+      color: var(--text);
+      border: 1px solid var(--gold-2);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      transition: transform 0.28s ease;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
+  <div class="toast" id="toast"></div>
 
-<div class="toast-msg" id="toastMsg"></div>
+  <!-- Animated Telegram Live Chat Support Icon on Main Display -->
+  <button
+    type="button"
+    class="tg-float-btn"
+    id="telegramSupportBtn"
+    aria-label="Telegram Live Chat Support"
+    title="টেলিগ্রাম লাইভ সাপোর্ট"
+  >
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.39.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+    </svg>
+  </button>
 
-<div class="app-shell">
-  <!-- Header -->
-  <header class="top-header">
-    <div class="brand-trigger" id="logoTrigger" title="ওনার কন্ট্রোল প্যানেল">
-      <div class="brand-logo">CF</div>
-      <div class="brand-title-wrap">
-        <h1>CoinForge BD <span class="brand-badge">PRO</span></h1>
-        <div class="brand-subtitle">মাইক্রো-টাস্ক ও রিওয়ার্ড হাব</div>
-      </div>
-    </div>
-    <div class="header-right">
-      <div class="online-pill">
-        <span class="online-dot"></span>
-        <span id="onlineCounterText">1,482 Online</span>
-      </div>
-      <div class="device-tag" id="deviceIdBadge">CF-DEV-000000</div>
-    </div>
-  </header>
-
-  <!-- Balance Summary -->
-  <section class="balance-card">
-    <div class="balance-top">
-      <span class="balance-label">মোট কয়েন ব্যালেন্স</span>
-      <span class="lock-pill">১ ডিভাইস = ১ অ্যাকাউন্ট</span>
-    </div>
-    <div class="balance-main">
-      <div class="coin-icon-lg">৳</div>
-      <div>
-        <div class="balance-number" id="coinBalanceDisplay">0</div>
-        <div class="balance-sub" id="coinApproxValue">উইথড্র যোগ্যতা: ০ / ১০,০০০ কয়েন</div>
-      </div>
-    </div>
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span>উইথড্র লক্ষ্যমাত্রা (১০,০০০ কয়েন)</span>
-        <span id="withdrawProgressPercent">0%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="withdrawProgressFill"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 1: TASKS -->
-  <section class="tab-panel active" id="tab-tasks">
-    <div class="section-heading">
-      <h2>বিজ্ঞাপন ও টাস্কসমূহ</h2>
-      <span class="section-pill">৩০ সেকেন্ড টাইমার</span>
-    </div>
-    <div class="task-list" id="taskListContainer"></div>
-  </section>
-
-  <!-- TAB 2: SPIN -->
-  <section class="tab-panel" id="tab-spin">
-    <div class="section-heading">
-      <h2>লাকি স্পিন হুইল</h2>
-      <span class="section-pill">৩০ সে. স্পন্সর অ্যাড</span>
-    </div>
-    <div class="spin-box">
-      <div class="wheel-stage">
-        <div class="wheel-pointer"></div>
-        <div class="spin-wheel" id="spinWheel"></div>
-        <div class="wheel-center-cap"></div>
-      </div>
-      <button class="spin-cta-btn" id="spinActionBtn" onclick="startLuckySpin()">স্পিন</button>
-      <div class="spin-status-note" id="spinStatusNote">স্পিন বাটনে ক্লিক করে ৩০ সেকেন্ডের স্পন্সর ভিজিট সম্পন্ন করুন।</div>
-    </div>
-  </section>
-
-  <!-- TAB 3: REFER -->
-  <section class="tab-panel" id="tab-refer">
-    <div class="section-heading">
-      <h2>রেফারেল সিস্টেম</h2>
-      <span class="section-pill" id="refBonusPill">+১,০০০ কয়েন</span>
-    </div>
-    <div class="ref-card">
-      <div class="ref-headline" id="refHeadingText">রেফারেল বোনাস ১০০০ কয়েন</div>
-      <div class="ref-stats-grid">
-        <div class="ref-stat-box">
-          <div class="ref-stat-num" id="refCountDisplay">0</div>
-          <div class="ref-stat-lbl">মোট সফল রেফার</div>
+  <div class="max-w-[480px] mx-auto p-3.5">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-2 bg-[#0d121f]/90 border border-white/10 rounded-2xl px-3.5 py-3 mb-3.5 backdrop-blur-md">
+      <div class="flex items-center gap-2.5 select-none cursor-pointer" id="brandTrigger">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#fbbf24] grid place-items-center text-[#090c14] font-black shrink-0 shadow-lg shadow-amber-500/20">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+          </svg>
         </div>
-        <div class="ref-stat-box">
-          <div class="ref-stat-num" id="refEarnedDisplay">0</div>
-          <div class="ref-stat-lbl">রেফার থেকে আয় (কয়েন)</div>
-        </div>
-      </div>
-      <label class="ref-link-label" for="referralLinkInput">আপনার নিজস্ব রেফারেল লিংক</label>
-      <div class="ref-link-row">
-        <input type="text" class="ref-link-input" id="referralLinkInput" readonly />
-        <button class="copy-btn" onclick="copyReferralLink()">কপি করুন</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: WITHDRAW -->
-  <section class="tab-panel" id="tab-withdraw">
-    <div class="section-heading">
-      <h2>উইথড্র রিকোয়েস্ট</h2>
-      <span class="section-pill">মিনিমাম ১০,০০০</span>
-    </div>
-    <div class="withdraw-card">
-      <div class="method-row">
-        <button type="button" class="method-btn active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">bKash</button>
-        <button type="button" class="method-btn" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">Nagad</button>
-        <button type="button" class="method-btn" data-method="USDT" onclick="selectWithdrawMethod('USDT')">USDT</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="holderNameInput">অ্যাকাউন্ট হোল্ডারের নাম</label>
-        <input type="text" class="form-input" id="holderNameInput" placeholder="আপনার পূর্ণ নাম লিখুন" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="walletNumberInput" id="walletLabel">ওয়ালেট নম্বর</label>
-        <input type="text" class="form-input" id="walletNumberInput" placeholder="01XXXXXXXXX" />
-      </div>
-
-      <div class="countdown-banner">
-        <span>পেমেন্ট সাইকেল কাউন্টডাউন:</span>
-        <strong id="withdrawCountdownText">৯০ দিন বাকি</strong>
-      </div>
-
-      <button type="button" class="withdraw-submit-btn locked" id="withdrawSubmitBtn" onclick="submitWithdrawRequest()">
-        উইথড্র পাঠান (১০,০০০ কয়েন)
-      </button>
-
-      <div class="history-list" id="withdrawHistoryList"></div>
-    </div>
-  </section>
-</div>
-
-<!-- Animated Floating Telegram Support Button -->
-<a href="https://t.me/CoinForgeBDSupport" target="_blank" rel="noopener noreferrer" class="tg-fab" id="telegramSupportFab" title="টেলিগ্রাম লাইভ সাপোর্ট">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M21.944 4.507a1.5 1.5 0 0 0-1.61-.242L3.11 11.123a1.5 1.5 0 0 0 .12 2.828l3.947 1.27 1.515 4.855a1.5 1.5 0 0 0 2.576.54l2.192-2.29 4.212 3.105a1.5 1.5 0 0 0 2.374-.912l2.94-14.234a1.5 1.5 0 0 0-.442-1.778ZM9.61 14.54l8.362-6.847-6.587 8.158-.252 3.168-1.523-4.479Z"/>
-  </svg>
-</a>
-
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
-  <div class="bottom-nav-inner">
-    <button type="button" class="nav-btn active" data-tab="tasks" onclick="switchTab('tasks')">
-      <span>টাস্ক</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="spin" onclick="switchTab('spin')">
-      <span>স্পিন</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="refer" onclick="switchTab('refer')">
-      <span>রেফার</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="withdraw" onclick="switchTab('withdraw')">
-      <span>উইথড্র</span>
-    </button>
-  </div>
-</nav>
-
-<!-- Admin PIN Modal -->
-<div class="modal-backdrop" id="adminPinModal">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3>ওনার প্যানেল পিন ভেরিফিকেশন</h3>
-      <button type="button" class="close-btn" onclick="closePinModal()">বন্ধ</button>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="adminPinInput">সিক্রেট পিন লিখুন</label>
-      <input type="password" class="form-input" id="adminPinInput" placeholder="PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
-    </div>
-    <button type="button" class="admin-save-btn" onclick="verifyAdminPin()">প্রবেশ করুন</button>
-  </div>
-</div>
-
-<!-- Admin Control Panel Modal -->
-<div class="modal-backdrop" id="adminPanelModal">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3>CoinForge BD - ওনার কন্ট্রোল প্যানেল</h3>
-      <button type="button" class="close-btn" onclick="closeAdminPanel()">বন্ধ</button>
-    </div>
-
-    <div class="admin-grid-2">
-      <div class="form-group">
-        <label class="form-label" for="admOnlineCount">অনলাইন কাউন্টার</label>
-        <input type="number" class="form-input" id="admOnlineCount" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="admRefBonus">প্রতি রেফার বোনাস (কয়েন)</label>
-        <input type="number" class="form-input" id="admRefBonus" />
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="admRefHeading">রেফার ট্যাব হেডিং টেক্সট</label>
-      <input type="text" class="form-input" id="admRefHeading" />
-    </div>
-
-    <div class="admin-grid-2">
-      <div class="form-group">
-        <label class="form-label" for="admCountdownDays">কাউন্টডাউন দিন</label>
-        <input type="number" class="form-input" id="admCountdownDays" min="1" max="3650" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="admWithdrawBtnText">উইথড্র বাটন টেক্সট</label>
-        <input type="text" class="form-input" id="admWithdrawBtnText" />
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="admTelegramUser">টেলিগ্রাম সাপোর্ট ইউজারনেম (@ ছাড়া বা সহ)</label>
-      <input type="text" class="form-input" id="admTelegramUser" placeholder="CoinForgeBDSupport" />
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="admSpinSponsorUrl">স্পিন স্পন্সর অ্যাড URL</label>
-      <input type="text" class="form-input" id="admSpinSponsorUrl" />
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="admFirebaseUrl">Firebase Realtime Database URL (ঐচ্ছিক)</label>
-      <input type="text" class="form-input" id="admFirebaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-    </div>
-
-    <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <button type="button" class="admin-sub-btn" onclick="testFirebaseConnection()">Firebase টেস্ট</button>
-      <button type="button" class="admin-sub-btn" onclick="grantTestCoins(10000)">+১০,০০০ টেস্ট কয়েন</button>
-    </div>
-
-    <div class="form-label">৫টি বিজ্ঞাপন টাস্ক সেটিংস</div>
-    <div id="adminTasksEditor"></div>
-
-    <div class="form-label">ভিজিট করা ডিভাইস লগ (<span id="admDeviceLogCount">0</span>)</div>
-    <div class="device-log-box" id="admDeviceLogBox"></div>
-
-    <button type="button" class="admin-save-btn" onclick="saveAdminSettings()">সব সেটিংস সংরক্ষণ করুন</button>
-  </div>
-</div>
-
-<script>
-(function() {
-  const ADMIN_PIN = "admin2026";
-  const MIN_WITHDRAW_COINS = 10000;
-  const TASK_DURATION_SEC = 30;
-  const TASK_COOLDOWN_MS = 12 * 60 * 60 * 1000;
-  const SPIN_DURATION_SEC = 30;
-  const SPIN_SEGMENTS = [100, 500, 200, 1000, 300, 2000];
-  const DEFAULT_FIREBASE_URL = "";
-
-  const STORAGE_KEYS = {
-    DEVICE_ID: "cf_bd_device_id_v1",
-    REF_CODE: "cf_bd_short_ref_code_v1",
-    STATE: "cf_bd_account_state_v1",
-    CONFIG: "cf_bd_owner_config_v1",
-    REFERRED_BY_APPLIED: "cf_bd_ref_applied_v1",
-    DEVICE_LOGS: "cf_bd_device_logs_v1"
-  };
-
-  function randomShortCode(len = 6) {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let out = "";
-    for (let i = 0; i < len; i++) {
-      out += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return out;
-  }
-
-  function getOrCreateDeviceId() {
-    let devId = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
-    if (!devId) {
-      devId = "CF-DEV-" + randomShortCode(6);
-      localStorage.setItem(STORAGE_KEYS.DEVICE_ID, devId);
-    }
-    return devId;
-  }
-
-  function getOrCreateShortRefCode(devId) {
-    let code = localStorage.getItem(STORAGE_KEYS.REF_CODE);
-    if (!code) {
-      code = randomShortCode(6);
-      localStorage.setItem(STORAGE_KEYS.REF_CODE, code);
-    }
-    return code;
-  }
-
-  const DEVICE_ID = getOrCreateDeviceId();
-  const SHORT_REF_CODE = getOrCreateShortRefCode(DEVICE_ID);
-
-  const defaultConfig = {
-    onlineCount: 1482,
-    referralBonus: 1000,
-    referralHeading: "রেফারেল বোনাস ১০০০ কয়েন",
-    countdownDays: 90,
-    withdrawBtnText: "উইথড্র পাঠান (১০,০০০ কয়েন)",
-    telegramUsername: "CoinForgeBDSupport",
-    spinSponsorUrl: "https://example.com/sponsor-spin",
-    firebaseUrl: DEFAULT_FIREBASE_URL,
-    tasks: [
-      { id: 1, title: "স্পন্সর বিজ্ঞাপন ভিজিট #১", reward: 250, url: "https://example.com/ad-1" },
-      { id: 2, title: "স্পন্সর বিজ্ঞাপন ভিজিট #২", reward: 300, url: "https://example.com/ad-2" },
-      { id: 3, title: "স্পন্সর বিজ্ঞাপন ভিজিট #৩", reward: 350, url: "https://example.com/ad-3" },
-      { id: 4, title: "স্পন্সর বিজ্ঞাপন ভিজিট #৪", reward: 400, url: "https://example.com/ad-4" },
-      { id: 5, title: "স্পন্সর বিজ্ঞাপন ভিজিট #৫", reward: 500, url: "https://example.com/ad-5" }
-    ]
-  };
-
-  function loadConfig() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
-      if (!raw) return JSON.parse(JSON.stringify(defaultConfig));
-      const parsed = JSON.parse(raw);
-      return {
-        ...defaultConfig,
-        ...parsed,
-        tasks: Array.isArray(parsed.tasks) && parsed.tasks.length === 5 ? parsed.tasks : defaultConfig.tasks
-      };
-    } catch (e) {
-      return JSON.parse(JSON.stringify(defaultConfig));
-    }
-  }
-
-  function loadState(cfg) {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.STATE);
-      if (!raw) {
-        return {
-          balance: 0,
-          referralCount: 0,
-          referralEarned: 0,
-          cooldowns: {},
-          withdrawMethod: "bKash",
-          holderName: "",
-          walletNumber: "",
-          countdownStart: Date.now(),
-          countdownTotalDays: cfg.countdownDays || 90,
-          withdrawals: [],
-          wheelRotation: 0
-        };
-      }
-      const parsed = JSON.parse(raw);
-      return {
-        balance: Number(parsed.balance) || 0,
-        referralCount: Number(parsed.referralCount) || 0,
-        referralEarned: Number(parsed.referralEarned) || 0,
-        cooldowns: parsed.cooldowns || {},
-        withdrawMethod: parsed.withdrawMethod || "bKash",
-        holderName: parsed.holderName || "",
-        walletNumber: parsed.walletNumber || "",
-        countdownStart: parsed.countdownStart || Date.now(),
-        countdownTotalDays: Number(parsed.countdownTotalDays) || cfg.countdownDays || 90,
-        withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : [],
-        wheelRotation: Number(parsed.wheelRotation) || 0
-      };
-    } catch (e) {
-      return {
-        balance: 0,
-        referralCount: 0,
-        referralEarned: 0,
-        cooldowns: {},
-        withdrawMethod: "bKash",
-        holderName: "",
-        walletNumber: "",
-        countdownStart: Date.now(),
-        countdownTotalDays: cfg.countdownDays || 90,
-        withdrawals: [],
-        wheelRotation: 0
-      };
-    }
-  }
-
-  let config = loadConfig();
-  let state = loadState(config);
-  let activeTaskTimers = {};
-  let activeSpinInterval = null;
-  let isSpinning = false;
-  let logoClickCount = 0;
-  let logoClickTimer = null;
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(state));
-    syncDeviceToFirebase();
-  }
-
-  function saveConfig() {
-    localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
-    syncDeviceToFirebase();
-  }
-
-  function formatNum(num) {
-    return Number(num || 0).toLocaleString("en-US");
-  }
-
-  function showToast(message) {
-    const el = document.getElementById("toastMsg");
-    el.textContent = message;
-    el.classList.add("show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => {
-      el.classList.remove("show");
-    }, 2600);
-  }
-
-  function recordLocalDeviceVisit(refCodeFromUrl) {
-    let logs = [];
-    try {
-      logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOGS) || "[]");
-    } catch (e) {
-      logs = [];
-    }
-    const existingIdx = logs.findIndex(item => item.deviceId === DEVICE_ID);
-    const entry = {
-      deviceId: DEVICE_ID,
-      refCode: SHORT_REF_CODE,
-      referredBy: refCodeFromUrl || (existingIdx >= 0 ? logs[existingIdx].referredBy : null),
-      lastVisit: new Date().toISOString()
-    };
-    if (existingIdx >= 0) {
-      logs[existingIdx] = entry;
-    } else {
-      logs.unshift(entry);
-    }
-    localStorage.setItem(STORAGE_KEYS.DEVICE_LOGS, JSON.stringify(logs.slice(0, 100)));
-  }
-
-  function getFirebaseBaseUrl() {
-    const raw = (config.firebaseUrl || DEFAULT_FIREBASE_URL || "").trim();
-    return raw.replace(/\/+$/, "");
-  }
-
-  async function syncDeviceToFirebase() {
-    const base = getFirebaseBaseUrl();
-    if (!base) return;
-    try {
-      await fetch(`${base}/devices/${encodeURIComponent(DEVICE_ID)}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          deviceId: DEVICE_ID,
-          refCode: SHORT_REF_CODE,
-          balance: state.balance,
-          referralCount: state.referralCount,
-          referralEarned: state.referralEarned,
-          updatedAt: Date.now()
-        })
-      });
-    } catch (e) {
-      // Silent fallback to local storage
-    }
-  }
-
-  async function processIncomingReferral() {
-    const params = new URLSearchParams(window.location.search);
-    const incomingRef = (params.get("r") || params.get("ref") || "").trim().toUpperCase();
-    recordLocalDeviceVisit(incomingRef || null);
-
-    if (!incomingRef || incomingRef === SHORT_REF_CODE) return;
-    if (localStorage.getItem(STORAGE_KEYS.REFERRED_BY_APPLIED)) return;
-
-    localStorage.setItem(STORAGE_KEYS.REFERRED_BY_APPLIED, incomingRef);
-    const bonus = Math.max(0, Number(config.referralBonus) || 1000);
-
-    const base = getFirebaseBaseUrl();
-    if (!base) return;
-
-    try {
-      const res = await fetch(`${base}/refCodes/${encodeURIComponent(incomingRef)}.json`);
-      const referrerDevId = await res.json();
-      if (referrerDevId && referrerDevId !== DEVICE_ID) {
-        const claimKey = `${referrerDevId}_${DEVICE_ID}`;
-        await fetch(`${base}/referralClaims/${encodeURIComponent(claimKey)}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            referrerDeviceId: referrerDevId,
-            visitorDeviceId: DEVICE_ID,
-            bonus: bonus,
-            createdAt: Date.now()
-          })
-        });
-      }
-    } catch (e) {
-      // Offline / unconfigured fallback
-    }
-  }
-
-  async function registerMyRefCodeInFirebase() {
-    const base = getFirebaseBaseUrl();
-    if (!base) return;
-    try {
-      await fetch(`${base}/refCodes/${encodeURIComponent(SHORT_REF_CODE)}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(DEVICE_ID)
-      });
-    } catch (e) {}
-  }
-
-  function buildReferralLink() {
-    const originAndPath = `${window.location.origin}${window.location.pathname}`;
-    return `${originAndPath}?r=${SHORT_REF_CODE}`;
-  }
-
-  function getRemainingCountdownDays() {
-    const totalDays = Math.max(1, Number(state.countdownTotalDays || config.countdownDays || 90));
-    const elapsedDays = Math.floor((Date.now() - (state.countdownStart || Date.now())) / (24 * 60 * 60 * 1000));
-    return Math.max(0, totalDays - elapsedDays);
-  }
-
-  function renderBalanceAndHeader() {
-    document.getElementById("onlineCounterText").textContent = `${formatNum(config.onlineCount)} Online`;
-    document.getElementById("deviceIdBadge").textContent = DEVICE_ID;
-    document.getElementById("coinBalanceDisplay").textContent = formatNum(state.balance);
-
-    const pct = Math.min(100, Math.round((state.balance / MIN_WITHDRAW_COINS) * 100));
-    document.getElementById("coinApproxValue").textContent =
-      `উইথড্র যোগ্যতা: ${formatNum(Math.min(state.balance, MIN_WITHDRAW_COINS))} / ${formatNum(MIN_WITHDRAW_COINS)} কয়েন`;
-    document.getElementById("withdrawProgressPercent").textContent = `${pct}%`;
-    document.getElementById("withdrawProgressFill").style.width = `${pct}%`;
-
-    // Telegram FAB link
-    const cleanTg = String(config.telegramUsername || "CoinForgeBDSupport").replace(/^@/, "").trim() || "CoinForgeBDSupport";
-    document.getElementById("telegramSupportFab").href = `https://t.me/${encodeURIComponent(cleanTg)}`;
-
-    // Refer tab
-    const bonus = Number(config.referralBonus) || 1000;
-    document.getElementById("refBonusPill").textContent = `+${formatNum(bonus)} কয়েন`;
-    document.getElementById("refHeadingText").textContent = config.referralHeading || "রেফারেল বোনাস ১০০০ কয়েন";
-    document.getElementById("refCountDisplay").textContent = formatNum(state.referralCount);
-    document.getElementById("refEarnedDisplay").textContent = formatNum(state.referralEarned);
-    document.getElementById("referralLinkInput").value = buildReferralLink();
-
-    // Withdraw tab
-    document.getElementById("withdrawCountdownText").textContent = `${formatNum(getRemainingCountdownDays())} দিন বাকি`;
-    const wBtn = document.getElementById("withdrawSubmitBtn");
-    wBtn.textContent = config.withdrawBtnText || "উইথড্র পাঠান (১০,০০০ কয়েন)";
-    if (state.balance >= MIN_WITHDRAW_COINS) {
-      wBtn.classList.remove("locked");
-      wBtn.classList.add("golden");
-      wBtn.disabled = false;
-    } else {
-      wBtn.classList.remove("golden");
-      wBtn.classList.add("locked");
-      wBtn.disabled = true;
-    }
-  }
-
-  function renderTasks() {
-    const container = document.getElementById("taskListContainer");
-    container.innerHTML = "";
-    const now = Date.now();
-
-    config.tasks.forEach(task => {
-      const cdUntil = Number(state.cooldowns[task.id] || 0);
-      const isRunning = Boolean(activeTaskTimers[task.id]);
-      const isCooldown = !isRunning && cdUntil > now;
-
-      let btnClass = "task-btn ready";
-      let btnText = "শুরু করুন";
-      let btnDisabled = false;
-
-      if (isRunning) {
-        btnClass = "task-btn running";
-        btnText = `${activeTaskTimers[task.id].remaining}s`;
-        btnDisabled = true;
-      } else if (isCooldown) {
-        btnClass = "task-btn cooldown";
-        const remMs = cdUntil - now;
-        const hrs = Math.floor(remMs / (60 * 60 * 1000));
-        const mins = Math.floor((remMs % (60 * 60 * 1000)) / (60 * 1000));
-        btnText = `${hrs}ঘ ${mins}মি`;
-        btnDisabled = true;
-      }
-
-      const card = document.createElement("div");
-      card.className = "task-card";
-      card.innerHTML = `
-        <div class="task-left">
-          <div class="play-badge">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
-            </svg>
+        <div>
+          <div class="text-base font-extrabold leading-tight">CoinForge BD</div>
+          <div class="inline-flex items-center gap-1.5 text-xs text-[#10b981] mt-0.5 font-bold">
+            <span class="dot-live"></span>
+            <span id="onlineText">1,482 Online</span>
           </div>
-          <div class="task-info">
-            <div class="task-title">${escapeHtml(task.title)}</div>
-            <div class="task-meta">
-              <span class="reward-tag">+${formatNum(task.reward)} কয়েন</span>
-              <span>•</span>
-              <span>৩০ সেকেন্ড</span>
+        </div>
+      </div>
+
+      <div class="text-right bg-[#111827] border border-amber-400/30 px-2.5 py-1.5 rounded-xl shrink-0">
+        <div class="text-xs font-extrabold text-[#fbbf24]" id="leagueName">Bronze লিগ</div>
+        <div class="text-[10px] text-[#94a3b8]" id="leagueLevel">Level 1 / 5</div>
+        <div class="text-[9px] text-[#10b981] font-bold tracking-wide mt-0.5" id="headerDeviceBadge">ID: CF-DEV-000000</div>
+      </div>
+    </header>
+
+    <!-- Main Coin Balance Card -->
+    <section class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-amber-400/25 rounded-2xl p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#fbbf24] to-[#f59e0b] border-2 border-amber-200/70 grid place-items-center text-[#090c14] font-black text-lg shadow-md shadow-amber-500/25 shrink-0">
+            ৳
+          </div>
+          <div>
+            <div class="text-2xl font-black text-[#fbbf24] leading-none">
+              <span id="coinBalance">2,500</span> <span class="text-base font-extrabold">কয়েন</span>
+            </div>
+            <div class="text-[11px] text-[#10b981] font-bold mt-1">
+              আনুমানিক মূল্য: ৳<span id="bdtBalance">25.00</span>
             </div>
           </div>
         </div>
-        <button type="button" class="${btnClass}" ${btnDisabled ? "disabled" : ""} onclick="startAdTask(${task.id})">${btnText}</button>
-      `;
-      container.appendChild(card);
-    });
-  }
+        <div class="bg-[#090c14] border border-white/10 rounded-xl px-2.5 py-1.5 text-right shrink-0">
+          <div class="text-[9px] text-[#94a3b8] uppercase tracking-wider">Device Lock</div>
+          <div class="text-[11px] font-extrabold text-[#fbbf24]" id="cardDeviceId">CF-DEV-000000</div>
+        </div>
+      </div>
+      <div class="bg-white/10 h-2 rounded-full overflow-hidden">
+        <div class="h-full w-0 bg-gradient-to-r from-[#10b981] to-[#fbbf24] transition-all duration-300" id="leagueProgress"></div>
+      </div>
+    </section>
 
-  window.startAdTask = function(taskId) {
-    const task = config.tasks.find(t => t.id === taskId);
-    if (!task) return;
-    const now = Date.now();
-    if (activeTaskTimers[taskId]) return;
-    if ((state.cooldowns[taskId] || 0) > now) return;
+    <!-- Page 1: Tasks -->
+    <section class="page active" id="page-tasks">
+      <div class="text-base font-extrabold mb-3">বিজ্ঞাপন ও টাস্কসমূহ</div>
+      <div class="flex flex-col gap-2.5" id="taskList"></div>
+    </section>
 
-    if (task.url) {
-      window.open(task.url, "_blank", "noopener,noreferrer");
-    }
+    <!-- Page 2: Lucky Spin -->
+    <section class="page" id="page-spin">
+      <div class="bg-[#0d121f] border border-white/10 rounded-2xl px-4 py-6 flex flex-col items-center gap-5">
+        <div class="pointer-arrow"></div>
+        <div class="wheel-stage">
+          <div class="wheel" id="wheel">
+            <div class="wheel-hub">SPIN</div>
+          </div>
+        </div>
+        <button type="button" class="anim-btn btn-gold w-full text-base tracking-wide py-3.5" id="spinBtn">স্পিন</button>
+      </div>
+    </section>
 
-    let remaining = TASK_DURATION_SEC;
-    activeTaskTimers[taskId] = { remaining };
-    renderTasks();
-    showToast(`"${task.title}" শুরু হয়েছে—৩০ সেকেন্ড অপেক্ষা করুন।`);
+    <!-- Page 3: Refer -->
+    <section class="page" id="page-refer">
+      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div class="text-base font-extrabold text-[#fbbf24] leading-snug" id="referBannerHeading">
+            রেফারেল বোনাস ১০০০ কয়েন
+          </div>
+          <span class="bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0" id="referBadgeText">
+            +1,000
+          </span>
+        </div>
 
-    const intervalId = setInterval(() => {
-      remaining -= 1;
-      if (remaining > 0) {
-        activeTaskTimers[taskId].remaining = remaining;
-        renderTasks();
-      } else {
-        clearInterval(intervalId);
-        delete activeTaskTimers[taskId];
-        state.balance += Number(task.reward) || 0;
-        state.cooldowns[taskId] = Date.now() + TASK_COOLDOWN_MS;
-        saveState();
-        renderBalanceAndHeader();
-        renderTasks();
-        showToast(`অভিনন্দন! +${formatNum(task.reward)} কয়েন যোগ হয়েছে।`);
+        <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+          <div class="bg-[#111827] border border-white/10 rounded-xl p-3 text-center">
+            <div class="text-xl font-black text-[#fbbf24]" id="totalRefersCount">0</div>
+            <div class="text-[11px] text-[#94a3b8] mt-0.5">মোট সফল রেফার</div>
+          </div>
+          <div class="bg-[#111827] border border-white/10 rounded-xl p-3 text-center">
+            <div class="text-xl font-black text-[#10b981]" id="totalReferCoins">0</div>
+            <div class="text-[11px] text-[#94a3b8] mt-0.5">রেফার থেকে আয় (কয়েন)</div>
+          </div>
+        </div>
+
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">আপনার নিজস্ব রেফারেল লিংক</label>
+        <div class="flex items-center gap-2 bg-[#111827] border border-white/10 rounded-xl p-2">
+          <input
+            type="text"
+            id="referralLinkInput"
+            readonly
+            class="w-full bg-transparent text-xs text-white font-semibold outline-none px-1"
+            value="https://coinforge.bd/?r=A7K9M2"
+          />
+          <button type="button" class="anim-btn btn-gold shrink-0 px-3.5 py-2 text-xs" id="copyReferBtn">
+            কপি করুন
+          </button>
+        </div>
+
+        <div id="referredByBanner" class="hidden mt-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-[#10b981] font-bold"></div>
+      </div>
+    </section>
+
+    <!-- Page 4: Withdraw -->
+    <section class="page" id="page-withdraw">
+      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
+        <div class="flex justify-between items-center mb-3">
+          <div class="font-extrabold text-sm">উইথড্র কাউন্টডাউন</div>
+          <div class="bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 px-2.5 py-1 rounded-full text-xs font-extrabold" id="lockStatusBadge">
+            লকড
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 bg-[#111827] p-3.5 rounded-xl text-center">
+          <div>
+            <div class="text-2xl font-black text-[#fbbf24] tabular-nums" id="daysLeft">90</div>
+            <div class="text-xs text-[#94a3b8] mt-0.5">বাকি দিন</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-[#fbbf24] tabular-nums" id="hmsLeft">23:59:59</div>
+            <div class="text-xs text-[#94a3b8] mt-0.5">ঘণ্টা : মিনিট : সেকেন্ড</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
+        <div class="flex items-center justify-between gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2.5 mb-3 text-xs text-[#10b981] font-bold">
+          <span>🔒 Device ID: <strong id="deviceIdText">CF-DEV-000000</strong></span>
+          <span>1 Device = 1 Account</span>
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">পেমেন্ট মেথড নির্বাচন করুন</label>
+          <div class="grid grid-cols-3 gap-2" id="payMethodGrid">
+            <button type="button" class="method-btn active" data-method="bKash">bKash</button>
+            <button type="button" class="method-btn" data-method="Nagad">Nagad</button>
+            <button type="button" class="method-btn" data-method="USDT">USDT</button>
+          </div>
+          <input type="hidden" id="payMethod" value="bKash" />
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">আপনার নাম (অ্যাকাউন্ট হোল্ডার)</label>
+          <input
+            type="text"
+            id="payName"
+            placeholder="সম্পূর্ণ নাম লিখুন"
+            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">অ্যাকাউন্ট / ওয়ালেট নম্বর</label>
+          <input
+            type="text"
+            id="payAccount"
+            placeholder="01XXXXXXXXX"
+            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div class="mb-3.5">
+          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">কয়েনের পরিমাণ (সর্বনিম্ন ১০,০০০ কয়েন)</label>
+          <input
+            type="number"
+            id="payCoins"
+            value=""
+            min="10000"
+            placeholder="সর্বনিম্ন 10,000"
+            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <button type="button" class="anim-btn btn-muted-inactive w-full" id="submitWithdrawBtn" disabled>
+          পেমেন্ট রিকোয়েস্ট পাঠান
+        </button>
+
+        <div class="hidden mt-3 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-white leading-relaxed" id="requestStatusBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation (4 Tabs) -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-[#090c14]/95 border-t border-white/10 backdrop-blur-md z-40">
+    <div class="max-w-[480px] mx-auto grid grid-cols-4 px-2 py-2 gap-1">
+      <button type="button" class="nav-btn active" data-page="tasks">টাস্ক</button>
+      <button type="button" class="nav-btn" data-page="spin">স্পিন</button>
+      <button type="button" class="nav-btn" data-page="refer">রেফার</button>
+      <button type="button" class="nav-btn" data-page="withdraw">উইথড্র</button>
+    </div>
+  </nav>
+
+  <!-- Secret Owner PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="w-full max-w-[420px] bg-[#0d121f] border border-amber-400/35 rounded-2xl p-4">
+      <div class="flex justify-between items-center mb-3.5">
+        <div class="font-extrabold text-base">ওনার অ্যাক্সেস</div>
+        <button type="button" class="anim-btn btn-dark px-3 py-1.5" id="closePinModal">✕</button>
+      </div>
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">পাসওয়ার্ড / পিন দিন</label>
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="admin2026"
+          class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
+        />
+      </div>
+      <button type="button" class="anim-btn btn-gold w-full py-3" id="verifyPinBtn">প্রবেশ করুন</button>
+    </div>
+  </div>
+
+  <!-- Owner Control Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="w-full max-w-[460px] max-h-[88vh] overflow-y-auto bg-[#0d121f] border border-amber-400/35 rounded-2xl p-4">
+      <div class="flex justify-between items-center mb-3.5">
+        <div class="font-extrabold text-base text-[#fbbf24]">ওনার কন্ট্রোল প্যানেল</div>
+        <button type="button" class="anim-btn btn-dark px-3 py-1.5" id="closeAdminModal">✕</button>
+      </div>
+
+      <!-- Firebase Realtime Database Setup -->
+      <div class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-amber-400/35 rounded-xl p-3 mb-3.5">
+        <div class="flex justify-between items-center gap-2 mb-1.5">
+          <div class="font-extrabold text-sm text-[#fbbf24]">Firebase ক্রস-ডিভাইস সিঙ্ক</div>
+          <span id="fbConnBadge" class="bg-white/10 text-[#94a3b8] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+            সংযুক্ত নয়
+          </span>
+        </div>
+        <p class="text-[11px] text-[#94a3b8] leading-relaxed mb-2">
+          ভিন্ন ডিভাইস থেকে রেফারেল লিংকে ভিজিট করলে রিয়েল-টাইমে কয়েন যুক্ত করতে Firebase Realtime Database URL দিন:
+        </p>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            id="adminFirebaseUrlInput"
+            placeholder="https://your-project-default-rtdb.firebaseio.com"
+            class="w-full bg-[#090c14] border border-white/10 text-white rounded-xl px-2.5 py-2 text-xs outline-none"
+          />
+          <button type="button" class="anim-btn btn-gold shrink-0 px-3 py-2 text-xs" id="testFirebaseBtn">
+            টেস্ট ও সেভ
+          </button>
+        </div>
+      </div>
+
+      <!-- Visited Devices Tracker -->
+      <div class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-emerald-500/35 rounded-xl p-3 mb-3.5">
+        <div class="flex justify-between items-center gap-2 mb-2">
+          <div class="font-extrabold text-sm text-[#10b981]">ভিজিট করা ডিভাইসসমূহ</div>
+          <div class="bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 px-2.5 py-0.5 rounded-full text-xs font-extrabold">
+            মোট: <span id="adminVisitedDevicesCount">1</span>টি ডিভাইস
+          </div>
+        </div>
+        <div class="flex justify-between items-center text-[11px] text-[#94a3b8]">
+          <span>ইউনিক ডিভাইস আইডি, রেফার কোড ও সময়</span>
+          <button type="button" class="anim-btn btn-dark px-2.5 py-1 text-[11px]" id="clearDeviceLogsBtn">লোকাল লগ রিসেট</button>
+        </div>
+        <div class="max-h-36 overflow-y-auto flex flex-col gap-1.5 mt-2" id="adminDeviceLogList"></div>
+      </div>
+
+      <!-- Withdrawal Requests Viewer -->
+      <div class="bg-[#111827] border border-white/10 rounded-xl p-3 mb-3.5">
+        <div class="flex justify-between items-center mb-2">
+          <div class="font-extrabold text-sm text-[#fbbf24]">উইথড্র রিকোয়েস্ট তালিকা</div>
+          <span class="text-[11px] text-[#94a3b8]" id="adminWithdrawCount">0টি রিকোয়েস্ট</span>
+        </div>
+        <div class="max-h-32 overflow-y-auto flex flex-col gap-1.5" id="adminWithdrawList"></div>
+      </div>
+
+      <!-- Telegram Live Chat Support Username -->
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">টেলিগ্রাম লাইভ সাপোর্ট ইউজারনেম (যেমন: coinforgesupport)</label>
+        <input
+          type="text"
+          id="adminTelegramInput"
+          placeholder="@username বা username"
+          class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none"
+        />
+      </div>
+
+      <!-- Referral Custom Heading & Bonus -->
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">রেফার কার্ডের উপরের লেখা</label>
+        <input
+          type="text"
+          id="adminReferHeadingInput"
+          placeholder="রেফারেল বোনাস ১০০০ কয়েন"
+          class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">প্রতি রেফার বোনাস (কয়েন)</label>
+        <input type="number" id="adminReferBonusInput" min="0" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">অনলাইন কাউন্টার</label>
+        <input type="text" id="adminOnlineInput" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">কাউন্টডাউন দিন (যেমন: 90)</label>
+        <input type="number" id="adminDaysInput" min="0" max="3650" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">উইথড্র বাটনের কাস্টম টেক্সট</label>
+        <input type="text" id="adminBtnTextInput" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">স্পিন বাটনের বিজ্ঞাপন / স্পন্সর লিংক</label>
+        <input type="text" id="adminSpinAdUrlInput" placeholder="https://example.com/spin-ad" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
+      </div>
+
+      <div class="font-extrabold text-sm mt-3.5 mb-2">৫টি বিজ্ঞাপন টাস্ক ও টার্গেট লিংক</div>
+      <div id="adminTasksContainer"></div>
+
+      <button type="button" class="anim-btn btn-gold w-full mt-2.5 py-3" id="saveAdminBtn">
+        সব পরিবর্তন সেভ করুন
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "coinforge_bd_open_state_v8";
+      const DEVICE_STORAGE_KEY = "cf_device_lock_v1";
+      const SHORT_CODE_STORAGE_KEY = "cf_short_ref_code_v1";
+      const DEVICE_VISITS_KEY = "cf_visited_devices_log_v1";
+      const REF_CLAIMED_KEY = "cf_ref_claimed_v1";
+      const WITHDRAW_LOGS_KEY = "cf_withdraw_requests_v1";
+      const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+      const MIN_WITHDRAW_COINS = 10000;
+      const SPIN_SEGMENTS = [100, 500, 200, 1000, 300, 2000];
+      const SHORT_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const DEFAULT_FIREBASE_URL = "";
+
+      function computeHardwareSignature() {
+        try {
+          const raw = [
+            navigator.userAgent || "",
+            navigator.language || "",
+            window.screen ? window.screen.width + "x" + window.screen.height : "0x0",
+            window.screen ? window.screen.colorDepth : 24,
+            navigator.hardwareConcurrency || 4
+          ].join("|");
+          let hash = 2166136261;
+          for (let i = 0; i < raw.length; i++) {
+            hash ^= raw.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+          }
+          return (hash >>> 0).toString(16).toUpperCase().padStart(6, "0").slice(0, 6);
+        } catch (e) {
+          return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
       }
-    }, 1000);
-  };
 
-  window.startLuckySpin = function() {
-    if (isSpinning) return;
-    isSpinning = true;
-
-    const spinBtn = document.getElementById("spinActionBtn");
-    const statusEl = document.getElementById("spinStatusNote");
-    spinBtn.disabled = true;
-
-    if (config.spinSponsorUrl) {
-      window.open(config.spinSponsorUrl, "_blank", "noopener,noreferrer");
-    }
-
-    const wonIndex = Math.floor(Math.random() * SPIN_SEGMENTS.length);
-    const wonCoins = SPIN_SEGMENTS[wonIndex];
-    const segAngle = 360 / SPIN_SEGMENTS.length;
-    const targetSegmentCenter = wonIndex * segAngle + segAngle / 2;
-    const currentMod = ((state.wheelRotation % 360) + 360) % 360;
-    const desiredMod = ((360 - targetSegmentCenter) % 360 + 360) % 360;
-    const delta = ((desiredMod - currentMod) + 360) % 360;
-    state.wheelRotation += 360 * 5 + delta;
-
-    const wheelEl = document.getElementById("spinWheel");
-    wheelEl.style.transform = `rotate(${state.wheelRotation}deg)`;
-
-    let secLeft = SPIN_DURATION_SEC;
-    statusEl.textContent = `স্পন্সর ভিজিট চলছে... ${secLeft} সেকেন্ড পর কয়েন যোগ হবে।`;
-
-    activeSpinInterval = setInterval(() => {
-      secLeft -= 1;
-      if (secLeft > 0) {
-        statusEl.textContent = `স্পন্সর ভিজিট চলছে... ${secLeft} সেকেন্ড পর কয়েন যোগ হবে।`;
-      } else {
-        clearInterval(activeSpinInterval);
-        state.balance += wonCoins;
-        saveState();
-        renderBalanceAndHeader();
-        statusEl.textContent = `দারুণ! আপনি ${formatNum(wonCoins)} কয়েন জিতেছেন এবং ব্যালেন্সে যুক্ত হয়েছে।`;
-        showToast(`লাকি স্পিন থেকে +${formatNum(wonCoins)} কয়েন যুক্ত হয়েছে!`);
-        spinBtn.disabled = false;
-        isSpinning = false;
+      function computeShortCode(seedStr) {
+        let h = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        let code = "";
+        let num = h >>> 0;
+        for (let j = 0; j < 6; j++) {
+          code += SHORT_CODE_CHARS[num % SHORT_CODE_CHARS.length];
+          num = Math.imul(num ^ (j + 13), 1664525) + 1013904223;
+          num = num >>> 0;
+        }
+        return code;
       }
-    }, 1000);
-  };
 
-  window.copyReferralLink = function() {
-    const input = document.getElementById("referralLinkInput");
-    const link = input.value;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(link).then(() => {
-        showToast("রেফারেল লিংক কপি করা হয়েছে!");
-      }).catch(() => {
-        input.select();
-        document.execCommand("copy");
-        showToast("রেফারেল লিংক কপি করা হয়েছে!");
+      function readCookie(name) {
+        try {
+          const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+          return match ? decodeURIComponent(match[1]) : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function writeCookie(name, value) {
+        try {
+          document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; max-age=315360000; SameSite=Lax";
+        } catch (e) {}
+      }
+
+      function getOrBindDeviceId() {
+        let existing = "";
+        try {
+          existing =
+            localStorage.getItem(DEVICE_STORAGE_KEY) ||
+            sessionStorage.getItem(DEVICE_STORAGE_KEY) ||
+            readCookie("cf_device_lock");
+        } catch (e) {
+          existing = readCookie("cf_device_lock");
+        }
+        if (!existing || !/^CF-DEV-[A-Z0-9]{6}$/.test(existing)) {
+          existing = "CF-DEV-" + computeHardwareSignature();
+        }
+        try {
+          localStorage.setItem(DEVICE_STORAGE_KEY, existing);
+          sessionStorage.setItem(DEVICE_STORAGE_KEY, existing);
+        } catch (e) {}
+        writeCookie("cf_device_lock", existing);
+        return existing;
+      }
+
+      function getOrBindShortCode(devId) {
+        let code = "";
+        try {
+          code =
+            localStorage.getItem(SHORT_CODE_STORAGE_KEY) ||
+            sessionStorage.getItem(SHORT_CODE_STORAGE_KEY) ||
+            readCookie("cf_short_code");
+        } catch (e) {
+          code = readCookie("cf_short_code");
+        }
+        if (!code || !/^[A-Z2-9]{6}$/.test(code)) {
+          code = computeShortCode(devId);
+        }
+        try {
+          localStorage.setItem(SHORT_CODE_STORAGE_KEY, code);
+          sessionStorage.setItem(SHORT_CODE_STORAGE_KEY, code);
+        } catch (e) {}
+        writeCookie("cf_short_code", code);
+        return code;
+      }
+
+      const BOUND_DEVICE_ID = getOrBindDeviceId();
+      const BOUND_SHORT_CODE = getOrBindShortCode(BOUND_DEVICE_ID);
+
+      const defaultState = {
+        coins: 2500,
+        onlineText: "1,482 Online",
+        countdownDays: 90,
+        countdownStartAt: Date.now(),
+        withdrawBtnText: "পেমেন্ট রিকোয়েস্ট পাঠান",
+        spinAdUrl: "https://example.com/spin-ad",
+        telegramUsername: "coinforgesupport",
+        referralHeading: "রেফারেল বোনাস ১০০০ কয়েন",
+        referralBonusCoins: 1000,
+        totalReferrals: 0,
+        referralEarnedCoins: 0,
+        referredBy: "",
+        firebaseDbUrl: DEFAULT_FIREBASE_URL,
+        boundDeviceId: BOUND_DEVICE_ID,
+        shortRefCode: BOUND_SHORT_CODE,
+        taskCooldowns: {},
+        lastWithdrawRequest: null,
+        tasks: [
+          { id: 1, title: "বিজ্ঞাপন ১ দেখুন", reward: 500, url: "https://example.com/ad1" },
+          { id: 2, title: "বিজ্ঞাপন ২ দেখুন", reward: 600, url: "https://example.com/ad2" },
+          { id: 3, title: "বিজ্ঞাপন ৩ দেখুন", reward: 700, url: "https://example.com/ad3" },
+          { id: 4, title: "বিজ্ঞাপন ৪ দেখুন", reward: 800, url: "https://example.com/ad4" },
+          { id: 5, title: "বিজ্ঞাপন ৫ দেখুন", reward: 1000, url: "https://example.com/ad5" }
+        ]
+      };
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          const parsed = JSON.parse(raw);
+          const base = cloneDefault();
+          return {
+            coins: typeof parsed.coins === "number" ? parsed.coins : base.coins,
+            onlineText: parsed.onlineText || base.onlineText,
+            countdownDays: typeof parsed.countdownDays === "number" ? parsed.countdownDays : base.countdownDays,
+            countdownStartAt: typeof parsed.countdownStartAt === "number" ? parsed.countdownStartAt : base.countdownStartAt,
+            withdrawBtnText: parsed.withdrawBtnText || base.withdrawBtnText,
+            spinAdUrl: parsed.spinAdUrl || base.spinAdUrl,
+            telegramUsername: typeof parsed.telegramUsername === "string" ? parsed.telegramUsername : base.telegramUsername,
+            referralHeading: parsed.referralHeading || base.referralHeading,
+            referralBonusCoins: typeof parsed.referralBonusCoins === "number" ? parsed.referralBonusCoins : base.referralBonusCoins,
+            totalReferrals: typeof parsed.totalReferrals === "number" ? parsed.totalReferrals : 0,
+            referralEarnedCoins: typeof parsed.referralEarnedCoins === "number" ? parsed.referralEarnedCoins : 0,
+            referredBy: parsed.referredBy || "",
+            firebaseDbUrl: typeof parsed.firebaseDbUrl === "string" ? parsed.firebaseDbUrl : base.firebaseDbUrl,
+            boundDeviceId: parsed.boundDeviceId || BOUND_DEVICE_ID,
+            shortRefCode: parsed.shortRefCode || BOUND_SHORT_CODE,
+            taskCooldowns: parsed.taskCooldowns && typeof parsed.taskCooldowns === "object" ? parsed.taskCooldowns : {},
+            lastWithdrawRequest: parsed.lastWithdrawRequest || null,
+            tasks: Array.isArray(parsed.tasks) && parsed.tasks.length === 5 ? parsed.tasks : base.tasks
+          };
+        } catch (err) {
+          return cloneDefault();
+        }
+      }
+
+      let state = loadState();
+      const activeTimers = {};
+      let currentWheelAngle = 0;
+      let isSpinning = false;
+
+      function saveState() {
+        try {
+          state.boundDeviceId = BOUND_DEVICE_ID;
+          state.shortRefCode = BOUND_SHORT_CODE;
+          const serialized = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          sessionStorage.setItem(STORAGE_KEY, serialized);
+          writeCookie("cf_device_lock", BOUND_DEVICE_ID);
+          writeCookie("cf_short_code", BOUND_SHORT_CODE);
+        } catch (err) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2800);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(text)
+            .then(function () {
+              showToast(successMsg || "কপি হয়েছে!");
+            })
+            .catch(function () {
+              fallbackExecCopy(text, successMsg);
+            });
+        } else {
+          fallbackExecCopy(text, successMsg);
+        }
+      }
+
+      function fallbackExecCopy(text, successMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg || "কপি হয়েছে!");
+        } catch (e) {
+          showToast("কপি করা সম্ভব হয়নি");
+        }
+      }
+
+      /* Telegram Live Chat Support Handler */
+      function cleanTelegramHandle(raw) {
+        return String(raw || "")
+          .trim()
+          .replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "")
+          .replace(/^@+/, "")
+          .replace(/[^a-zA-Z0-9_]/g, "");
+      }
+
+      document.getElementById("telegramSupportBtn").addEventListener("click", function () {
+        const handle = cleanTelegramHandle(state.telegramUsername);
+        if (!handle) {
+          showToast("অ্যাডমিন প্যানেল থেকে টেলিগ্রাম ইউজারনেম সেট করুন");
+          return;
+        }
+        const tgUrl = "https://t.me/" + encodeURIComponent(handle);
+        try {
+          window.open(tgUrl, "_blank", "noopener,noreferrer");
+        } catch (e) {
+          showToast("টেলিগ্রাম লিংক: " + tgUrl);
+        }
       });
-    } else {
-      input.select();
-      document.execCommand("copy");
-      showToast("রেফারেল লিংক কপি করা হয়েছে!");
-    }
-  };
 
-  window.selectWithdrawMethod = function(method) {
-    state.withdrawMethod = method;
-    document.querySelectorAll(".method-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.method === method);
-    });
-    const label = document.getElementById("walletLabel");
-    const input = document.getElementById("walletNumberInput");
-    if (method === "USDT") {
-      label.textContent = "USDT (TRC20) ওয়ালেট অ্যাড্রেস";
-      input.placeholder = "T...";
-    } else {
-      label.textContent = `${method} নম্বর`;
-      input.placeholder = "01XXXXXXXXX";
-    }
-    saveState();
-  };
-
-  function renderWithdrawHistory() {
-    const listEl = document.getElementById("withdrawHistoryList");
-    listEl.innerHTML = "";
-    if (!state.withdrawals.length) return;
-
-    state.withdrawals.slice(0, 8).forEach(item => {
-      const row = document.createElement("div");
-      row.className = "history-item";
-      row.innerHTML = `
-        <div>
-          <strong>${escapeHtml(item.method)}</strong> • ${escapeHtml(item.wallet)}<br/>
-          <span style="color:var(--text-secondary);font-size:11.5px;">${escapeHtml(item.holderName)} • ${escapeHtml(item.dateStr)}</span>
-        </div>
-        <div style="text-align:right;color:var(--gold-bright);font-weight:700;">
-          -${formatNum(item.amount)} কয়েন<br/>
-          <span style="color:var(--cyan-accent);font-size:11px;">${escapeHtml(item.status)}</span>
-        </div>
-      `;
-      listEl.appendChild(row);
-    });
-  }
-
-  window.submitWithdrawRequest = function() {
-    if (state.balance < MIN_WITHDRAW_COINS) {
-      showToast("উইথড্র করার জন্য কমপক্ষে ১০,০০০ কয়েন প্রয়োজন।");
-      return;
-    }
-    const holderInput = document.getElementById("holderNameInput");
-    const walletInput = document.getElementById("walletNumberInput");
-    const holderName = holderInput.value.trim();
-    const walletNumber = walletInput.value.trim();
-
-    if (!holderName) {
-      showToast("অ্যাকাউন্ট হোল্ডারের নাম লিখুন।");
-      holderInput.focus();
-      return;
-    }
-    if (!walletNumber) {
-      showToast("ওয়ালেট নম্বর বা অ্যাড্রেস লিখুন।");
-      walletInput.focus();
-      return;
-    }
-
-    state.balance -= MIN_WITHDRAW_COINS;
-    state.holderName = holderName;
-    state.walletNumber = walletNumber;
-
-    const now = new Date();
-    const record = {
-      id: "WD-" + randomShortCode(5),
-      method: state.withdrawMethod,
-      holderName,
-      wallet: walletNumber,
-      amount: MIN_WITHDRAW_COINS,
-      status: "প্রসেসিং",
-      dateStr: now.toLocaleDateString("bn-BD")
-    };
-    state.withdrawals.unshift(record);
-    saveState();
-    renderBalanceAndHeader();
-    renderWithdrawHistory();
-    showToast("উইথড্র রিকোয়েস্ট পাঠানো হয়েছে এবং মূল ব্যালেন্স থেকে ১০,০০০ কয়েন কাটা হয়েছে।");
-  };
-
-  window.switchTab = function(tabName) {
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-
-    const panel = document.getElementById(`tab-${tabName}`);
-    const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-    if (panel) panel.classList.add("active");
-    if (navBtn) navBtn.classList.add("active");
-  };
-
-  function openPinModal() {
-    document.getElementById("adminPinInput").value = "";
-    document.getElementById("adminPinModal").classList.add("open");
-    setTimeout(() => document.getElementById("adminPinInput").focus(), 80);
-  }
-
-  window.closePinModal = function() {
-    document.getElementById("adminPinModal").classList.remove("open");
-  };
-
-  window.verifyAdminPin = function() {
-    const val = document.getElementById("adminPinInput").value.trim();
-    if (val === ADMIN_PIN) {
-      closePinModal();
-      openAdminPanel();
-    } else {
-      showToast("ভুল পিন! আবার চেষ্টা করুন।");
-    }
-  };
-
-  function openAdminPanel() {
-    document.getElementById("admOnlineCount").value = config.onlineCount;
-    document.getElementById("admRefBonus").value = config.referralBonus;
-    document.getElementById("admRefHeading").value = config.referralHeading;
-    document.getElementById("admCountdownDays").value = config.countdownDays;
-    document.getElementById("admWithdrawBtnText").value = config.withdrawBtnText;
-    document.getElementById("admTelegramUser").value = config.telegramUsername;
-    document.getElementById("admSpinSponsorUrl").value = config.spinSponsorUrl;
-    document.getElementById("admFirebaseUrl").value = config.firebaseUrl || "";
-
-    const tasksEditor = document.getElementById("adminTasksEditor");
-    tasksEditor.innerHTML = "";
-    config.tasks.forEach((t, idx) => {
-      const box = document.createElement("div");
-      box.className = "admin-task-box";
-      box.innerHTML = `
-        <div class="admin-grid-2">
-          <div class="form-group" style="margin-bottom:6px;">
-            <label class="form-label">টাস্ক #${idx + 1} নাম</label>
-            <input type="text" class="form-input adm-task-title" data-idx="${idx}" value="${escapeAttr(t.title)}" />
-          </div>
-          <div class="form-group" style="margin-bottom:6px;">
-            <label class="form-label">রিওয়ার্ড (কয়েন)</label>
-            <input type="number" class="form-input adm-task-reward" data-idx="${idx}" value="${Number(t.reward) || 0}" />
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">টার্গেট URL</label>
-          <input type="text" class="form-input adm-task-url" data-idx="${idx}" value="${escapeAttr(t.url)}" />
-        </div>
-      `;
-      tasksEditor.appendChild(box);
-    });
-
-    let logs = [];
-    try {
-      logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOGS) || "[]");
-    } catch (e) {}
-    document.getElementById("admDeviceLogCount").textContent = logs.length;
-    const logBox = document.getElementById("admDeviceLogBox");
-    logBox.innerHTML = logs.length
-      ? logs.map(l => `<div>${escapeHtml(l.deviceId)} | ref:${escapeHtml(l.refCode || "-")} | by:${escapeHtml(l.referredBy || "direct")}</div>`).join("")
-      : "কোনো ডিভাইস লগ নেই";
-
-    document.getElementById("adminPanelModal").classList.add("open");
-  }
-
-  window.closeAdminPanel = function() {
-    document.getElementById("adminPanelModal").classList.remove("open");
-  };
-
-  window.saveAdminSettings = function() {
-    const newOnline = Number(document.getElementById("admOnlineCount").value);
-    const newRefBonus = Number(document.getElementById("admRefBonus").value);
-    const newRefHeading = document.getElementById("admRefHeading").value.trim();
-    const newDays = Math.max(1, Number(document.getElementById("admCountdownDays").value) || 90);
-    const newWithdrawText = document.getElementById("admWithdrawBtnText").value.trim();
-    const newTgUser = document.getElementById("admTelegramUser").value.trim().replace(/^@/, "");
-    const newSpinUrl = document.getElementById("admSpinSponsorUrl").value.trim();
-    const newFbUrl = document.getElementById("admFirebaseUrl").value.trim();
-
-    config.onlineCount = Number.isFinite(newOnline) && newOnline >= 0 ? newOnline : 1482;
-    config.referralBonus = Number.isFinite(newRefBonus) && newRefBonus >= 0 ? newRefBonus : 1000;
-    config.referralHeading = newRefHeading || "রেফারেল বোনাস ১০০০ কয়েন";
-    config.countdownDays = newDays;
-    config.withdrawBtnText = newWithdrawText || "উইথড্র পাঠান (১০,০০০ কয়েন)";
-    config.telegramUsername = newTgUser || "CoinForgeBDSupport";
-    config.spinSponsorUrl = newSpinUrl || "https://example.com/sponsor-spin";
-    config.firebaseUrl = newFbUrl;
-
-    state.countdownTotalDays = newDays;
-    state.countdownStart = Date.now();
-
-    const titles = document.querySelectorAll(".adm-task-title");
-    const rewards = document.querySelectorAll(".adm-task-reward");
-    const urls = document.querySelectorAll(".adm-task-url");
-
-    config.tasks = config.tasks.map((t, idx) => ({
-      ...t,
-      title: (titles[idx] && titles[idx].value.trim()) || t.title,
-      reward: Number(rewards[idx] && rewards[idx].value) >= 0 ? Number(rewards[idx].value) : t.reward,
-      url: (urls[idx] && urls[idx].value.trim()) || t.url
-    }));
-
-    saveConfig();
-    saveState();
-    registerMyRefCodeInFirebase();
-    renderBalanceAndHeader();
-    renderTasks();
-    closeAdminPanel();
-    showToast("ওনার সেটিংস সংরক্ষণ করা হয়েছে!");
-  };
-
-  window.grantTestCoins = function(amount) {
-    state.balance += Number(amount) || 0;
-    saveState();
-    renderBalanceAndHeader();
-    showToast(`+${formatNum(amount)} টেস্ট কয়েন যুক্ত করা হয়েছে।`);
-  };
-
-  window.testFirebaseConnection = async function() {
-    const inputUrl = document.getElementById("admFirebaseUrl").value.trim().replace(/\/+$/, "");
-    if (!inputUrl) {
-      showToast("আগে Firebase Database URL লিখুন।");
-      return;
-    }
-    try {
-      const res = await fetch(`${inputUrl}/.json?shallow=true`);
-      if (res.ok) {
-        showToast("Firebase কানেকশন সফল হয়েছে!");
-      } else {
-        showToast("Firebase URL বা Rules যাচাই করুন।");
+      /* Firebase Realtime Database Helpers */
+      function normalizeFirebaseUrl(url) {
+        const clean = String(url || "").trim().replace(/\/+$/, "");
+        if (!clean || !/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(clean)) {
+          return "";
+        }
+        return clean;
       }
-    } catch (e) {
-      showToast("Firebase-এ সংযোগ করা যায়নি।");
-    }
-  };
 
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+      async function fbRequest(path, method, bodyObj) {
+        const base = normalizeFirebaseUrl(state.firebaseDbUrl);
+        if (!base) return null;
+        try {
+          const opts = {
+            method: method || "GET",
+            headers: { "Content-Type": "application/json" }
+          };
+          if (bodyObj !== undefined) {
+            opts.body = JSON.stringify(bodyObj);
+          }
+          const res = await fetch(base + "/" + path + ".json", opts);
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
+        }
+      }
 
-  function escapeAttr(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
+      function updateFirebaseStatusBadge() {
+        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
+        const adminBadge = document.getElementById("fbConnBadge");
+        if (!adminBadge) return;
+        if (fbUrl) {
+          adminBadge.textContent = "সংযুক্ত";
+          adminBadge.className = "bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold";
+        } else {
+          adminBadge.textContent = "সংযুক্ত নয়";
+          adminBadge.className = "bg-white/10 text-[#94a3b8] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold";
+        }
+      }
 
-  // 5 rapid clicks on logo
-  document.getElementById("logoTrigger").addEventListener("click", () => {
-    logoClickCount += 1;
-    clearTimeout(logoClickTimer);
-    if (logoClickCount >= 5) {
-      logoClickCount = 0;
-      openPinModal();
-    } else {
-      logoClickTimer = setTimeout(() => {
-        logoClickCount = 0;
-      }, 1200);
-    }
-  });
+      /* Device Visit Logging */
+      function loadVisitedDevices() {
+        try {
+          const raw = localStorage.getItem(DEVICE_VISITS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
 
-  // Ctrl+Shift+A shortcut
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-      e.preventDefault();
-      openPinModal();
-    }
-  });
+      function saveVisitedDevices(list) {
+        try {
+          localStorage.setItem(DEVICE_VISITS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
 
-  // Restore saved inputs
-  if (state.holderName) {
-    document.getElementById("holderNameInput").value = state.holderName;
-  }
-  if (state.walletNumber) {
-    document.getElementById("walletNumberInput").value = state.walletNumber;
-  }
+      function getDeviceShortAgent() {
+        const ua = navigator.userAgent || "";
+        if (/Android/i.test(ua)) return "Android";
+        if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+        if (/Windows/i.test(ua)) return "Windows";
+        if (/Mac/i.test(ua)) return "Mac";
+        return "Browser";
+      }
 
-  // Initial boot
-  processIncomingReferral().then(() => {
-    registerMyRefCodeInFirebase();
-    syncDeviceToFirebase();
-    selectWithdrawMethod(state.withdrawMethod || "bKash");
-    renderBalanceAndHeader();
-    renderTasks();
-    renderWithdrawHistory();
-  });
-})();
-</script>
+      async function recordCurrentDeviceVisit(incomingRef) {
+        const list = loadVisitedDevices();
+        const now = Date.now();
+        const platform = getDeviceShortAgent();
+        const idx = list.findIndex(function (item) {
+          return item && item.deviceId === BOUND_DEVICE_ID;
+        });
+
+        let entry;
+        if (idx >= 0) {
+          list[idx].lastVisit = now;
+          list[idx].visits = (Number(list[idx].visits) || 1) + 1;
+          if (incomingRef && !list[idx].referredBy) list[idx].referredBy = incomingRef;
+          entry = list[idx];
+        } else {
+          entry = {
+            deviceId: BOUND_DEVICE_ID,
+            shortCode: BOUND_SHORT_CODE,
+            platform: platform,
+            referredBy: incomingRef || state.referredBy || "",
+            firstVisit: now,
+            lastVisit: now,
+            visits: 1
+          };
+          list.unshift(entry);
+        }
+        saveVisitedDevices(list);
+
+        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
+          await fbRequest("shortCodeMap/" + BOUND_SHORT_CODE, "PUT", {
+            deviceId: BOUND_DEVICE_ID,
+            shortCode: BOUND_SHORT_CODE,
+            updatedAt: now
+          });
+          await fbRequest("devices/" + BOUND_DEVICE_ID, "PATCH", {
+            deviceId: BOUND_DEVICE_ID,
+            shortCode: BOUND_SHORT_CODE,
+            platform: platform,
+            referredBy: entry.referredBy || "",
+            lastVisit: now,
+            visits: entry.visits
+          });
+        }
+        return list;
+      }
+
+      /* Short Referral Link */
+      function getReferralShareUrl() {
+        const code = state.shortRefCode || BOUND_SHORT_CODE;
+        try {
+          if (window.location.origin && window.location.origin !== "null" && /^https?:\/\//i.test(window.location.origin)) {
+            return window.location.origin + window.location.pathname + "?r=" + encodeURIComponent(code);
+          }
+        } catch (e) {}
+        return "https://coinforge.bd/?r=" + encodeURIComponent(code);
+      }
+
+      async function processIncomingReferral() {
+        let incomingRefCode = "";
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawShort = (params.get("r") || "").trim().toUpperCase();
+          const rawLegacy = (params.get("ref") || "").trim().toUpperCase();
+          if (rawShort && /^[A-Z2-9]{6}$/.test(rawShort) && rawShort !== BOUND_SHORT_CODE) {
+            incomingRefCode = rawShort;
+          } else if (rawLegacy && /^CF-DEV-[A-Z0-9]{6}$/.test(rawLegacy) && rawLegacy !== BOUND_DEVICE_ID) {
+            incomingRefCode = rawLegacy;
+          }
+        } catch (e) {}
+
+        await recordCurrentDeviceVisit(incomingRefCode);
+
+        if (!incomingRefCode) return;
+
+        let alreadyClaimed = "";
+        try {
+          alreadyClaimed = localStorage.getItem(REF_CLAIMED_KEY) || readCookie("cf_ref_claimed");
+        } catch (e) {
+          alreadyClaimed = readCookie("cf_ref_claimed");
+        }
+        if (alreadyClaimed) return;
+
+        try {
+          localStorage.setItem(REF_CLAIMED_KEY, incomingRefCode);
+        } catch (e) {}
+        writeCookie("cf_ref_claimed", incomingRefCode);
+
+        state.referredBy = incomingRefCode;
+        saveState();
+
+        const bonus = Number(state.referralBonusCoins) || 1000;
+        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
+
+        if (fbUrl) {
+          let targetReferrerDevId = incomingRefCode;
+          if (/^[A-Z2-9]{6}$/.test(incomingRefCode)) {
+            const mapped = await fbRequest("shortCodeMap/" + incomingRefCode, "GET");
+            if (mapped && mapped.deviceId) {
+              targetReferrerDevId = mapped.deviceId;
+            }
+          }
+          const refRecord = await fbRequest("referrals/" + targetReferrerDevId, "GET");
+          const prevPending = refRecord && typeof refRecord.pendingCoins === "number" ? refRecord.pendingCoins : 0;
+          const prevCount = refRecord && typeof refRecord.count === "number" ? refRecord.count : 0;
+          const invitedMap = (refRecord && refRecord.invitedDevices) || {};
+
+          if (!invitedMap[BOUND_DEVICE_ID]) {
+            invitedMap[BOUND_DEVICE_ID] = Date.now();
+            await fbRequest("referrals/" + targetReferrerDevId, "PATCH", {
+              pendingCoins: prevPending + bonus,
+              count: prevCount + 1,
+              invitedDevices: invitedMap,
+              updatedAt: Date.now()
+            });
+          }
+        } else {
+          state.totalReferrals = (Number(state.totalReferrals) || 0) + 1;
+          state.referralEarnedCoins = (Number(state.referralEarnedCoins) || 0) + bonus;
+          state.coins += bonus;
+          saveState();
+          renderBalanceAndLeague();
+          renderReferralUI();
+        }
+
+        setTimeout(function () {
+          showToast("রেফারেল লিংক ভিজিট সফল হয়েছে (" + incomingRefCode + ")!");
+        }, 500);
+      }
+
+      async function syncIncomingReferralRewards() {
+        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
+        if (!fbUrl) return;
+
+        const myRefData = await fbRequest("referrals/" + BOUND_DEVICE_ID, "GET");
+        if (!myRefData || typeof myRefData !== "object") return;
+
+        const pendingCoins = Number(myRefData.pendingCoins) || 0;
+        const remoteCount = Number(myRefData.count) || 0;
+
+        let changed = false;
+        if (remoteCount > Number(state.totalReferrals || 0)) {
+          state.totalReferrals = remoteCount;
+          changed = true;
+        }
+
+        if (pendingCoins > 0) {
+          state.coins += pendingCoins;
+          state.referralEarnedCoins = (Number(state.referralEarnedCoins) || 0) + pendingCoins;
+          changed = true;
+
+          await fbRequest("referrals/" + BOUND_DEVICE_ID, "PATCH", {
+            pendingCoins: 0,
+            lastSyncedAt: Date.now()
+          });
+
+          showToast("নতুন রেফার বোনাস! +" + pendingCoins.toLocaleString("en-US") + " কয়েন যুক্ত হয়েছে!");
+        }
+
+        if (changed) {
+          saveState();
+          renderBalanceAndLeague();
+          renderReferralUI();
+        }
+      }
+
+      function renderReferralUI() {
+        const headingEl = document.getElementById("referBannerHeading");
+        if (headingEl) {
+          headingEl.textContent = state.referralHeading || "রেফারেল বোনাস ১০০০ কয়েন";
+        }
+        const badgeEl = document.getElementById("referBadgeText");
+        if (badgeEl) {
+          badgeEl.textContent = "+" + Number(state.referralBonusCoins || 1000).toLocaleString("en-US");
+        }
+        document.getElementById("totalRefersCount").textContent = Number(state.totalReferrals || 0).toLocaleString("en-US");
+        document.getElementById("totalReferCoins").textContent = Number(state.referralEarnedCoins || 0).toLocaleString("en-US");
+        document.getElementById("referralLinkInput").value = getReferralShareUrl();
+        updateFirebaseStatusBadge();
+
+        const banner = document.getElementById("referredByBanner");
+        if (state.referredBy) {
+          banner.classList.remove("hidden");
+          banner.textContent = "রেফারেল কোড (" + state.referredBy + ") সক্রিয় হয়েছে!";
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("copyReferBtn").addEventListener("click", function () {
+        const linkVal = getReferralShareUrl();
+        document.getElementById("referralLinkInput").value = linkVal;
+        copyTextToClipboard(linkVal, "রেফারেল লিংক কপি হয়েছে!");
+      });
+
+      /* Tasks, Spin & Withdraw */
+      function formatDurationHMS(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const ss = String(totalSec % 60).padStart(2, "0");
+        return hh + ":" + mm + ":" + ss;
+      }
+
+      function getTaskCooldownRemaining(taskId) {
+        const completedAt = Number(state.taskCooldowns && state.taskCooldowns[taskId]);
+        if (!completedAt) return 0;
+        const elapsed = Date.now() - completedAt;
+        if (elapsed >= TWELVE_HOURS_MS) {
+          delete state.taskCooldowns[taskId];
+          saveState();
+          return 0;
+        }
+        return TWELVE_HOURS_MS - elapsed;
+      }
+
+      function renderBalanceAndLeague() {
+        document.getElementById("coinBalance").textContent = Number(state.coins).toLocaleString("en-US");
+        document.getElementById("bdtBalance").textContent = (Number(state.coins) / 100).toFixed(2);
+        document.getElementById("onlineText").textContent = state.onlineText;
+
+        const devId = state.boundDeviceId || BOUND_DEVICE_ID;
+        document.getElementById("deviceIdText").textContent = devId;
+        document.getElementById("headerDeviceBadge").textContent = "ID: " + devId;
+        document.getElementById("cardDeviceId").textContent = devId;
+
+        const leagues = [
+          { name: "Bronze লিগ", lvl: "Level 1 / 5", max: 5000 },
+          { name: "Silver লিগ", lvl: "Level 2 / 5", max: 15000 },
+          { name: "Gold লিগ", lvl: "Level 3 / 5", max: 35000 },
+          { name: "Platinum লিগ", lvl: "Level 4 / 5", max: 75000 },
+          { name: "Grandmaster", lvl: "Level 5 / 5", max: 150000 }
+        ];
+
+        let idx = 0;
+        if (state.coins >= 75000) idx = 4;
+        else if (state.coins >= 35000) idx = 3;
+        else if (state.coins >= 15000) idx = 2;
+        else if (state.coins >= 5000) idx = 1;
+
+        document.getElementById("leagueName").textContent = leagues[idx].name;
+        document.getElementById("leagueLevel").textContent = leagues[idx].lvl;
+        const pct = Math.min(100, Math.round((state.coins / MIN_WITHDRAW_COINS) * 100));
+        document.getElementById("leagueProgress").style.width = pct + "%";
+
+        updateWithdrawButtonState();
+      }
+
+      function renderTasks() {
+        const container = document.getElementById("taskList");
+        if (!container) return;
+        container.innerHTML = "";
+
+        state.tasks.forEach(function (task) {
+          const card = document.createElement("div");
+          card.className = "bg-[#0d121f] border border-white/10 rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3";
+
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-3 min-w-0";
+          left.innerHTML =
+            '<div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/35 text-[#fbbf24] grid place-items-center shrink-0 text-base play-icon-pulse">&#9654;</div>' +
+            '<div class="min-w-0">' +
+              '<div class="text-[15px] font-bold truncate">' + escapeHtml(task.title) + '</div>' +
+              '<div class="text-xs font-bold text-[#fbbf24] mt-0.5">+' + Number(task.reward).toLocaleString("en-US") + ' কয়েন</div>' +
+            '</div>';
+
+          const cooldownRem = getTaskCooldownRemaining(task.id);
+          const runningSec = activeTimers[task.id];
+
+          let actionEl;
+          if (cooldownRem > 0) {
+            actionEl = document.createElement("div");
+            actionEl.className = "bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 rounded-xl px-3 py-2 text-xs font-extrabold whitespace-nowrap tabular-nums";
+            actionEl.setAttribute("data-cooldown-task", String(task.id));
+            actionEl.textContent = formatDurationHMS(cooldownRem);
+          } else if (typeof runningSec === "number") {
+            actionEl = document.createElement("div");
+            actionEl.className = "bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 rounded-xl px-3.5 py-2 text-xs font-extrabold whitespace-nowrap tabular-nums";
+            actionEl.textContent = runningSec + "s";
+          } else {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "anim-btn btn-gold shrink-0";
+            btn.textContent = "শুরু করুন";
+            btn.addEventListener("click", function () {
+              startAdTask(task);
+            });
+            actionEl = btn;
+          }
+
+          card.appendChild(left);
+          card.appendChild(actionEl);
+          container.appendChild(card);
+        });
+      }
+
+      function tickTaskCooldowns() {
+        let needsFullRerender = false;
+        state.tasks.forEach(function (task) {
+          const el = document.querySelector('[data-cooldown-task="' + task.id + '"]');
+          if (!el) return;
+          const rem = getTaskCooldownRemaining(task.id);
+          if (rem <= 0) {
+            needsFullRerender = true;
+          } else {
+            el.textContent = formatDurationHMS(rem);
+          }
+        });
+        if (needsFullRerender) {
+          renderTasks();
+        }
+      }
+
+      function startAdTask(task) {
+        if (getTaskCooldownRemaining(task.id) > 0 || typeof activeTimers[task.id] === "number") return;
+
+        if (task.url && /^https?:\/\//i.test(task.url.trim())) {
+          try {
+            window.open(task.url.trim(), "_blank", "noopener,noreferrer");
+          } catch (err) {}
+        }
+
+        let sec = 30;
+        activeTimers[task.id] = sec;
+        renderTasks();
+
+        const interval = setInterval(function () {
+          sec -= 1;
+          if (sec > 0) {
+            activeTimers[task.id] = sec;
+            renderTasks();
+          } else {
+            clearInterval(interval);
+            delete activeTimers[task.id];
+            if (!state.taskCooldowns) state.taskCooldowns = {};
+            state.taskCooldowns[task.id] = Date.now();
+            state.coins += Number(task.reward) || 0;
+            saveState();
+            renderBalanceAndLeague();
+            showToast("+" + Number(task.reward).toLocaleString("en-US") + " কয়েন যুক্ত হয়েছে!");
+            renderTasks();
+          }
+        }, 1000);
+      }
+
+      function renderWheelLabels() {
+        const wheel = document.getElementById("wheel");
+        if (!wheel) return;
+        wheel.querySelectorAll(".slice-label").forEach(function (n) {
+          n.remove();
+        });
+
+        SPIN_SEGMENTS.forEach(function (val, i) {
+          const angle = i * 60 + 30;
+          const lbl = document.createElement("div");
+          lbl.className = "slice-label";
+          lbl.style.transform =
+            "rotate(" + angle + "deg) translateY(-84px) rotate(" + -angle + "deg) translate(-50%, -50%)";
+          lbl.textContent = val.toLocaleString("en-US");
+          wheel.appendChild(lbl);
+        });
+      }
+
+      document.getElementById("spinBtn").addEventListener("click", function () {
+        if (isSpinning) return;
+        isSpinning = true;
+        const spinBtn = document.getElementById("spinBtn");
+        spinBtn.disabled = true;
+
+        if (state.spinAdUrl && /^https?:\/\//i.test(state.spinAdUrl.trim())) {
+          try {
+            window.open(state.spinAdUrl.trim(), "_blank", "noopener,noreferrer");
+          } catch (err) {}
+        }
+
+        const chosenIndex = Math.floor(Math.random() * SPIN_SEGMENTS.length);
+        const wonCoins = SPIN_SEGMENTS[chosenIndex];
+        const sliceCenter = chosenIndex * 60 + 30;
+        const targetMod = (360 - sliceCenter) % 360;
+        const currentMod = ((currentWheelAngle % 360) + 360) % 360;
+        const delta = (targetMod - currentMod + 360) % 360;
+        currentWheelAngle += 360 * 5 + delta;
+
+        const wheel = document.getElementById("wheel");
+        wheel.style.transform = "rotate(" + currentWheelAngle + "deg)";
+
+        let secLeft = 30;
+        spinBtn.textContent = secLeft + "s...";
+
+        const spinTimer = setInterval(function () {
+          secLeft -= 1;
+          if (secLeft > 0) {
+            spinBtn.textContent = secLeft + "s...";
+          } else {
+            clearInterval(spinTimer);
+            state.coins += wonCoins;
+            saveState();
+            renderBalanceAndLeague();
+            isSpinning = false;
+            spinBtn.disabled = false;
+            spinBtn.textContent = "স্পিন";
+            showToast("+" + wonCoins.toLocaleString("en-US") + " কয়েন ব্যালেন্সে যোগ হয়েছে!");
+          }
+        }, 1000);
+      });
+
+      function getRemainingCountdown() {
+        const totalSec = Math.max(0, Number(state.countdownDays || 0) * 86400);
+        const elapsedSec = Math.floor((Date.now() - (state.countdownStartAt || Date.now())) / 1000);
+        const rem = Math.max(0, totalSec - elapsedSec);
+        const days = Math.floor(rem / 86400);
+        const dayRem = rem % 86400;
+        const hh = String(Math.floor(dayRem / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((dayRem % 3600) / 60)).padStart(2, "0");
+        const ss = String(dayRem % 60).padStart(2, "0");
+        return { rem: rem, days: days, hms: hh + ":" + mm + ":" + ss };
+      }
+
+      function renderWithdrawUI() {
+        const info = getRemainingCountdown();
+        document.getElementById("daysLeft").textContent = info.days;
+        document.getElementById("hmsLeft").textContent = info.hms;
+        document.getElementById("lockStatusBadge").textContent = info.rem > 0 ? "লকড" : "আনলকড";
+
+        const btn = document.getElementById("submitWithdrawBtn");
+        btn.textContent = state.withdrawBtnText || "পেমেন্ট রিকোয়েস্ট পাঠান";
+        updateWithdrawButtonState();
+
+        const box = document.getElementById("requestStatusBox");
+        if (state.lastWithdrawRequest) {
+          box.classList.remove("hidden");
+          const holderPart = state.lastWithdrawRequest.name ? state.lastWithdrawRequest.name + " • " : "";
+          box.textContent =
+            "রিকোয়েস্ট গৃহীত: " +
+            holderPart +
+            state.lastWithdrawRequest.method +
+            " (" +
+            state.lastWithdrawRequest.account +
+            ") — " +
+            Number(state.lastWithdrawRequest.coins).toLocaleString("en-US") +
+            " কয়েন কাটা হয়েছে";
+        } else {
+          box.classList.add("hidden");
+        }
+      }
+
+      function isWithdrawFormComplete() {
+        const name = document.getElementById("payName").value.trim();
+        const account = document.getElementById("payAccount").value.trim();
+        const coinsVal = document.getElementById("payCoins").value.trim();
+        const coins = Number(coinsVal);
+        return (
+          name.length > 0 &&
+          account.length > 0 &&
+          coinsVal.length > 0 &&
+          Number.isFinite(coins) &&
+          coins >= MIN_WITHDRAW_COINS &&
+          coins <= Number(state.coins || 0)
+        );
+      }
+
+      function updateWithdrawButtonState() {
+        const btn = document.getElementById("submitWithdrawBtn");
+        if (!btn) return;
+        const valid = isWithdrawFormComplete();
+        btn.disabled = !valid;
+        if (valid) {
+          btn.classList.remove("btn-muted-inactive");
+          btn.classList.add("btn-gold");
+        } else {
+          btn.classList.remove("btn-gold");
+          btn.classList.add("btn-muted-inactive");
+        }
+      }
+
+      ["payName", "payAccount", "payCoins"].forEach(function (fieldId) {
+        document.getElementById(fieldId).addEventListener("input", updateWithdrawButtonState);
+      });
+
+      document.querySelectorAll(".method-btn").forEach(function (mBtn) {
+        mBtn.addEventListener("click", function () {
+          document.querySelectorAll(".method-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          mBtn.classList.add("active");
+          const selectedMethod = mBtn.getAttribute("data-method");
+          document.getElementById("payMethod").value = selectedMethod;
+          const accountInput = document.getElementById("payAccount");
+          accountInput.placeholder =
+            selectedMethod === "USDT" ? "TRC20 / BEP20 Wallet Address" : "01XXXXXXXXX";
+        });
+      });
+
+      function saveWithdrawLogLocal(reqObj) {
+        try {
+          const raw = localStorage.getItem(WITHDRAW_LOGS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          list.unshift(reqObj);
+          localStorage.setItem(WITHDRAW_LOGS_KEY, JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      document.getElementById("submitWithdrawBtn").addEventListener("click", async function () {
+        const method = document.getElementById("payMethod").value;
+        const name = document.getElementById("payName").value.trim();
+        const account = document.getElementById("payAccount").value.trim();
+        const coins = Number(document.getElementById("payCoins").value);
+
+        if (!name) {
+          showToast("অ্যাকাউন্ট হোল্ডারের নাম লিখুন");
+          return;
+        }
+        if (!account) {
+          showToast("অ্যাকাউন্ট বা ওয়ালেট নম্বর দিন");
+          return;
+        }
+        if (!coins || coins < MIN_WITHDRAW_COINS) {
+          showToast("সর্বনিম্ন ১০,০০০ কয়েন প্রয়োজন");
+          return;
+        }
+        if (coins > state.coins) {
+          showToast("পর্যাপ্ত কয়েন ব্যালেন্স নেই");
+          return;
+        }
+
+        const reqPayload = {
+          deviceId: BOUND_DEVICE_ID,
+          name: name,
+          method: method,
+          account: account,
+          coins: coins,
+          at: Date.now()
+        };
+
+        // Deduct withdrawn coins immediately from main balance
+        state.coins -= coins;
+        state.countdownStartAt = Date.now();
+        state.lastWithdrawRequest = reqPayload;
+        saveState();
+        saveWithdrawLogLocal(reqPayload);
+
+        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
+          await fbRequest("withdrawals/" + BOUND_DEVICE_ID + "_" + Date.now(), "PUT", reqPayload);
+        }
+
+        document.getElementById("payName").value = "";
+        document.getElementById("payAccount").value = "";
+        document.getElementById("payCoins").value = "";
+
+        renderBalanceAndLeague();
+        renderWithdrawUI();
+        showToast(Number(coins).toLocaleString("en-US") + " কয়েন কেটে নিয়ে রিকোয়েস্ট পাঠানো হয়েছে");
+      });
+
+      /* Bottom Navigation */
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".nav-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          const page = btn.getAttribute("data-page");
+          document.querySelectorAll(".page").forEach(function (p) {
+            p.classList.remove("active");
+          });
+          const targetPage = document.getElementById("page-" + page);
+          if (targetPage) targetPage.classList.add("active");
+        });
+      });
+
+      /* Secret Owner Access (5 rapid clicks or Ctrl+Shift+A) */
+      let clickTimes = [];
+      document.getElementById("brandTrigger").addEventListener("click", function () {
+        const now = Date.now();
+        clickTimes = clickTimes.filter(function (t) {
+          return now - t < 2500;
+        });
+        clickTimes.push(now);
+        if (clickTimes.length >= 5) {
+          clickTimes = [];
+          openPinModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          openPinModal();
+        }
+      });
+
+      function openPinModal() {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinModal").classList.add("open");
+      }
+
+      document.getElementById("closePinModal").addEventListener("click", function () {
+        document.getElementById("pinModal").classList.remove("open");
+      });
+
+      document.getElementById("verifyPinBtn").addEventListener("click", function () {
+        const val = document.getElementById("pinInput").value.trim();
+        if (val === "admin2026") {
+          document.getElementById("pinModal").classList.remove("open");
+          openAdminModal();
+        } else {
+          showToast("ভুল পাসওয়ার্ড");
+        }
+      });
+
+      document.getElementById("testFirebaseBtn").addEventListener("click", async function () {
+        const rawUrl = document.getElementById("adminFirebaseUrlInput").value.trim();
+        const normalized = normalizeFirebaseUrl(rawUrl);
+        if (!normalized) {
+          state.firebaseDbUrl = "";
+          saveState();
+          updateFirebaseStatusBadge();
+          showToast("সঠিক Firebase Realtime Database URL দিন");
+          return;
+        }
+        state.firebaseDbUrl = normalized;
+        saveState();
+
+        const pingOk = await fbRequest("healthCheck", "PUT", {
+          lastPing: Date.now(),
+          byDevice: BOUND_DEVICE_ID
+        });
+
+        if (pingOk) {
+          updateFirebaseStatusBadge();
+          await recordCurrentDeviceVisit(state.referredBy);
+          await renderVisitedDevicesAdmin();
+          await renderWithdrawRequestsAdmin();
+          showToast("Firebase সফলভাবে সংযুক্ত হয়েছে!");
+        } else {
+          updateFirebaseStatusBadge();
+          showToast("Firebase সংযোগ ব্যর্থ! Rules চেক করুন");
+        }
+      });
+
+      async function renderVisitedDevicesAdmin() {
+        const localLogs = loadVisitedDevices();
+        const mergedMap = {};
+        localLogs.forEach(function (item) {
+          if (item && item.deviceId) mergedMap[item.deviceId] = item;
+        });
+
+        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
+          const remoteDevices = await fbRequest("devices", "GET");
+          if (remoteDevices && typeof remoteDevices === "object") {
+            Object.keys(remoteDevices).forEach(function (k) {
+              const d = remoteDevices[k];
+              if (d && d.deviceId) {
+                mergedMap[d.deviceId] = d;
+              }
+            });
+          }
+        }
+
+        const logs = Object.values(mergedMap).sort(function (a, b) {
+          return (Number(b.lastVisit) || 0) - (Number(a.lastVisit) || 0);
+        });
+
+        const countEl = document.getElementById("adminVisitedDevicesCount");
+        const listEl = document.getElementById("adminDeviceLogList");
+        if (countEl) countEl.textContent = logs.length.toLocaleString("en-US");
+        if (!listEl) return;
+
+        listEl.innerHTML = "";
+        if (logs.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-[#94a3b8] text-center py-2">কোনো ভিজিট লগ নেই</div>';
+          return;
+        }
+
+        logs.forEach(function (entry) {
+          const row = document.createElement("div");
+          row.className = "flex justify-between items-center gap-2 bg-[#090c14]/70 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs";
+          const dt = new Date(entry.lastVisit || Date.now());
+          const timeStr = dt.toLocaleString("en-US", {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          const isCurrent = entry.deviceId === BOUND_DEVICE_ID;
+          const refTag = entry.referredBy ? ' <span class="text-amber-400 text-[10px]">[Ref: ' + escapeHtml(entry.referredBy) + ']</span>' : "";
+          row.innerHTML =
+            "<div>" +
+              '<strong style="color:' + (isCurrent ? "var(--gold-2)" : "var(--text)") + ';">' +
+              escapeHtml(entry.deviceId) +
+              "</strong>" +
+              (isCurrent ? '<span class="text-[#10b981] text-[10px] ml-1">(এই ডিভাইস)</span>' : "") +
+              refTag +
+            "</div>" +
+            '<div class="text-[#94a3b8] text-[11px] shrink-0">' +
+              escapeHtml(timeStr) +
+              " • " +
+              Number(entry.visits || 1) +
+              "x" +
+            "</div>";
+          listEl.appendChild(row);
+        });
+      }
+
+      async function renderWithdrawRequestsAdmin() {
+        let items = [];
+        try {
+          const raw = localStorage.getItem(WITHDRAW_LOGS_KEY);
+          if (raw) items = JSON.parse(raw);
+        } catch (e) {}
+
+        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
+          const remoteReqs = await fbRequest("withdrawals", "GET");
+          if (remoteReqs && typeof remoteReqs === "object") {
+            items = Object.values(remoteReqs);
+          }
+        }
+
+        items.sort(function (a, b) {
+          return (Number(b.at) || 0) - (Number(a.at) || 0);
+        });
+
+        const countEl = document.getElementById("adminWithdrawCount");
+        const listEl = document.getElementById("adminWithdrawList");
+        if (countEl) countEl.textContent = items.length + "টি রিকোয়েস্ট";
+        if (!listEl) return;
+
+        listEl.innerHTML = "";
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-[#94a3b8] text-center py-2">কোনো উইথড্র রিকোয়েস্ট নেই</div>';
+          return;
+        }
+
+        items.forEach(function (req) {
+          const row = document.createElement("div");
+          row.className = "bg-[#090c14]/70 border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] leading-relaxed";
+          row.innerHTML =
+            '<div class="flex justify-between font-bold text-white">' +
+              '<span>' + escapeHtml(req.name || "User") + ' (' + escapeHtml(req.method) + ')</span>' +
+              '<span class="text-[#fbbf24]">' + Number(req.coins || 0).toLocaleString("en-US") + ' কয়েন</span>' +
+            '</div>' +
+            '<div class="text-[#94a3b8] flex justify-between">' +
+              '<span>' + escapeHtml(req.account) + '</span>' +
+              '<span>' + escapeHtml(req.deviceId || "") + '</span>' +
+            '</div>';
+          listEl.appendChild(row);
+        });
+      }
+
+      document.getElementById("clearDeviceLogsBtn").addEventListener("click", function () {
+        saveVisitedDevices([]);
+        renderVisitedDevicesAdmin();
+        showToast("লোকাল ডিভাইস লগ রিসেট হয়েছে");
+      });
+
+      function openAdminModal() {
+        document.getElementById("adminFirebaseUrlInput").value = state.firebaseDbUrl || "";
+        updateFirebaseStatusBadge();
+        renderVisitedDevicesAdmin();
+        renderWithdrawRequestsAdmin();
+
+        document.getElementById("adminTelegramInput").value = state.telegramUsername || "";
+        document.getElementById("adminReferHeadingInput").value = state.referralHeading || "রেফারেল বোনাস ১০০০ কয়েন";
+        document.getElementById("adminReferBonusInput").value = Number(state.referralBonusCoins) || 1000;
+        document.getElementById("adminOnlineInput").value = state.onlineText;
+        document.getElementById("adminDaysInput").value = state.countdownDays;
+        document.getElementById("adminBtnTextInput").value = state.withdrawBtnText;
+        document.getElementById("adminSpinAdUrlInput").value = state.spinAdUrl || "https://example.com/spin-ad";
+
+        const wrap = document.getElementById("adminTasksContainer");
+        wrap.innerHTML = "";
+        state.tasks.forEach(function (t, idx) {
+          const item = document.createElement("div");
+          item.className = "admin-task-item bg-[#111827] border border-white/10 rounded-xl p-2.5 mb-2.5";
+          item.innerHTML =
+            '<div class="mb-2">' +
+              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">টাস্ক ' + (idx + 1) + ' নাম</label>' +
+              '<input type="text" class="adm-title w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + escapeAttr(t.title) + '" />' +
+            '</div>' +
+            '<div class="mb-2">' +
+              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">টার্গেট অ্যাড লিংক</label>' +
+              '<input type="text" class="adm-url w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + escapeAttr(t.url) + '" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">কয়েন রিওয়ার্ড</label>' +
+              '<input type="number" class="adm-reward w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + Number(t.reward) + '" />' +
+            '</div>';
+          wrap.appendChild(item);
+        });
+
+        document.getElementById("adminModal").classList.add("open");
+      }
+
+      document.getElementById("closeAdminModal").addEventListener("click", function () {
+        document.getElementById("adminModal").classList.remove("open");
+      });
+
+      document.getElementById("saveAdminBtn").addEventListener("click", function () {
+        const rawFb = document.getElementById("adminFirebaseUrlInput").value.trim();
+        state.firebaseDbUrl = normalizeFirebaseUrl(rawFb);
+        state.telegramUsername = cleanTelegramHandle(document.getElementById("adminTelegramInput").value);
+        state.referralHeading = document.getElementById("adminReferHeadingInput").value.trim() || "রেফারেল বোনাস ১০০০ কয়েন";
+        state.referralBonusCoins = Math.max(0, Number(document.getElementById("adminReferBonusInput").value) || 1000);
+        state.onlineText = document.getElementById("adminOnlineInput").value.trim() || "1,482 Online";
+        state.countdownDays = Math.max(0, Number(document.getElementById("adminDaysInput").value) || 0);
+        state.countdownStartAt = Date.now();
+        state.withdrawBtnText = document.getElementById("adminBtnTextInput").value.trim() || "পেমেন্ট রিকোয়েস্ট পাঠান";
+        state.spinAdUrl = document.getElementById("adminSpinAdUrlInput").value.trim() || "https://example.com/spin-ad";
+
+        const items = document.querySelectorAll(".admin-task-item");
+        items.forEach(function (el, idx) {
+          if (!state.tasks[idx]) return;
+          state.tasks[idx].title = el.querySelector(".adm-title").value.trim() || "বিজ্ঞাপন " + (idx + 1) + " দেখুন";
+          state.tasks[idx].url = el.querySelector(".adm-url").value.trim();
+          state.tasks[idx].reward = Math.max(10, Number(el.querySelector(".adm-reward").value) || 100);
+        });
+
+        saveState();
+        renderBalanceAndLeague();
+        renderTasks();
+        renderReferralUI();
+        renderWithdrawUI();
+        document.getElementById("adminModal").classList.remove("open");
+        showToast("সব পরিবর্তন সেভ হয়েছে");
+      });
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === STORAGE_KEY && e.newValue) {
+          state = loadState();
+          renderBalanceAndLeague();
+          renderTasks();
+          renderReferralUI();
+          renderWithdrawUI();
+        }
+      });
+
+      /* Initial Boot & Periodic Sync */
+      renderBalanceAndLeague();
+      renderTasks();
+      renderWheelLabels();
+      renderReferralUI();
+      renderWithdrawUI();
+
+      processIncomingReferral().then(function () {
+        syncIncomingReferralRewards();
+      });
+
+      setInterval(function () {
+        renderWithdrawUI();
+        tickTaskCooldowns();
+      }, 1000);
+
+      setInterval(function () {
+        syncIncomingReferralRewards();
+      }, 8000);
+    })();
+  </script>
 </body>
 </html>
+```

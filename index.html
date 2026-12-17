@@ -1,1890 +1,1514 @@
-
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CoinForge BD</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+Bengali:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #090c14;
-      --card: #0d121f;
-      --card-2: #111827;
-      --gold: #f59e0b;
-      --gold-2: #fbbf24;
-      --emerald: #10b981;
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #172038 0%, var(--bg) 60%);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 96px;
-      overflow-x: hidden;
-    }
-
-    /* Animated buttons with hover/active feedback */
-    .anim-btn {
-      cursor: pointer;
-      border: none;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, opacity 0.2s ease;
-    }
-
-    .anim-btn:not(:disabled):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
-    }
-
-    .anim-btn:not(:disabled):active {
-      transform: scale(0.95);
-    }
-
-    .anim-btn:disabled {
-      cursor: not-allowed;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #090c14;
-      font-weight: 800;
-      border-radius: 13px;
-      padding: 11px 16px;
-      font-size: 13px;
-      animation: softPulse 2.4s infinite ease-in-out;
-    }
-
-    .btn-gold::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -60%;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-20deg);
-      animation: shimmerSweep 3.2s infinite ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.36); }
-      50% { box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.22); }
-    }
-
-    @keyframes shimmerSweep {
-      0% { left: -60%; }
-      55%, 100% { left: 140%; }
-    }
-
-    .btn-dark {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .btn-muted-inactive {
-      background: #141c2e;
-      color: #64748b;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 13px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: none;
-      animation: none;
-    }
-
-    .dot-live {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      animation: dotBlink 1.6s infinite;
-    }
-
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .play-icon-pulse {
-      animation: iconBounce 2.2s infinite ease-in-out;
-    }
-
-    @keyframes iconBounce {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    /* Animated Telegram live chat support badge */
-    .tg-float-btn {
-      position: fixed;
-      right: 16px;
-      bottom: 84px;
-      z-index: 50;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      animation: tgFloatPulse 2.4s infinite ease-in-out;
-      transition: transform 0.18s ease;
-    }
-
-    .tg-float-btn:hover {
-      transform: translateY(-3px) scale(1.05);
-    }
-
-    .tg-float-btn:active {
-      transform: scale(0.93);
-    }
-
-    @keyframes tgFloatPulse {
-      0%, 100% {
-        transform: translateY(0px);
-        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), 0 8px 22px rgba(14, 165, 233, 0.4);
-      }
-      50% {
-        transform: translateY(-4px);
-        box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 12px 26px rgba(14, 165, 233, 0.55);
-      }
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-      animation: fadeIn 0.22s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Circular Spin Wheel (Text-free segments) */
-    .pointer-arrow {
-      width: 0;
-      height: 0;
-      border-left: 13px solid transparent;
-      border-right: 13px solid transparent;
-      border-top: 24px solid var(--gold-2);
-      margin-bottom: -14px;
-      z-index: 6;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
-    }
-
-    .wheel-stage {
-      width: 260px;
-      height: 260px;
-      max-width: 72vw;
-      max-height: 72vw;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-      position: relative;
-      border-radius: 50%;
-      padding: 7px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.28), 0 12px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .wheel {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      position: relative;
-      overflow: hidden;
-      background: conic-gradient(
-        #1e293b 0deg 60deg,
-        #d97706 60deg 120deg,
-        #0f172a 120deg 180deg,
-        #b45309 180deg 240deg,
-        #1e293b 240deg 300deg,
-        #f59e0b 300deg 360deg
-      );
-      transition: transform 4.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .wheel-hub {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 48px;
-      height: 48px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: #090c14;
-      border: 3px solid var(--gold-2);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--gold-2);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-      z-index: 4;
-    }
-
-    .slice-label {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform-origin: 0 0;
-      font-size: 13px;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .method-btn {
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 11px 6px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .method-btn:active {
-      transform: scale(0.95);
-    }
-
-    .method-btn.active {
-      border-color: var(--gold-2);
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--gold-2);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      border-radius: 12px;
-      padding: 10px 4px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.95);
-    }
-
-    .nav-btn.active {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--gold-2);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.84);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 90;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: #141c2e;
-      color: var(--text);
-      border: 1px solid var(--gold-2);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 120;
-      transition: transform 0.28s ease;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LinkPulse — 9:16 Image Card & URL Shortener Studio</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- Font Awesome Icons (for UI & modal controls) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+​<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: { sans: ['Inter', 'sans-serif'] },
+colors: {
+brand: {
+50: '#eef2ff',
+100: '#e0e7ff',
+500: '#6366f1',
+600: '#4f46e5',
+700: '#4338ca',
+900: '#312e81'
+}
+}
+}
+}
+};
+</script>
+​<style>
+body {
+font-family: 'Inter', sans-serif;
+}
+​.studio-bg {
+background:
+radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.16), transparent 60%),
+radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.13), transparent 58%);
+}
+​.dark .studio-bg {
+background:
+radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.24), transparent 60%),
+radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.18), transparent 58%);
+}
+​@keyframes popIn {
+from {
+opacity: 0;
+transform: translateY(8px) scale(0.985);
+}
+to {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+​.animate-pop {
+animation: popIn 0.22s ease-out forwards;
+}
+​@keyframes playPulse {
+0%, 100% {
+transform: scale(1);
+}
+50% {
+transform: scale(1.06);
+}
+}
+​.play-pulse-active {
+animation: playPulse 2.1s ease-in-out infinite;
+}
+​/* YouTube-style red scrubber track & thumb */
+.yt-scrubber-track {
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+height: 5px;
+background: rgba(255, 255, 255, 0.28);
+cursor: pointer;
+z-index: 25;
+transition: height 0.14s ease;
+}
+​.yt-scrubber-track:hover,
+.yt-scrubber-track.scrubbing {
+height: 8px;
+}
+​.yt-scrubber-fill {
+height: 100%;
+width: 35%;
+background: #ff0000;
+position: relative;
+}
+​.yt-scrubber-knob {
+position: absolute;
+right: -7px;
+top: 50%;
+transform: translateY(-50%) scale(0.85);
+width: 14px;
+height: 14px;
+border-radius: 9999px;
+background: #ff0000;
+box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
+transition: transform 0.14s ease;
+}
+​.yt-scrubber-track:hover .yt-scrubber-knob,
+.yt-scrubber-track.scrubbing .yt-scrubber-knob {
+transform: translateY(-50%) scale(1.12);
+}
+​/* Custom slider styling */
+input[type="range"].studio-slider {
+-webkit-appearance: none;
+appearance: none;
+background: transparent;
+cursor: pointer;
+}
+​input[type="range"].studio-slider::-webkit-slider-runnable-track {
+height: 6px;
+border-radius: 9999px;
+background: rgba(148, 163, 184, 0.35);
+}
+​input[type="range"].studio-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 16px;
+height: 16px;
+border-radius: 9999px;
+background: #4f46e5;
+border: 2px solid #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+margin-top: -5px;
+}
+​::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+​::-webkit-scrollbar-thumb {
+background: rgba(148, 163, 184, 0.45);
+border-radius: 9999px;
+}
+</style>
 </head>
-<body>
-  <div class="toast" id="toast"></div>
-
-  <!-- Animated Telegram Live Chat Support Icon on Main Display -->
-  <button
-    type="button"
-    class="tg-float-btn"
-    id="telegramSupportBtn"
-    aria-label="Telegram Live Chat Support"
-    title="টেলিগ্রাম লাইভ সাপোর্ট"
-  >
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.39.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-    </svg>
-  </button>
-
-  <div class="max-w-[480px] mx-auto p-3.5">
-    <!-- Top Header -->
-    <header class="flex items-center justify-between gap-2 bg-[#0d121f]/90 border border-white/10 rounded-2xl px-3.5 py-3 mb-3.5 backdrop-blur-md">
-      <div class="flex items-center gap-2.5 select-none cursor-pointer" id="brandTrigger">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#fbbf24] grid place-items-center text-[#090c14] font-black shrink-0 shadow-lg shadow-amber-500/20">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-          </svg>
-        </div>
-        <div>
-          <div class="text-base font-extrabold leading-tight">CoinForge BD</div>
-          <div class="inline-flex items-center gap-1.5 text-xs text-[#10b981] mt-0.5 font-bold">
-            <span class="dot-live"></span>
-            <span id="onlineText">1,482 Online</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-right bg-[#111827] border border-amber-400/30 px-2.5 py-1.5 rounded-xl shrink-0">
-        <div class="text-xs font-extrabold text-[#fbbf24]" id="leagueName">Bronze লিগ</div>
-        <div class="text-[10px] text-[#94a3b8]" id="leagueLevel">Level 1 / 5</div>
-        <div class="text-[9px] text-[#10b981] font-bold tracking-wide mt-0.5" id="headerDeviceBadge">ID: CF-DEV-000000</div>
-      </div>
-    </header>
-
-    <!-- Main Coin Balance Card -->
-    <section class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-amber-400/25 rounded-2xl p-4 mb-4 shadow-xl">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#fbbf24] to-[#f59e0b] border-2 border-amber-200/70 grid place-items-center text-[#090c14] font-black text-lg shadow-md shadow-amber-500/25 shrink-0">
-            ৳
-          </div>
-          <div>
-            <div class="text-2xl font-black text-[#fbbf24] leading-none">
-              <span id="coinBalance">2,500</span> <span class="text-base font-extrabold">কয়েন</span>
-            </div>
-            <div class="text-[11px] text-[#10b981] font-bold mt-1">
-              আনুমানিক মূল্য: ৳<span id="bdtBalance">25.00</span>
-            </div>
-          </div>
-        </div>
-        <div class="bg-[#090c14] border border-white/10 rounded-xl px-2.5 py-1.5 text-right shrink-0">
-          <div class="text-[9px] text-[#94a3b8] uppercase tracking-wider">Device Lock</div>
-          <div class="text-[11px] font-extrabold text-[#fbbf24]" id="cardDeviceId">CF-DEV-000000</div>
-        </div>
-      </div>
-      <div class="bg-white/10 h-2 rounded-full overflow-hidden">
-        <div class="h-full w-0 bg-gradient-to-r from-[#10b981] to-[#fbbf24] transition-all duration-300" id="leagueProgress"></div>
-      </div>
-    </section>
-
-    <!-- Page 1: Tasks -->
-    <section class="page active" id="page-tasks">
-      <div class="text-base font-extrabold mb-3">বিজ্ঞাপন ও টাস্কসমূহ</div>
-      <div class="flex flex-col gap-2.5" id="taskList"></div>
-    </section>
-
-    <!-- Page 2: Lucky Spin -->
-    <section class="page" id="page-spin">
-      <div class="bg-[#0d121f] border border-white/10 rounded-2xl px-4 py-6 flex flex-col items-center gap-5">
-        <div class="pointer-arrow"></div>
-        <div class="wheel-stage">
-          <div class="wheel" id="wheel">
-            <div class="wheel-hub">SPIN</div>
-          </div>
-        </div>
-        <button type="button" class="anim-btn btn-gold w-full text-base tracking-wide py-3.5" id="spinBtn">স্পিন</button>
-      </div>
-    </section>
-
-    <!-- Page 3: Refer -->
-    <section class="page" id="page-refer">
-      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
-        <div class="flex items-center justify-between gap-2 mb-3.5">
-          <div class="text-base font-extrabold text-[#fbbf24] leading-snug" id="referBannerHeading">
-            রেফারেল বোনাস ১০০০ কয়েন
-          </div>
-          <span class="bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0" id="referBadgeText">
-            +1,000
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 mb-3.5">
-          <div class="bg-[#111827] border border-white/10 rounded-xl p-3 text-center">
-            <div class="text-xl font-black text-[#fbbf24]" id="totalRefersCount">0</div>
-            <div class="text-[11px] text-[#94a3b8] mt-0.5">মোট সফল রেফার</div>
-          </div>
-          <div class="bg-[#111827] border border-white/10 rounded-xl p-3 text-center">
-            <div class="text-xl font-black text-[#10b981]" id="totalReferCoins">0</div>
-            <div class="text-[11px] text-[#94a3b8] mt-0.5">রেফার থেকে আয় (কয়েন)</div>
-          </div>
-        </div>
-
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">আপনার নিজস্ব রেফারেল লিংক</label>
-        <div class="flex items-center gap-2 bg-[#111827] border border-white/10 rounded-xl p-2">
-          <input
-            type="text"
-            id="referralLinkInput"
-            readonly
-            class="w-full bg-transparent text-xs text-white font-semibold outline-none px-1"
-            value="https://coinforge.bd/?r=A7K9M2"
-          />
-          <button type="button" class="anim-btn btn-gold shrink-0 px-3.5 py-2 text-xs" id="copyReferBtn">
-            কপি করুন
-          </button>
-        </div>
-
-        <div id="referredByBanner" class="hidden mt-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-[#10b981] font-bold"></div>
-      </div>
-    </section>
-
-    <!-- Page 4: Withdraw -->
-    <section class="page" id="page-withdraw">
-      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
-        <div class="flex justify-between items-center mb-3">
-          <div class="font-extrabold text-sm">উইথড্র কাউন্টডাউন</div>
-          <div class="bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 px-2.5 py-1 rounded-full text-xs font-extrabold" id="lockStatusBadge">
-            লকড
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 bg-[#111827] p-3.5 rounded-xl text-center">
-          <div>
-            <div class="text-2xl font-black text-[#fbbf24] tabular-nums" id="daysLeft">90</div>
-            <div class="text-xs text-[#94a3b8] mt-0.5">বাকি দিন</div>
-          </div>
-          <div>
-            <div class="text-2xl font-black text-[#fbbf24] tabular-nums" id="hmsLeft">23:59:59</div>
-            <div class="text-xs text-[#94a3b8] mt-0.5">ঘণ্টা : মিনিট : সেকেন্ড</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-[#0d121f] border border-white/10 rounded-2xl p-4 mb-3.5">
-        <div class="flex items-center justify-between gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2.5 mb-3 text-xs text-[#10b981] font-bold">
-          <span>🔒 Device ID: <strong id="deviceIdText">CF-DEV-000000</strong></span>
-          <span>1 Device = 1 Account</span>
-        </div>
-
-        <div class="mb-3">
-          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">পেমেন্ট মেথড নির্বাচন করুন</label>
-          <div class="grid grid-cols-3 gap-2" id="payMethodGrid">
-            <button type="button" class="method-btn active" data-method="bKash">bKash</button>
-            <button type="button" class="method-btn" data-method="Nagad">Nagad</button>
-            <button type="button" class="method-btn" data-method="USDT">USDT</button>
-          </div>
-          <input type="hidden" id="payMethod" value="bKash" />
-        </div>
-
-        <div class="mb-3">
-          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">আপনার নাম (অ্যাকাউন্ট হোল্ডার)</label>
-          <input
-            type="text"
-            id="payName"
-            placeholder="সম্পূর্ণ নাম লিখুন"
-            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
-          />
-        </div>
-
-        <div class="mb-3">
-          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">অ্যাকাউন্ট / ওয়ালেট নম্বর</label>
-          <input
-            type="text"
-            id="payAccount"
-            placeholder="01XXXXXXXXX"
-            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
-          />
-        </div>
-
-        <div class="mb-3.5">
-          <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">কয়েনের পরিমাণ (সর্বনিম্ন ১০,০০০ কয়েন)</label>
-          <input
-            type="number"
-            id="payCoins"
-            value=""
-            min="10000"
-            placeholder="সর্বনিম্ন 10,000"
-            class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
-          />
-        </div>
-
-        <button type="button" class="anim-btn btn-muted-inactive w-full" id="submitWithdrawBtn" disabled>
-          পেমেন্ট রিকোয়েস্ট পাঠান
-        </button>
-
-        <div class="hidden mt-3 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-white leading-relaxed" id="requestStatusBox"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Bottom Navigation (4 Tabs) -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-[#090c14]/95 border-t border-white/10 backdrop-blur-md z-40">
-    <div class="max-w-[480px] mx-auto grid grid-cols-4 px-2 py-2 gap-1">
-      <button type="button" class="nav-btn active" data-page="tasks">টাস্ক</button>
-      <button type="button" class="nav-btn" data-page="spin">স্পিন</button>
-      <button type="button" class="nav-btn" data-page="refer">রেফার</button>
-      <button type="button" class="nav-btn" data-page="withdraw">উইথড্র</button>
-    </div>
-  </nav>
-
-  <!-- Secret Owner PIN Modal -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="w-full max-w-[420px] bg-[#0d121f] border border-amber-400/35 rounded-2xl p-4">
-      <div class="flex justify-between items-center mb-3.5">
-        <div class="font-extrabold text-base">ওনার অ্যাক্সেস</div>
-        <button type="button" class="anim-btn btn-dark px-3 py-1.5" id="closePinModal">✕</button>
-      </div>
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">পাসওয়ার্ড / পিন দিন</label>
-        <input
-          type="password"
-          id="pinInput"
-          placeholder="admin2026"
-          class="w-full bg-[#111827] border border-white/10 focus:border-[#fbbf24] text-white rounded-xl px-3 py-2.5 text-sm outline-none"
-        />
-      </div>
-      <button type="button" class="anim-btn btn-gold w-full py-3" id="verifyPinBtn">প্রবেশ করুন</button>
-    </div>
-  </div>
-
-  <!-- Owner Control Panel Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="w-full max-w-[460px] max-h-[88vh] overflow-y-auto bg-[#0d121f] border border-amber-400/35 rounded-2xl p-4">
-      <div class="flex justify-between items-center mb-3.5">
-        <div class="font-extrabold text-base text-[#fbbf24]">ওনার কন্ট্রোল প্যানেল</div>
-        <button type="button" class="anim-btn btn-dark px-3 py-1.5" id="closeAdminModal">✕</button>
-      </div>
-
-      <!-- Firebase Realtime Database Setup -->
-      <div class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-amber-400/35 rounded-xl p-3 mb-3.5">
-        <div class="flex justify-between items-center gap-2 mb-1.5">
-          <div class="font-extrabold text-sm text-[#fbbf24]">Firebase ক্রস-ডিভাইস সিঙ্ক</div>
-          <span id="fbConnBadge" class="bg-white/10 text-[#94a3b8] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
-            সংযুক্ত নয়
-          </span>
-        </div>
-        <p class="text-[11px] text-[#94a3b8] leading-relaxed mb-2">
-          ভিন্ন ডিভাইস থেকে রেফারেল লিংকে ভিজিট করলে রিয়েল-টাইমে কয়েন যুক্ত করতে Firebase Realtime Database URL দিন:
-        </p>
-        <div class="flex items-center gap-2">
-          <input
-            type="text"
-            id="adminFirebaseUrlInput"
-            placeholder="https://your-project-default-rtdb.firebaseio.com"
-            class="w-full bg-[#090c14] border border-white/10 text-white rounded-xl px-2.5 py-2 text-xs outline-none"
-          />
-          <button type="button" class="anim-btn btn-gold shrink-0 px-3 py-2 text-xs" id="testFirebaseBtn">
-            টেস্ট ও সেভ
-          </button>
-        </div>
-      </div>
-
-      <!-- Visited Devices Tracker -->
-      <div class="bg-gradient-to-br from-[#111827] to-[#0d121f] border border-emerald-500/35 rounded-xl p-3 mb-3.5">
-        <div class="flex justify-between items-center gap-2 mb-2">
-          <div class="font-extrabold text-sm text-[#10b981]">ভিজিট করা ডিভাইসসমূহ</div>
-          <div class="bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 px-2.5 py-0.5 rounded-full text-xs font-extrabold">
-            মোট: <span id="adminVisitedDevicesCount">1</span>টি ডিভাইস
-          </div>
-        </div>
-        <div class="flex justify-between items-center text-[11px] text-[#94a3b8]">
-          <span>ইউনিক ডিভাইস আইডি, রেফার কোড ও সময়</span>
-          <button type="button" class="anim-btn btn-dark px-2.5 py-1 text-[11px]" id="clearDeviceLogsBtn">লোকাল লগ রিসেট</button>
-        </div>
-        <div class="max-h-36 overflow-y-auto flex flex-col gap-1.5 mt-2" id="adminDeviceLogList"></div>
-      </div>
-
-      <!-- Withdrawal Requests Viewer -->
-      <div class="bg-[#111827] border border-white/10 rounded-xl p-3 mb-3.5">
-        <div class="flex justify-between items-center mb-2">
-          <div class="font-extrabold text-sm text-[#fbbf24]">উইথড্র রিকোয়েস্ট তালিকা</div>
-          <span class="text-[11px] text-[#94a3b8]" id="adminWithdrawCount">0টি রিকোয়েস্ট</span>
-        </div>
-        <div class="max-h-32 overflow-y-auto flex flex-col gap-1.5" id="adminWithdrawList"></div>
-      </div>
-
-      <!-- Telegram Live Chat Support Username -->
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">টেলিগ্রাম লাইভ সাপোর্ট ইউজারনেম (যেমন: coinforgesupport)</label>
-        <input
-          type="text"
-          id="adminTelegramInput"
-          placeholder="@username বা username"
-          class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none"
-        />
-      </div>
-
-      <!-- Referral Custom Heading & Bonus -->
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">রেফার কার্ডের উপরের লেখা</label>
-        <input
-          type="text"
-          id="adminReferHeadingInput"
-          placeholder="রেফারেল বোনাস ১০০০ কয়েন"
-          class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none"
-        />
-      </div>
-
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">প্রতি রেফার বোনাস (কয়েন)</label>
-        <input type="number" id="adminReferBonusInput" min="0" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
-      </div>
-
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">অনলাইন কাউন্টার</label>
-        <input type="text" id="adminOnlineInput" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
-      </div>
-
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">কাউন্টডাউন দিন (যেমন: 90)</label>
-        <input type="number" id="adminDaysInput" min="0" max="3650" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
-      </div>
-
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">উইথড্র বাটনের কাস্টম টেক্সট</label>
-        <input type="text" id="adminBtnTextInput" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
-      </div>
-
-      <div class="mb-3">
-        <label class="block text-xs text-[#94a3b8] font-semibold mb-1.5">স্পিন বাটনের বিজ্ঞাপন / স্পন্সর লিংক</label>
-        <input type="text" id="adminSpinAdUrlInput" placeholder="https://example.com/spin-ad" class="w-full bg-[#111827] border border-white/10 text-white rounded-xl px-3 py-2 text-sm outline-none" />
-      </div>
-
-      <div class="font-extrabold text-sm mt-3.5 mb-2">৫টি বিজ্ঞাপন টাস্ক ও টার্গেট লিংক</div>
-      <div id="adminTasksContainer"></div>
-
-      <button type="button" class="anim-btn btn-gold w-full mt-2.5 py-3" id="saveAdminBtn">
-        সব পরিবর্তন সেভ করুন
-      </button>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      const STORAGE_KEY = "coinforge_bd_open_state_v8";
-      const DEVICE_STORAGE_KEY = "cf_device_lock_v1";
-      const SHORT_CODE_STORAGE_KEY = "cf_short_ref_code_v1";
-      const DEVICE_VISITS_KEY = "cf_visited_devices_log_v1";
-      const REF_CLAIMED_KEY = "cf_ref_claimed_v1";
-      const WITHDRAW_LOGS_KEY = "cf_withdraw_requests_v1";
-      const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
-      const MIN_WITHDRAW_COINS = 10000;
-      const SPIN_SEGMENTS = [100, 500, 200, 1000, 300, 2000];
-      const SHORT_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const DEFAULT_FIREBASE_URL = "";
-
-      function computeHardwareSignature() {
-        try {
-          const raw = [
-            navigator.userAgent || "",
-            navigator.language || "",
-            window.screen ? window.screen.width + "x" + window.screen.height : "0x0",
-            window.screen ? window.screen.colorDepth : 24,
-            navigator.hardwareConcurrency || 4
-          ].join("|");
-          let hash = 2166136261;
-          for (let i = 0; i < raw.length; i++) {
-            hash ^= raw.charCodeAt(i);
-            hash = Math.imul(hash, 16777619);
-          }
-          return (hash >>> 0).toString(16).toUpperCase().padStart(6, "0").slice(0, 6);
-        } catch (e) {
-          return Math.random().toString(36).substring(2, 8).toUpperCase();
-        }
-      }
-
-      function computeShortCode(seedStr) {
-        let h = 2166136261;
-        for (let i = 0; i < seedStr.length; i++) {
-          h ^= seedStr.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        let code = "";
-        let num = h >>> 0;
-        for (let j = 0; j < 6; j++) {
-          code += SHORT_CODE_CHARS[num % SHORT_CODE_CHARS.length];
-          num = Math.imul(num ^ (j + 13), 1664525) + 1013904223;
-          num = num >>> 0;
-        }
-        return code;
-      }
-
-      function readCookie(name) {
-        try {
-          const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
-          return match ? decodeURIComponent(match[1]) : "";
-        } catch (e) {
-          return "";
-        }
-      }
-
-      function writeCookie(name, value) {
-        try {
-          document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; max-age=315360000; SameSite=Lax";
-        } catch (e) {}
-      }
-
-      function getOrBindDeviceId() {
-        let existing = "";
-        try {
-          existing =
-            localStorage.getItem(DEVICE_STORAGE_KEY) ||
-            sessionStorage.getItem(DEVICE_STORAGE_KEY) ||
-            readCookie("cf_device_lock");
-        } catch (e) {
-          existing = readCookie("cf_device_lock");
-        }
-        if (!existing || !/^CF-DEV-[A-Z0-9]{6}$/.test(existing)) {
-          existing = "CF-DEV-" + computeHardwareSignature();
-        }
-        try {
-          localStorage.setItem(DEVICE_STORAGE_KEY, existing);
-          sessionStorage.setItem(DEVICE_STORAGE_KEY, existing);
-        } catch (e) {}
-        writeCookie("cf_device_lock", existing);
-        return existing;
-      }
-
-      function getOrBindShortCode(devId) {
-        let code = "";
-        try {
-          code =
-            localStorage.getItem(SHORT_CODE_STORAGE_KEY) ||
-            sessionStorage.getItem(SHORT_CODE_STORAGE_KEY) ||
-            readCookie("cf_short_code");
-        } catch (e) {
-          code = readCookie("cf_short_code");
-        }
-        if (!code || !/^[A-Z2-9]{6}$/.test(code)) {
-          code = computeShortCode(devId);
-        }
-        try {
-          localStorage.setItem(SHORT_CODE_STORAGE_KEY, code);
-          sessionStorage.setItem(SHORT_CODE_STORAGE_KEY, code);
-        } catch (e) {}
-        writeCookie("cf_short_code", code);
-        return code;
-      }
-
-      const BOUND_DEVICE_ID = getOrBindDeviceId();
-      const BOUND_SHORT_CODE = getOrBindShortCode(BOUND_DEVICE_ID);
-
-      const defaultState = {
-        coins: 2500,
-        onlineText: "1,482 Online",
-        countdownDays: 90,
-        countdownStartAt: Date.now(),
-        withdrawBtnText: "পেমেন্ট রিকোয়েস্ট পাঠান",
-        spinAdUrl: "https://example.com/spin-ad",
-        telegramUsername: "coinforgesupport",
-        referralHeading: "রেফারেল বোনাস ১০০০ কয়েন",
-        referralBonusCoins: 1000,
-        totalReferrals: 0,
-        referralEarnedCoins: 0,
-        referredBy: "",
-        firebaseDbUrl: DEFAULT_FIREBASE_URL,
-        boundDeviceId: BOUND_DEVICE_ID,
-        shortRefCode: BOUND_SHORT_CODE,
-        taskCooldowns: {},
-        lastWithdrawRequest: null,
-        tasks: [
-          { id: 1, title: "বিজ্ঞাপন ১ দেখুন", reward: 500, url: "https://example.com/ad1" },
-          { id: 2, title: "বিজ্ঞাপন ২ দেখুন", reward: 600, url: "https://example.com/ad2" },
-          { id: 3, title: "বিজ্ঞাপন ৩ দেখুন", reward: 700, url: "https://example.com/ad3" },
-          { id: 4, title: "বিজ্ঞাপন ৪ দেখুন", reward: 800, url: "https://example.com/ad4" },
-          { id: 5, title: "বিজ্ঞাপন ৫ দেখুন", reward: 1000, url: "https://example.com/ad5" }
-        ]
-      };
-
-      function cloneDefault() {
-        return JSON.parse(JSON.stringify(defaultState));
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
-          if (!raw) return cloneDefault();
-          const parsed = JSON.parse(raw);
-          const base = cloneDefault();
-          return {
-            coins: typeof parsed.coins === "number" ? parsed.coins : base.coins,
-            onlineText: parsed.onlineText || base.onlineText,
-            countdownDays: typeof parsed.countdownDays === "number" ? parsed.countdownDays : base.countdownDays,
-            countdownStartAt: typeof parsed.countdownStartAt === "number" ? parsed.countdownStartAt : base.countdownStartAt,
-            withdrawBtnText: parsed.withdrawBtnText || base.withdrawBtnText,
-            spinAdUrl: parsed.spinAdUrl || base.spinAdUrl,
-            telegramUsername: typeof parsed.telegramUsername === "string" ? parsed.telegramUsername : base.telegramUsername,
-            referralHeading: parsed.referralHeading || base.referralHeading,
-            referralBonusCoins: typeof parsed.referralBonusCoins === "number" ? parsed.referralBonusCoins : base.referralBonusCoins,
-            totalReferrals: typeof parsed.totalReferrals === "number" ? parsed.totalReferrals : 0,
-            referralEarnedCoins: typeof parsed.referralEarnedCoins === "number" ? parsed.referralEarnedCoins : 0,
-            referredBy: parsed.referredBy || "",
-            firebaseDbUrl: typeof parsed.firebaseDbUrl === "string" ? parsed.firebaseDbUrl : base.firebaseDbUrl,
-            boundDeviceId: parsed.boundDeviceId || BOUND_DEVICE_ID,
-            shortRefCode: parsed.shortRefCode || BOUND_SHORT_CODE,
-            taskCooldowns: parsed.taskCooldowns && typeof parsed.taskCooldowns === "object" ? parsed.taskCooldowns : {},
-            lastWithdrawRequest: parsed.lastWithdrawRequest || null,
-            tasks: Array.isArray(parsed.tasks) && parsed.tasks.length === 5 ? parsed.tasks : base.tasks
-          };
-        } catch (err) {
-          return cloneDefault();
-        }
-      }
-
-      let state = loadState();
-      const activeTimers = {};
-      let currentWheelAngle = 0;
-      let isSpinning = false;
-
-      function saveState() {
-        try {
-          state.boundDeviceId = BOUND_DEVICE_ID;
-          state.shortRefCode = BOUND_SHORT_CODE;
-          const serialized = JSON.stringify(state);
-          localStorage.setItem(STORAGE_KEY, serialized);
-          sessionStorage.setItem(STORAGE_KEY, serialized);
-          writeCookie("cf_device_lock", BOUND_DEVICE_ID);
-          writeCookie("cf_short_code", BOUND_SHORT_CODE);
-        } catch (err) {}
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function escapeAttr(str) {
-        return escapeHtml(str).replace(/'/g, "&#39;");
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2800);
-      }
-
-      function copyTextToClipboard(text, successMsg) {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard
-            .writeText(text)
-            .then(function () {
-              showToast(successMsg || "কপি হয়েছে!");
-            })
-            .catch(function () {
-              fallbackExecCopy(text, successMsg);
-            });
-        } else {
-          fallbackExecCopy(text, successMsg);
-        }
-      }
-
-      function fallbackExecCopy(text, successMsg) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast(successMsg || "কপি হয়েছে!");
-        } catch (e) {
-          showToast("কপি করা সম্ভব হয়নি");
-        }
-      }
-
-      /* Telegram Live Chat Support Handler */
-      function cleanTelegramHandle(raw) {
-        return String(raw || "")
-          .trim()
-          .replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "")
-          .replace(/^@+/, "")
-          .replace(/[^a-zA-Z0-9_]/g, "");
-      }
-
-      document.getElementById("telegramSupportBtn").addEventListener("click", function () {
-        const handle = cleanTelegramHandle(state.telegramUsername);
-        if (!handle) {
-          showToast("অ্যাডমিন প্যানেল থেকে টেলিগ্রাম ইউজারনেম সেট করুন");
-          return;
-        }
-        const tgUrl = "https://t.me/" + encodeURIComponent(handle);
-        try {
-          window.open(tgUrl, "_blank", "noopener,noreferrer");
-        } catch (e) {
-          showToast("টেলিগ্রাম লিংক: " + tgUrl);
-        }
-      });
-
-      /* Firebase Realtime Database Helpers */
-      function normalizeFirebaseUrl(url) {
-        const clean = String(url || "").trim().replace(/\/+$/, "");
-        if (!clean || !/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(clean)) {
-          return "";
-        }
-        return clean;
-      }
-
-      async function fbRequest(path, method, bodyObj) {
-        const base = normalizeFirebaseUrl(state.firebaseDbUrl);
-        if (!base) return null;
-        try {
-          const opts = {
-            method: method || "GET",
-            headers: { "Content-Type": "application/json" }
-          };
-          if (bodyObj !== undefined) {
-            opts.body = JSON.stringify(bodyObj);
-          }
-          const res = await fetch(base + "/" + path + ".json", opts);
-          if (!res.ok) return null;
-          return await res.json();
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function updateFirebaseStatusBadge() {
-        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
-        const adminBadge = document.getElementById("fbConnBadge");
-        if (!adminBadge) return;
-        if (fbUrl) {
-          adminBadge.textContent = "সংযুক্ত";
-          adminBadge.className = "bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold";
-        } else {
-          adminBadge.textContent = "সংযুক্ত নয়";
-          adminBadge.className = "bg-white/10 text-[#94a3b8] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold";
-        }
-      }
-
-      /* Device Visit Logging */
-      function loadVisitedDevices() {
-        try {
-          const raw = localStorage.getItem(DEVICE_VISITS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list) ? list : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveVisitedDevices(list) {
-        try {
-          localStorage.setItem(DEVICE_VISITS_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-
-      function getDeviceShortAgent() {
-        const ua = navigator.userAgent || "";
-        if (/Android/i.test(ua)) return "Android";
-        if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
-        if (/Windows/i.test(ua)) return "Windows";
-        if (/Mac/i.test(ua)) return "Mac";
-        return "Browser";
-      }
-
-      async function recordCurrentDeviceVisit(incomingRef) {
-        const list = loadVisitedDevices();
-        const now = Date.now();
-        const platform = getDeviceShortAgent();
-        const idx = list.findIndex(function (item) {
-          return item && item.deviceId === BOUND_DEVICE_ID;
-        });
-
-        let entry;
-        if (idx >= 0) {
-          list[idx].lastVisit = now;
-          list[idx].visits = (Number(list[idx].visits) || 1) + 1;
-          if (incomingRef && !list[idx].referredBy) list[idx].referredBy = incomingRef;
-          entry = list[idx];
-        } else {
-          entry = {
-            deviceId: BOUND_DEVICE_ID,
-            shortCode: BOUND_SHORT_CODE,
-            platform: platform,
-            referredBy: incomingRef || state.referredBy || "",
-            firstVisit: now,
-            lastVisit: now,
-            visits: 1
-          };
-          list.unshift(entry);
-        }
-        saveVisitedDevices(list);
-
-        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
-          await fbRequest("shortCodeMap/" + BOUND_SHORT_CODE, "PUT", {
-            deviceId: BOUND_DEVICE_ID,
-            shortCode: BOUND_SHORT_CODE,
-            updatedAt: now
-          });
-          await fbRequest("devices/" + BOUND_DEVICE_ID, "PATCH", {
-            deviceId: BOUND_DEVICE_ID,
-            shortCode: BOUND_SHORT_CODE,
-            platform: platform,
-            referredBy: entry.referredBy || "",
-            lastVisit: now,
-            visits: entry.visits
-          });
-        }
-        return list;
-      }
-
-      /* Short Referral Link */
-      function getReferralShareUrl() {
-        const code = state.shortRefCode || BOUND_SHORT_CODE;
-        try {
-          if (window.location.origin && window.location.origin !== "null" && /^https?:\/\//i.test(window.location.origin)) {
-            return window.location.origin + window.location.pathname + "?r=" + encodeURIComponent(code);
-          }
-        } catch (e) {}
-        return "https://coinforge.bd/?r=" + encodeURIComponent(code);
-      }
-
-      async function processIncomingReferral() {
-        let incomingRefCode = "";
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const rawShort = (params.get("r") || "").trim().toUpperCase();
-          const rawLegacy = (params.get("ref") || "").trim().toUpperCase();
-          if (rawShort && /^[A-Z2-9]{6}$/.test(rawShort) && rawShort !== BOUND_SHORT_CODE) {
-            incomingRefCode = rawShort;
-          } else if (rawLegacy && /^CF-DEV-[A-Z0-9]{6}$/.test(rawLegacy) && rawLegacy !== BOUND_DEVICE_ID) {
-            incomingRefCode = rawLegacy;
-          }
-        } catch (e) {}
-
-        await recordCurrentDeviceVisit(incomingRefCode);
-
-        if (!incomingRefCode) return;
-
-        let alreadyClaimed = "";
-        try {
-          alreadyClaimed = localStorage.getItem(REF_CLAIMED_KEY) || readCookie("cf_ref_claimed");
-        } catch (e) {
-          alreadyClaimed = readCookie("cf_ref_claimed");
-        }
-        if (alreadyClaimed) return;
-
-        try {
-          localStorage.setItem(REF_CLAIMED_KEY, incomingRefCode);
-        } catch (e) {}
-        writeCookie("cf_ref_claimed", incomingRefCode);
-
-        state.referredBy = incomingRefCode;
-        saveState();
-
-        const bonus = Number(state.referralBonusCoins) || 1000;
-        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
-
-        if (fbUrl) {
-          let targetReferrerDevId = incomingRefCode;
-          if (/^[A-Z2-9]{6}$/.test(incomingRefCode)) {
-            const mapped = await fbRequest("shortCodeMap/" + incomingRefCode, "GET");
-            if (mapped && mapped.deviceId) {
-              targetReferrerDevId = mapped.deviceId;
-            }
-          }
-          const refRecord = await fbRequest("referrals/" + targetReferrerDevId, "GET");
-          const prevPending = refRecord && typeof refRecord.pendingCoins === "number" ? refRecord.pendingCoins : 0;
-          const prevCount = refRecord && typeof refRecord.count === "number" ? refRecord.count : 0;
-          const invitedMap = (refRecord && refRecord.invitedDevices) || {};
-
-          if (!invitedMap[BOUND_DEVICE_ID]) {
-            invitedMap[BOUND_DEVICE_ID] = Date.now();
-            await fbRequest("referrals/" + targetReferrerDevId, "PATCH", {
-              pendingCoins: prevPending + bonus,
-              count: prevCount + 1,
-              invitedDevices: invitedMap,
-              updatedAt: Date.now()
-            });
-          }
-        } else {
-          state.totalReferrals = (Number(state.totalReferrals) || 0) + 1;
-          state.referralEarnedCoins = (Number(state.referralEarnedCoins) || 0) + bonus;
-          state.coins += bonus;
-          saveState();
-          renderBalanceAndLeague();
-          renderReferralUI();
-        }
-
-        setTimeout(function () {
-          showToast("রেফারেল লিংক ভিজিট সফল হয়েছে (" + incomingRefCode + ")!");
-        }, 500);
-      }
-
-      async function syncIncomingReferralRewards() {
-        const fbUrl = normalizeFirebaseUrl(state.firebaseDbUrl);
-        if (!fbUrl) return;
-
-        const myRefData = await fbRequest("referrals/" + BOUND_DEVICE_ID, "GET");
-        if (!myRefData || typeof myRefData !== "object") return;
-
-        const pendingCoins = Number(myRefData.pendingCoins) || 0;
-        const remoteCount = Number(myRefData.count) || 0;
-
-        let changed = false;
-        if (remoteCount > Number(state.totalReferrals || 0)) {
-          state.totalReferrals = remoteCount;
-          changed = true;
-        }
-
-        if (pendingCoins > 0) {
-          state.coins += pendingCoins;
-          state.referralEarnedCoins = (Number(state.referralEarnedCoins) || 0) + pendingCoins;
-          changed = true;
-
-          await fbRequest("referrals/" + BOUND_DEVICE_ID, "PATCH", {
-            pendingCoins: 0,
-            lastSyncedAt: Date.now()
-          });
-
-          showToast("নতুন রেফার বোনাস! +" + pendingCoins.toLocaleString("en-US") + " কয়েন যুক্ত হয়েছে!");
-        }
-
-        if (changed) {
-          saveState();
-          renderBalanceAndLeague();
-          renderReferralUI();
-        }
-      }
-
-      function renderReferralUI() {
-        const headingEl = document.getElementById("referBannerHeading");
-        if (headingEl) {
-          headingEl.textContent = state.referralHeading || "রেফারেল বোনাস ১০০০ কয়েন";
-        }
-        const badgeEl = document.getElementById("referBadgeText");
-        if (badgeEl) {
-          badgeEl.textContent = "+" + Number(state.referralBonusCoins || 1000).toLocaleString("en-US");
-        }
-        document.getElementById("totalRefersCount").textContent = Number(state.totalReferrals || 0).toLocaleString("en-US");
-        document.getElementById("totalReferCoins").textContent = Number(state.referralEarnedCoins || 0).toLocaleString("en-US");
-        document.getElementById("referralLinkInput").value = getReferralShareUrl();
-        updateFirebaseStatusBadge();
-
-        const banner = document.getElementById("referredByBanner");
-        if (state.referredBy) {
-          banner.classList.remove("hidden");
-          banner.textContent = "রেফারেল কোড (" + state.referredBy + ") সক্রিয় হয়েছে!";
-        } else {
-          banner.classList.add("hidden");
-        }
-      }
-
-      document.getElementById("copyReferBtn").addEventListener("click", function () {
-        const linkVal = getReferralShareUrl();
-        document.getElementById("referralLinkInput").value = linkVal;
-        copyTextToClipboard(linkVal, "রেফারেল লিংক কপি হয়েছে!");
-      });
-
-      /* Tasks, Spin & Withdraw */
-      function formatDurationHMS(ms) {
-        const totalSec = Math.max(0, Math.ceil(ms / 1000));
-        const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-        const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-        const ss = String(totalSec % 60).padStart(2, "0");
-        return hh + ":" + mm + ":" + ss;
-      }
-
-      function getTaskCooldownRemaining(taskId) {
-        const completedAt = Number(state.taskCooldowns && state.taskCooldowns[taskId]);
-        if (!completedAt) return 0;
-        const elapsed = Date.now() - completedAt;
-        if (elapsed >= TWELVE_HOURS_MS) {
-          delete state.taskCooldowns[taskId];
-          saveState();
-          return 0;
-        }
-        return TWELVE_HOURS_MS - elapsed;
-      }
-
-      function renderBalanceAndLeague() {
-        document.getElementById("coinBalance").textContent = Number(state.coins).toLocaleString("en-US");
-        document.getElementById("bdtBalance").textContent = (Number(state.coins) / 100).toFixed(2);
-        document.getElementById("onlineText").textContent = state.onlineText;
-
-        const devId = state.boundDeviceId || BOUND_DEVICE_ID;
-        document.getElementById("deviceIdText").textContent = devId;
-        document.getElementById("headerDeviceBadge").textContent = "ID: " + devId;
-        document.getElementById("cardDeviceId").textContent = devId;
-
-        const leagues = [
-          { name: "Bronze লিগ", lvl: "Level 1 / 5", max: 5000 },
-          { name: "Silver লিগ", lvl: "Level 2 / 5", max: 15000 },
-          { name: "Gold লিগ", lvl: "Level 3 / 5", max: 35000 },
-          { name: "Platinum লিগ", lvl: "Level 4 / 5", max: 75000 },
-          { name: "Grandmaster", lvl: "Level 5 / 5", max: 150000 }
-        ];
-
-        let idx = 0;
-        if (state.coins >= 75000) idx = 4;
-        else if (state.coins >= 35000) idx = 3;
-        else if (state.coins >= 15000) idx = 2;
-        else if (state.coins >= 5000) idx = 1;
-
-        document.getElementById("leagueName").textContent = leagues[idx].name;
-        document.getElementById("leagueLevel").textContent = leagues[idx].lvl;
-        const pct = Math.min(100, Math.round((state.coins / MIN_WITHDRAW_COINS) * 100));
-        document.getElementById("leagueProgress").style.width = pct + "%";
-
-        updateWithdrawButtonState();
-      }
-
-      function renderTasks() {
-        const container = document.getElementById("taskList");
-        if (!container) return;
-        container.innerHTML = "";
-
-        state.tasks.forEach(function (task) {
-          const card = document.createElement("div");
-          card.className = "bg-[#0d121f] border border-white/10 rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3";
-
-          const left = document.createElement("div");
-          left.className = "flex items-center gap-3 min-w-0";
-          left.innerHTML =
-            '<div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/35 text-[#fbbf24] grid place-items-center shrink-0 text-base play-icon-pulse">&#9654;</div>' +
-            '<div class="min-w-0">' +
-              '<div class="text-[15px] font-bold truncate">' + escapeHtml(task.title) + '</div>' +
-              '<div class="text-xs font-bold text-[#fbbf24] mt-0.5">+' + Number(task.reward).toLocaleString("en-US") + ' কয়েন</div>' +
-            '</div>';
-
-          const cooldownRem = getTaskCooldownRemaining(task.id);
-          const runningSec = activeTimers[task.id];
-
-          let actionEl;
-          if (cooldownRem > 0) {
-            actionEl = document.createElement("div");
-            actionEl.className = "bg-emerald-500/15 text-[#10b981] border border-emerald-500/35 rounded-xl px-3 py-2 text-xs font-extrabold whitespace-nowrap tabular-nums";
-            actionEl.setAttribute("data-cooldown-task", String(task.id));
-            actionEl.textContent = formatDurationHMS(cooldownRem);
-          } else if (typeof runningSec === "number") {
-            actionEl = document.createElement("div");
-            actionEl.className = "bg-amber-400/15 text-[#fbbf24] border border-amber-400/35 rounded-xl px-3.5 py-2 text-xs font-extrabold whitespace-nowrap tabular-nums";
-            actionEl.textContent = runningSec + "s";
-          } else {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "anim-btn btn-gold shrink-0";
-            btn.textContent = "শুরু করুন";
-            btn.addEventListener("click", function () {
-              startAdTask(task);
-            });
-            actionEl = btn;
-          }
-
-          card.appendChild(left);
-          card.appendChild(actionEl);
-          container.appendChild(card);
-        });
-      }
-
-      function tickTaskCooldowns() {
-        let needsFullRerender = false;
-        state.tasks.forEach(function (task) {
-          const el = document.querySelector('[data-cooldown-task="' + task.id + '"]');
-          if (!el) return;
-          const rem = getTaskCooldownRemaining(task.id);
-          if (rem <= 0) {
-            needsFullRerender = true;
-          } else {
-            el.textContent = formatDurationHMS(rem);
-          }
-        });
-        if (needsFullRerender) {
-          renderTasks();
-        }
-      }
-
-      function startAdTask(task) {
-        if (getTaskCooldownRemaining(task.id) > 0 || typeof activeTimers[task.id] === "number") return;
-
-        if (task.url && /^https?:\/\//i.test(task.url.trim())) {
-          try {
-            window.open(task.url.trim(), "_blank", "noopener,noreferrer");
-          } catch (err) {}
-        }
-
-        let sec = 30;
-        activeTimers[task.id] = sec;
-        renderTasks();
-
-        const interval = setInterval(function () {
-          sec -= 1;
-          if (sec > 0) {
-            activeTimers[task.id] = sec;
-            renderTasks();
-          } else {
-            clearInterval(interval);
-            delete activeTimers[task.id];
-            if (!state.taskCooldowns) state.taskCooldowns = {};
-            state.taskCooldowns[task.id] = Date.now();
-            state.coins += Number(task.reward) || 0;
-            saveState();
-            renderBalanceAndLeague();
-            showToast("+" + Number(task.reward).toLocaleString("en-US") + " কয়েন যুক্ত হয়েছে!");
-            renderTasks();
-          }
-        }, 1000);
-      }
-
-      function renderWheelLabels() {
-        const wheel = document.getElementById("wheel");
-        if (!wheel) return;
-        wheel.querySelectorAll(".slice-label").forEach(function (n) {
-          n.remove();
-        });
-
-        SPIN_SEGMENTS.forEach(function (val, i) {
-          const angle = i * 60 + 30;
-          const lbl = document.createElement("div");
-          lbl.className = "slice-label";
-          lbl.style.transform =
-            "rotate(" + angle + "deg) translateY(-84px) rotate(" + -angle + "deg) translate(-50%, -50%)";
-          lbl.textContent = val.toLocaleString("en-US");
-          wheel.appendChild(lbl);
-        });
-      }
-
-      document.getElementById("spinBtn").addEventListener("click", function () {
-        if (isSpinning) return;
-        isSpinning = true;
-        const spinBtn = document.getElementById("spinBtn");
-        spinBtn.disabled = true;
-
-        if (state.spinAdUrl && /^https?:\/\//i.test(state.spinAdUrl.trim())) {
-          try {
-            window.open(state.spinAdUrl.trim(), "_blank", "noopener,noreferrer");
-          } catch (err) {}
-        }
-
-        const chosenIndex = Math.floor(Math.random() * SPIN_SEGMENTS.length);
-        const wonCoins = SPIN_SEGMENTS[chosenIndex];
-        const sliceCenter = chosenIndex * 60 + 30;
-        const targetMod = (360 - sliceCenter) % 360;
-        const currentMod = ((currentWheelAngle % 360) + 360) % 360;
-        const delta = (targetMod - currentMod + 360) % 360;
-        currentWheelAngle += 360 * 5 + delta;
-
-        const wheel = document.getElementById("wheel");
-        wheel.style.transform = "rotate(" + currentWheelAngle + "deg)";
-
-        let secLeft = 30;
-        spinBtn.textContent = secLeft + "s...";
-
-        const spinTimer = setInterval(function () {
-          secLeft -= 1;
-          if (secLeft > 0) {
-            spinBtn.textContent = secLeft + "s...";
-          } else {
-            clearInterval(spinTimer);
-            state.coins += wonCoins;
-            saveState();
-            renderBalanceAndLeague();
-            isSpinning = false;
-            spinBtn.disabled = false;
-            spinBtn.textContent = "স্পিন";
-            showToast("+" + wonCoins.toLocaleString("en-US") + " কয়েন ব্যালেন্সে যোগ হয়েছে!");
-          }
-        }, 1000);
-      });
-
-      function getRemainingCountdown() {
-        const totalSec = Math.max(0, Number(state.countdownDays || 0) * 86400);
-        const elapsedSec = Math.floor((Date.now() - (state.countdownStartAt || Date.now())) / 1000);
-        const rem = Math.max(0, totalSec - elapsedSec);
-        const days = Math.floor(rem / 86400);
-        const dayRem = rem % 86400;
-        const hh = String(Math.floor(dayRem / 3600)).padStart(2, "0");
-        const mm = String(Math.floor((dayRem % 3600) / 60)).padStart(2, "0");
-        const ss = String(dayRem % 60).padStart(2, "0");
-        return { rem: rem, days: days, hms: hh + ":" + mm + ":" + ss };
-      }
-
-      function renderWithdrawUI() {
-        const info = getRemainingCountdown();
-        document.getElementById("daysLeft").textContent = info.days;
-        document.getElementById("hmsLeft").textContent = info.hms;
-        document.getElementById("lockStatusBadge").textContent = info.rem > 0 ? "লকড" : "আনলকড";
-
-        const btn = document.getElementById("submitWithdrawBtn");
-        btn.textContent = state.withdrawBtnText || "পেমেন্ট রিকোয়েস্ট পাঠান";
-        updateWithdrawButtonState();
-
-        const box = document.getElementById("requestStatusBox");
-        if (state.lastWithdrawRequest) {
-          box.classList.remove("hidden");
-          const holderPart = state.lastWithdrawRequest.name ? state.lastWithdrawRequest.name + " • " : "";
-          box.textContent =
-            "রিকোয়েস্ট গৃহীত: " +
-            holderPart +
-            state.lastWithdrawRequest.method +
-            " (" +
-            state.lastWithdrawRequest.account +
-            ") — " +
-            Number(state.lastWithdrawRequest.coins).toLocaleString("en-US") +
-            " কয়েন কাটা হয়েছে";
-        } else {
-          box.classList.add("hidden");
-        }
-      }
-
-      function isWithdrawFormComplete() {
-        const name = document.getElementById("payName").value.trim();
-        const account = document.getElementById("payAccount").value.trim();
-        const coinsVal = document.getElementById("payCoins").value.trim();
-        const coins = Number(coinsVal);
-        return (
-          name.length > 0 &&
-          account.length > 0 &&
-          coinsVal.length > 0 &&
-          Number.isFinite(coins) &&
-          coins >= MIN_WITHDRAW_COINS &&
-          coins <= Number(state.coins || 0)
-        );
-      }
-
-      function updateWithdrawButtonState() {
-        const btn = document.getElementById("submitWithdrawBtn");
-        if (!btn) return;
-        const valid = isWithdrawFormComplete();
-        btn.disabled = !valid;
-        if (valid) {
-          btn.classList.remove("btn-muted-inactive");
-          btn.classList.add("btn-gold");
-        } else {
-          btn.classList.remove("btn-gold");
-          btn.classList.add("btn-muted-inactive");
-        }
-      }
-
-      ["payName", "payAccount", "payCoins"].forEach(function (fieldId) {
-        document.getElementById(fieldId).addEventListener("input", updateWithdrawButtonState);
-      });
-
-      document.querySelectorAll(".method-btn").forEach(function (mBtn) {
-        mBtn.addEventListener("click", function () {
-          document.querySelectorAll(".method-btn").forEach(function (b) {
-            b.classList.remove("active");
-          });
-          mBtn.classList.add("active");
-          const selectedMethod = mBtn.getAttribute("data-method");
-          document.getElementById("payMethod").value = selectedMethod;
-          const accountInput = document.getElementById("payAccount");
-          accountInput.placeholder =
-            selectedMethod === "USDT" ? "TRC20 / BEP20 Wallet Address" : "01XXXXXXXXX";
-        });
-      });
-
-      function saveWithdrawLogLocal(reqObj) {
-        try {
-          const raw = localStorage.getItem(WITHDRAW_LOGS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          list.unshift(reqObj);
-          localStorage.setItem(WITHDRAW_LOGS_KEY, JSON.stringify(list.slice(0, 50)));
-        } catch (e) {}
-      }
-
-      document.getElementById("submitWithdrawBtn").addEventListener("click", async function () {
-        const method = document.getElementById("payMethod").value;
-        const name = document.getElementById("payName").value.trim();
-        const account = document.getElementById("payAccount").value.trim();
-        const coins = Number(document.getElementById("payCoins").value);
-
-        if (!name) {
-          showToast("অ্যাকাউন্ট হোল্ডারের নাম লিখুন");
-          return;
-        }
-        if (!account) {
-          showToast("অ্যাকাউন্ট বা ওয়ালেট নম্বর দিন");
-          return;
-        }
-        if (!coins || coins < MIN_WITHDRAW_COINS) {
-          showToast("সর্বনিম্ন ১০,০০০ কয়েন প্রয়োজন");
-          return;
-        }
-        if (coins > state.coins) {
-          showToast("পর্যাপ্ত কয়েন ব্যালেন্স নেই");
-          return;
-        }
-
-        const reqPayload = {
-          deviceId: BOUND_DEVICE_ID,
-          name: name,
-          method: method,
-          account: account,
-          coins: coins,
-          at: Date.now()
-        };
-
-        // Deduct withdrawn coins immediately from main balance
-        state.coins -= coins;
-        state.countdownStartAt = Date.now();
-        state.lastWithdrawRequest = reqPayload;
-        saveState();
-        saveWithdrawLogLocal(reqPayload);
-
-        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
-          await fbRequest("withdrawals/" + BOUND_DEVICE_ID + "_" + Date.now(), "PUT", reqPayload);
-        }
-
-        document.getElementById("payName").value = "";
-        document.getElementById("payAccount").value = "";
-        document.getElementById("payCoins").value = "";
-
-        renderBalanceAndLeague();
-        renderWithdrawUI();
-        showToast(Number(coins).toLocaleString("en-US") + " কয়েন কেটে নিয়ে রিকোয়েস্ট পাঠানো হয়েছে");
-      });
-
-      /* Bottom Navigation */
-      document.querySelectorAll(".nav-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".nav-btn").forEach(function (b) {
-            b.classList.remove("active");
-          });
-          btn.classList.add("active");
-          const page = btn.getAttribute("data-page");
-          document.querySelectorAll(".page").forEach(function (p) {
-            p.classList.remove("active");
-          });
-          const targetPage = document.getElementById("page-" + page);
-          if (targetPage) targetPage.classList.add("active");
-        });
-      });
-
-      /* Secret Owner Access (5 rapid clicks or Ctrl+Shift+A) */
-      let clickTimes = [];
-      document.getElementById("brandTrigger").addEventListener("click", function () {
-        const now = Date.now();
-        clickTimes = clickTimes.filter(function (t) {
-          return now - t < 2500;
-        });
-        clickTimes.push(now);
-        if (clickTimes.length >= 5) {
-          clickTimes = [];
-          openPinModal();
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-          e.preventDefault();
-          openPinModal();
-        }
-      });
-
-      function openPinModal() {
-        document.getElementById("pinInput").value = "";
-        document.getElementById("pinModal").classList.add("open");
-      }
-
-      document.getElementById("closePinModal").addEventListener("click", function () {
-        document.getElementById("pinModal").classList.remove("open");
-      });
-
-      document.getElementById("verifyPinBtn").addEventListener("click", function () {
-        const val = document.getElementById("pinInput").value.trim();
-        if (val === "admin2026") {
-          document.getElementById("pinModal").classList.remove("open");
-          openAdminModal();
-        } else {
-          showToast("ভুল পাসওয়ার্ড");
-        }
-      });
-
-      document.getElementById("testFirebaseBtn").addEventListener("click", async function () {
-        const rawUrl = document.getElementById("adminFirebaseUrlInput").value.trim();
-        const normalized = normalizeFirebaseUrl(rawUrl);
-        if (!normalized) {
-          state.firebaseDbUrl = "";
-          saveState();
-          updateFirebaseStatusBadge();
-          showToast("সঠিক Firebase Realtime Database URL দিন");
-          return;
-        }
-        state.firebaseDbUrl = normalized;
-        saveState();
-
-        const pingOk = await fbRequest("healthCheck", "PUT", {
-          lastPing: Date.now(),
-          byDevice: BOUND_DEVICE_ID
-        });
-
-        if (pingOk) {
-          updateFirebaseStatusBadge();
-          await recordCurrentDeviceVisit(state.referredBy);
-          await renderVisitedDevicesAdmin();
-          await renderWithdrawRequestsAdmin();
-          showToast("Firebase সফলভাবে সংযুক্ত হয়েছে!");
-        } else {
-          updateFirebaseStatusBadge();
-          showToast("Firebase সংযোগ ব্যর্থ! Rules চেক করুন");
-        }
-      });
-
-      async function renderVisitedDevicesAdmin() {
-        const localLogs = loadVisitedDevices();
-        const mergedMap = {};
-        localLogs.forEach(function (item) {
-          if (item && item.deviceId) mergedMap[item.deviceId] = item;
-        });
-
-        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
-          const remoteDevices = await fbRequest("devices", "GET");
-          if (remoteDevices && typeof remoteDevices === "object") {
-            Object.keys(remoteDevices).forEach(function (k) {
-              const d = remoteDevices[k];
-              if (d && d.deviceId) {
-                mergedMap[d.deviceId] = d;
-              }
-            });
-          }
-        }
-
-        const logs = Object.values(mergedMap).sort(function (a, b) {
-          return (Number(b.lastVisit) || 0) - (Number(a.lastVisit) || 0);
-        });
-
-        const countEl = document.getElementById("adminVisitedDevicesCount");
-        const listEl = document.getElementById("adminDeviceLogList");
-        if (countEl) countEl.textContent = logs.length.toLocaleString("en-US");
-        if (!listEl) return;
-
-        listEl.innerHTML = "";
-        if (logs.length === 0) {
-          listEl.innerHTML = '<div class="text-xs text-[#94a3b8] text-center py-2">কোনো ভিজিট লগ নেই</div>';
-          return;
-        }
-
-        logs.forEach(function (entry) {
-          const row = document.createElement("div");
-          row.className = "flex justify-between items-center gap-2 bg-[#090c14]/70 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs";
-          const dt = new Date(entry.lastVisit || Date.now());
-          const timeStr = dt.toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-          const isCurrent = entry.deviceId === BOUND_DEVICE_ID;
-          const refTag = entry.referredBy ? ' <span class="text-amber-400 text-[10px]">[Ref: ' + escapeHtml(entry.referredBy) + ']</span>' : "";
-          row.innerHTML =
-            "<div>" +
-              '<strong style="color:' + (isCurrent ? "var(--gold-2)" : "var(--text)") + ';">' +
-              escapeHtml(entry.deviceId) +
-              "</strong>" +
-              (isCurrent ? '<span class="text-[#10b981] text-[10px] ml-1">(এই ডিভাইস)</span>' : "") +
-              refTag +
-            "</div>" +
-            '<div class="text-[#94a3b8] text-[11px] shrink-0">' +
-              escapeHtml(timeStr) +
-              " • " +
-              Number(entry.visits || 1) +
-              "x" +
-            "</div>";
-          listEl.appendChild(row);
-        });
-      }
-
-      async function renderWithdrawRequestsAdmin() {
-        let items = [];
-        try {
-          const raw = localStorage.getItem(WITHDRAW_LOGS_KEY);
-          if (raw) items = JSON.parse(raw);
-        } catch (e) {}
-
-        if (normalizeFirebaseUrl(state.firebaseDbUrl)) {
-          const remoteReqs = await fbRequest("withdrawals", "GET");
-          if (remoteReqs && typeof remoteReqs === "object") {
-            items = Object.values(remoteReqs);
-          }
-        }
-
-        items.sort(function (a, b) {
-          return (Number(b.at) || 0) - (Number(a.at) || 0);
-        });
-
-        const countEl = document.getElementById("adminWithdrawCount");
-        const listEl = document.getElementById("adminWithdrawList");
-        if (countEl) countEl.textContent = items.length + "টি রিকোয়েস্ট";
-        if (!listEl) return;
-
-        listEl.innerHTML = "";
-        if (items.length === 0) {
-          listEl.innerHTML = '<div class="text-xs text-[#94a3b8] text-center py-2">কোনো উইথড্র রিকোয়েস্ট নেই</div>';
-          return;
-        }
-
-        items.forEach(function (req) {
-          const row = document.createElement("div");
-          row.className = "bg-[#090c14]/70 border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] leading-relaxed";
-          row.innerHTML =
-            '<div class="flex justify-between font-bold text-white">' +
-              '<span>' + escapeHtml(req.name || "User") + ' (' + escapeHtml(req.method) + ')</span>' +
-              '<span class="text-[#fbbf24]">' + Number(req.coins || 0).toLocaleString("en-US") + ' কয়েন</span>' +
-            '</div>' +
-            '<div class="text-[#94a3b8] flex justify-between">' +
-              '<span>' + escapeHtml(req.account) + '</span>' +
-              '<span>' + escapeHtml(req.deviceId || "") + '</span>' +
-            '</div>';
-          listEl.appendChild(row);
-        });
-      }
-
-      document.getElementById("clearDeviceLogsBtn").addEventListener("click", function () {
-        saveVisitedDevices([]);
-        renderVisitedDevicesAdmin();
-        showToast("লোকাল ডিভাইস লগ রিসেট হয়েছে");
-      });
-
-      function openAdminModal() {
-        document.getElementById("adminFirebaseUrlInput").value = state.firebaseDbUrl || "";
-        updateFirebaseStatusBadge();
-        renderVisitedDevicesAdmin();
-        renderWithdrawRequestsAdmin();
-
-        document.getElementById("adminTelegramInput").value = state.telegramUsername || "";
-        document.getElementById("adminReferHeadingInput").value = state.referralHeading || "রেফারেল বোনাস ১০০০ কয়েন";
-        document.getElementById("adminReferBonusInput").value = Number(state.referralBonusCoins) || 1000;
-        document.getElementById("adminOnlineInput").value = state.onlineText;
-        document.getElementById("adminDaysInput").value = state.countdownDays;
-        document.getElementById("adminBtnTextInput").value = state.withdrawBtnText;
-        document.getElementById("adminSpinAdUrlInput").value = state.spinAdUrl || "https://example.com/spin-ad";
-
-        const wrap = document.getElementById("adminTasksContainer");
-        wrap.innerHTML = "";
-        state.tasks.forEach(function (t, idx) {
-          const item = document.createElement("div");
-          item.className = "admin-task-item bg-[#111827] border border-white/10 rounded-xl p-2.5 mb-2.5";
-          item.innerHTML =
-            '<div class="mb-2">' +
-              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">টাস্ক ' + (idx + 1) + ' নাম</label>' +
-              '<input type="text" class="adm-title w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + escapeAttr(t.title) + '" />' +
-            '</div>' +
-            '<div class="mb-2">' +
-              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">টার্গেট অ্যাড লিংক</label>' +
-              '<input type="text" class="adm-url w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + escapeAttr(t.url) + '" />' +
-            '</div>' +
-            '<div>' +
-              '<label class="block text-xs text-[#94a3b8] font-semibold mb-1">কয়েন রিওয়ার্ড</label>' +
-              '<input type="number" class="adm-reward w-full bg-[#0d121f] border border-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs outline-none" value="' + Number(t.reward) + '" />' +
-            '</div>';
-          wrap.appendChild(item);
-        });
-
-        document.getElementById("adminModal").classList.add("open");
-      }
-
-      document.getElementById("closeAdminModal").addEventListener("click", function () {
-        document.getElementById("adminModal").classList.remove("open");
-      });
-
-      document.getElementById("saveAdminBtn").addEventListener("click", function () {
-        const rawFb = document.getElementById("adminFirebaseUrlInput").value.trim();
-        state.firebaseDbUrl = normalizeFirebaseUrl(rawFb);
-        state.telegramUsername = cleanTelegramHandle(document.getElementById("adminTelegramInput").value);
-        state.referralHeading = document.getElementById("adminReferHeadingInput").value.trim() || "রেফারেল বোনাস ১০০০ কয়েন";
-        state.referralBonusCoins = Math.max(0, Number(document.getElementById("adminReferBonusInput").value) || 1000);
-        state.onlineText = document.getElementById("adminOnlineInput").value.trim() || "1,482 Online";
-        state.countdownDays = Math.max(0, Number(document.getElementById("adminDaysInput").value) || 0);
-        state.countdownStartAt = Date.now();
-        state.withdrawBtnText = document.getElementById("adminBtnTextInput").value.trim() || "পেমেন্ট রিকোয়েস্ট পাঠান";
-        state.spinAdUrl = document.getElementById("adminSpinAdUrlInput").value.trim() || "https://example.com/spin-ad";
-
-        const items = document.querySelectorAll(".admin-task-item");
-        items.forEach(function (el, idx) {
-          if (!state.tasks[idx]) return;
-          state.tasks[idx].title = el.querySelector(".adm-title").value.trim() || "বিজ্ঞাপন " + (idx + 1) + " দেখুন";
-          state.tasks[idx].url = el.querySelector(".adm-url").value.trim();
-          state.tasks[idx].reward = Math.max(10, Number(el.querySelector(".adm-reward").value) || 100);
-        });
-
-        saveState();
-        renderBalanceAndLeague();
-        renderTasks();
-        renderReferralUI();
-        renderWithdrawUI();
-        document.getElementById("adminModal").classList.remove("open");
-        showToast("সব পরিবর্তন সেভ হয়েছে");
-      });
-
-      window.addEventListener("storage", function (e) {
-        if (e.key === STORAGE_KEY && e.newValue) {
-          state = loadState();
-          renderBalanceAndLeague();
-          renderTasks();
-          renderReferralUI();
-          renderWithdrawUI();
-        }
-      });
-
-      /* Initial Boot & Periodic Sync */
-      renderBalanceAndLeague();
-      renderTasks();
-      renderWheelLabels();
-      renderReferralUI();
-      renderWithdrawUI();
-
-      processIncomingReferral().then(function () {
-        syncIncomingReferralRewards();
-      });
-
-      setInterval(function () {
-        renderWithdrawUI();
-        tickTaskCooldowns();
-      }, 1000);
-
-      setInterval(function () {
-        syncIncomingReferralRewards();
-      }, 8000);
-    })();
-  </script>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-brand-600 selection:text-white">
+​<!-- Toast Notification Container (no alert/confirm) -->
+<div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+​<!-- Top Navigation Header -->
+<header class="sticky top-0 z-40 w-full border-b border-slate-200/85 dark:border-slate-800/85 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+<!-- Brand Logo -->
+<a href="#" class="flex items-center gap-2.5 shrink-0 group">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
+<i class="fa-solid fa-play text-xs ml-0.5"></i>
+</div>
+<div class="leading-none">
+<span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
+Link<span class="text-brand-600 dark:text-brand-400">Pulse</span>
+</span>
+<span class="block text-[10px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400 mt-0.5">
+9:16 Card & URL Studio
+</span>
+</div>
+</a>
+​<!-- Right Controls: Theme Toggle + Log in / Sign up -->
+<div class="flex items-center gap-2 sm:gap-3">
+<button
+type="button"
+id="theme-toggle-btn"
+onclick="toggleTheme()"
+aria-label="Toggle Light or Dark Theme"
+class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+>
+<i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+</button>
+​<button
+type="button"
+onclick="openAuthModal('login')"
+class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+>
+Log in
+</button>
+​<button
+type="button"
+onclick="openAuthModal('signup')"
+class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-sm shadow-brand-500/25 transition-all active:scale-95 cursor-pointer"
+>
+Sign up
+</button>
+</div>
+</div>
+</header>
+​<!-- Main Workspace -->
+<main class="studio-bg py-7 sm:py-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+​<!-- Hero Summary -->
+<div class="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm mb-3">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Clean Video Play Button · Customizable Frame · .com Short Link</span>
+</div>
+<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+9:16 Play Card & <span class="text-brand-600 dark:text-brand-400">.com Short Link</span> Studio
+</h1>
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+Upload a gallery photo, select a frame icon (<span class="font-semibold">9:16, 1:1, 4:5, 16:9, Custom</span>), customize the clean circular play button, set <span class="font-semibold">HH:MM:SS</span> duration with a red bottom scrubber, and generate a short <span class="font-semibold">.com</span> link.
+</p>
+</div>
+​<!-- Two-Column Studio Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+​<!-- Left Column: Controls & Link Form (7 cols) -->
+<section class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-5 sm:p-7">
+<form id="studio-form" onsubmit="handleGenerateLink(event)" class="space-y-5">
+​<!-- 1. Direct Gallery Upload -->
+<div>
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+1. Upload Gallery Image
+</label>
+<button
+type="button"
+onclick="clearGalleryImage()"
+class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+>
+Clear Image
+</button>
+</div>
+​<div
+id="gallery-dropzone"
+onclick="triggerGalleryUpload()"
+ondragover="handleDragOver(event)"
+ondragleave="handleDragLeave()"
+ondrop="handleDrop(event)"
+class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-slate-50 dark:bg-slate-950/60 p-5 text-center transition-all group"
+>
+<input
+type="file"
+id="gallery-file-input"
+accept="image/*"
+onchange="handleFileInputChange(event)"
+class="hidden"
+/>
+<div class="w-11 h-11 rounded-2xl bg-brand-100 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
+<i class="fa-solid fa-images text-lg"></i>
+</div>
+<p id="gallery-file-label" class="text-sm font-bold text-slate-800 dark:text-slate-200">
+Choose from Gallery or drag & drop an image
+</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+JPG, PNG, WEBP, GIF · Fits cleanly inside your chosen frame ratio
+</p>
+</div>
+</div>
+​<!-- 1B. Frame Selector with Dedicated Frame Icons & Custom Ratio -->
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
+<div class="flex items-center justify-between gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+Frame Selector (Icon & Ratio)
+</label>
+<span id="active-frame-ratio-badge" class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">
+9:16
+</span>
+</div>
+​<div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+<!-- 9:16 Vertical Frame Icon -->
+<button
+type="button"
+id="frame-preset-9-16"
+onclick="setFramePreset('9:16')"
+class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+>
+<span class="w-3.5 h-6 rounded-[3px] border-2 border-current inline-block"></span>
+<span class="text-[10px] sm:text-[11px] font-bold">9:16</span>
+</button>
+​<!-- 1:1 Square Frame Icon -->
+<button
+type="button"
+id="frame-preset-1-1"
+onclick="setFramePreset('1:1')"
+class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+>
+<span class="w-[18px] h-[18px] rounded-[3px] border-2 border-current inline-block"></span>
+<span class="text-[10px] sm:text-[11px] font-bold">1:1</span>
+</button>
+​<!-- 4:5 Portrait Frame Icon -->
+<button
+type="button"
+id="frame-preset-4-5"
+onclick="setFramePreset('4:5')"
+class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+>
+<span class="w-4 h-5 rounded-[3px] border-2 border-current inline-block"></span>
+<span class="text-[10px] sm:text-[11px] font-bold">4:5</span>
+</button>
+​<!-- 16:9 Landscape Frame Icon -->
+<button
+type="button"
+id="frame-preset-16-9"
+onclick="setFramePreset('16:9')"
+class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+>
+<span class="w-6 h-3.5 rounded-[3px] border-2 border-current inline-block"></span>
+<span class="text-[10px] sm:text-[11px] font-bold">16:9</span>
+</button>
+​<!-- Custom Frame Icon -->
+<button
+type="button"
+id="frame-preset-custom"
+onclick="setFramePreset('custom')"
+class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+>
+<span class="w-5 h-4 rounded-[3px] border-2 border-dashed border-current flex items-center justify-center text-[9px] font-extrabold leading-none">+</span>
+<span class="text-[10px] sm:text-[11px] font-bold">Custom</span>
+</button>
+</div>
+​<!-- Custom Width & Height Ratio Inputs -->
+<div id="custom-ratio-controls" class="hidden grid-cols-2 gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+<div>
+<label for="custom-ratio-w" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+Width Ratio
+</label>
+<input
+type="number"
+id="custom-ratio-w"
+min="1"
+max="100"
+value="3"
+oninput="applyCustomFrameRatio()"
+class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+<div>
+<label for="custom-ratio-h" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+Height Ratio
+</label>
+<input
+type="number"
+id="custom-ratio-h"
+min="1"
+max="100"
+value="4"
+oninput="applyCustomFrameRatio()"
+class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+</div>
+</div>
+​<!-- 2. Clean Video Play Button Customization -->
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+2. Clean Play Button Controls
+</label>
+​<div class="flex items-center gap-2">
+<!-- Play Button Show/Hide Toggle -->
+<button
+type="button"
+id="play-visibility-btn"
+onclick="togglePlayVisibility()"
+class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer"
+>
+<i id="play-visibility-icon" class="fa-solid fa-eye"></i>
+<span id="play-visibility-text">Play Button: ON</span>
+</button>
+​<!-- Animation On/Off Toggle -->
+<button
+type="button"
+id="animation-toggle-btn"
+onclick="togglePlayAnimation()"
+class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer"
+>
+<i id="animation-toggle-icon" class="fa-solid fa-wand-magic-sparkles"></i>
+<span id="animation-toggle-text">Animation: ON</span>
+</button>
+</div>
+</div>
+​<!-- Zoom Slider + Play Icon Color Picker & Presets -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<!-- Zoom / Scale -->
+<div>
+<div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+<span>Zoom / Size</span>
+<span id="zoom-percent-label" class="font-mono text-brand-600 dark:text-brand-400">100%</span>
+</div>
+<input
+type="range"
+id="play-zoom-input"
+min="60"
+max="160"
+step="2"
+value="100"
+oninput="setPlayZoom(this.value)"
+class="studio-slider w-full"
+/>
+<div class="flex justify-between text-[10px] text-slate-400 mt-1">
+<span>60%</span>
+<span>110%</span>
+<span>160%</span>
+</div>
+</div>
+​<!-- Inner Play Triangle Color Picker & Presets -->
+<div>
+<div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+<span>Play Icon Color</span>
+<span id="play-color-hex" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">#FFFFFF</span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<button
+type="button"
+onclick="setPlayColor('#ffffff')"
+aria-label="Clean White"
+class="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-600 shadow cursor-pointer hover:scale-110 transition-transform"
+style="background-color: #ffffff;"
+></button>
+<button
+type="button"
+onclick="setPlayColor('#38bdf8')"
+aria-label="Sky Blue"
+class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
+style="background-color: #38bdf8;"
+></button>
+<button
+type="button"
+onclick="setPlayColor('#ff2e4c')"
+aria-label="Crimson Red"
+class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
+style="background-color: #ff2e4c;"
+></button>
+<button
+type="button"
+onclick="setPlayColor('#22c55e')"
+aria-label="Emerald Green"
+class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
+style="background-color: #22c55e;"
+></button>
+<button
+type="button"
+onclick="setPlayColor('#facc15')"
+aria-label="Amber Gold"
+class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
+style="background-color: #facc15;"
+></button>
+<input
+type="color"
+id="play-color-picker"
+value="#ffffff"
+oninput="setPlayColor(this.value)"
+aria-label="Custom play triangle color"
+class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0.5"
+/>
+</div>
+</div>
+</div>
+</div>
+​<!-- 3. Custom Duration (Hours, Minutes, Seconds) & YouTube Scrubber Progress -->
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+<div class="flex items-center justify-between gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+3. Video Duration & Red Scrubber Bar
+</label>
+<span id="scrubber-pct-label" class="text-xs font-mono font-bold text-red-600 dark:text-red-400">35%</span>
+</div>
+​<div class="grid grid-cols-3 gap-3">
+<div>
+<label for="duration-hours" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+Hours (ঘণ্টা)
+</label>
+<input
+type="number"
+id="duration-hours"
+min="0"
+max="99"
+value="01"
+oninput="syncDurationAndScrubber()"
+class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+​<div>
+<label for="duration-minutes" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+Minutes (মিনিট)
+</label>
+<input
+type="number"
+id="duration-minutes"
+min="0"
+max="59"
+value="30"
+oninput="syncDurationAndScrubber()"
+class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+​<div>
+<label for="duration-seconds" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+Seconds (সেকেন্ড)
+</label>
+<input
+type="number"
+id="duration-seconds"
+min="0"
+max="59"
+value="00"
+oninput="syncDurationAndScrubber()"
+class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+</div>
+​<div>
+<input
+type="range"
+id="scrubber-slider"
+min="0"
+max="100"
+value="35"
+oninput="syncDurationAndScrubber()"
+class="studio-slider w-full"
+/>
+</div>
+</div>
+​<!-- 4. Custom Card Title (Hidden unless user types text) -->
+<div>
+<label for="card-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+4. Card Title (Only shown below frame when typed)
+</label>
+<input
+type="text"
+id="card-title-input"
+value=""
+maxlength="110"
+placeholder="Enter your custom card title..."
+oninput="syncCardTitle()"
+class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+/>
+</div>
+​<!-- 5. Destination / Adsterra URL & .com Domain Selector -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+<div class="sm:col-span-7">
+<label for="destination-url-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+5. Adsterra / Destination URL
+</label>
+<input
+type="url"
+id="destination-url-input"
+required
+value="https://example.com/adsterra-direct-link"
+placeholder="https://your-destination-link.com/..."
+class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+/>
+</div>
+​<div class="sm:col-span-5">
+<label for="domain-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+6. .com Domain
+</label>
+<select
+id="domain-select"
+class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+>
+<option value="linkpulse.com">linkpulse.com</option>
+<option value="clipjetz.com">clipjetz.com</option>
+<option value="reelstream.com">reelstream.com</option>
+<option value="mediapulse.com">mediapulse.com</option>
+</select>
+</div>
+</div>
+​<!-- Submit Button -->
+<button
+type="submit"
+class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
+>
+<i class="fa-solid fa-link"></i>
+<span>Generate Short .com Link</span>
+</button>
+</form>
+</section>
+​<!-- Right Column: Live Frame Preview, Short Link & Recent Links (5 cols) -->
+<section class="lg:col-span-5 space-y-5">
+​<!-- Live Frame Preview Card -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-4 sm:p-5">
+<div class="flex items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+Live Card Preview
+</span>
+<span id="preview-ratio-tag" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+9:16
+</span>
+</div>
+​<button
+type="button"
+onclick="exportCardPng()"
+class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+>
+<i class="fa-solid fa-download text-[11px]"></i>
+<span>Download PNG</span>
+</button>
+</div>
+​<!-- Dynamic Frame Container -->
+<div id="preview-frame-shell" class="max-w-[290px] mx-auto rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-lg transition-all duration-200">
+<div
+id="preview-aspect-box"
+style="aspect-ratio: 9 / 16;"
+class="relative w-full bg-slate-900 overflow-hidden select-none transition-all duration-200"
+>
+<!-- Uploaded Image -->
+<img
+id="preview-card-image"
+src=""
+alt="Uploaded Card Preview"
+class="hidden w-full h-full object-cover"
+/>
+​<!-- Clean Placeholder Before Upload -->
+<div
+id="preview-empty-state"
+class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-900 via-indigo-950/60 to-slate-950 text-slate-300"
+>
+<div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-3">
+<i class="fa-solid fa-photo-film text-2xl text-indigo-300"></i>
+</div>
+<p class="text-xs font-bold text-white">No Image Selected</p>
+<p class="text-[11px] text-slate-400 mt-1">Upload a gallery photo to preview inside your frame</p>
+</div>
+​<!-- Subtle Bottom Scrim for Timestamp & Red Scrubber Visibility -->
+<div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none"></div>
+​<!-- Clean Circular Video Play Button Overlay (No social logos or sub-badges) -->
+<div id="play-overlay-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+<div id="play-scale-wrapper" style="transform: scale(1);" class="transition-transform duration-150">
+<div
+id="play-button-element"
+class="w-20 h-20 rounded-full flex items-center justify-center play-pulse-active"
+style="background: rgba(15, 23, 42, 0.58); border: 2.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px);"
+>
+<svg id="play-triangle-svg" width="32" height="32" viewBox="0 0 24 24" class="translate-x-0.5" aria-hidden="true">
+<polygon id="play-triangle-shape" points="6,4 20,12 6,20" fill="#FFFFFF" />
+</svg>
+</div>
+</div>
+</div>
+​<!-- Clean Rounded HH:MM:SS Timestamp Pill (No clock icon or heavy box) -->
+<div class="absolute bottom-3.5 right-3 z-20 pointer-events-none">
+<span
+id="duration-display-text"
+class="inline-block px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-[2px] text-[11px] font-mono font-semibold text-white/95 tracking-wide drop-shadow"
+>01:30:00</span>
+</div>
+​<!-- YouTube-Style Red Scrubber Bar Along Bottom Edge -->
+<div
+id="yt-scrubber-track"
+onmousedown="startScrubbing(event)"
+ontouchstart="startScrubbing(event)"
+title="Drag or click to adjust progress"
+class="yt-scrubber-track"
+>
+<div id="yt-scrubber-fill" class="yt-scrubber-fill" style="width: 35%;">
+<span class="yt-scrubber-knob"></span>
+</div>
+</div>
+</div>
+​<!-- Optional Title Footer Below Frame (Only visible when user types a title) -->
+<div
+id="preview-title-footer"
+class="hidden px-4 py-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800"
+>
+<p id="preview-title-output" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-words"></p>
+</div>
+</div>
+</div>
+​<!-- Generated Short .com URL Result Card -->
+<div
+id="short-link-result"
+class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-5 space-y-3 animate-pop"
+>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check"></i> Short .com Link Ready
+</span>
+<span id="result-domain-badge" class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400"></span>
+</div>
+​<div class="flex items-center gap-2 p-2 pl-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+<a
+id="generated-url-anchor"
+href="#"
+target="_blank"
+rel="noopener noreferrer"
+class="flex-1 font-mono font-bold text-xs sm:text-sm text-brand-600 dark:text-brand-400 truncate hover:underline"
+></a>
+<button
+type="button"
+onclick="copyActiveShortUrl()"
+class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors cursor-pointer"
+>
+<i class="fa-regular fa-copy mr-1"></i> Copy
+</button>
+</div>
+</div>
+​<!-- Recent Links List -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5">
+<div class="flex items-center justify-between gap-2 mb-3">
+<div>
+<h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Links</h2>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Saved locally in your browser</p>
+</div>
+<button
+type="button"
+onclick="clearRecentLinks()"
+class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
+>
+Clear All
+</button>
+</div>
+​<ul id="recent-links-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
+</div>
+​</section>
+</div>
+</div>
+</main>
+​<!-- Demo Sign Up / Log In Modal -->
+<div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+<div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 relative animate-pop">
+<button
+type="button"
+onclick="closeAuthModal()"
+aria-label="Close modal"
+class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
+>
+<i class="fa-solid fa-xmark"></i>
+</button>
+​<div class="mb-4">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 mb-2">
+Demo UI
+</span>
+<h3 id="auth-modal-heading" class="text-xl font-extrabold text-slate-900 dark:text-white">
+Create your account
+</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+Interactive authentication preview. Full backend user accounts and database sync can be connected next.
+</p>
+</div>
+​<form onsubmit="submitDemoAuth(event)" class="space-y-3">
+<div id="auth-name-field">
+<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+<input
+type="text"
+placeholder="Your name"
+class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email</label>
+<input
+type="email"
+required
+placeholder="you@example.com"
+class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+<input
+type="password"
+required
+placeholder="••••••••"
+class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+/>
+</div>
+​<button
+type="submit"
+id="auth-submit-button"
+class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-md transition-all cursor-pointer mt-2"
+>
+Sign up (Demo)
+</button>
+</form>
+​<div class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+<span id="auth-toggle-copy">Already have a demo account?</span>
+<button
+type="button"
+onclick="switchAuthMode()"
+id="auth-toggle-link"
+class="font-bold text-brand-600 dark:text-brand-400 hover:underline ml-1 cursor-pointer"
+>
+Log in
+</button>
+</div>
+</div>
+</div>
+​<script>
+const STORAGE_KEY = 'linkpulse_studio_recent_v3';
+​const state = {
+imageSrc: '',
+imageName: '',
+framePreset: '9:16',   // '9:16' | '1:1' | '4:5' | '16:9' | 'custom'
+ratioW: 9,
+ratioH: 16,
+showPlayButton: true,
+playZoom: 100,         // 60..160
+playColor: '#FFFFFF',
+playAnimation: true,
+hours: 1,
+minutes: 30,
+seconds: 0,
+scrubberPct: 35,
+title: '',
+activeShortUrl: '',
+authMode: 'signup',
+recentLinks: []
+};
+​// Toast Notification Helper
+function showToast(message, type = 'info') {
+const container = document.getElementById('toast-container');
+if (!container) return;
+​const palette = {
+success: 'bg-emerald-600 text-white',
+error: 'bg-rose-600 text-white',
+info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+};
+​const toast = document.createElement('div');
+toast.className = pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 animate-pop ${palette[type] || palette.info};
+toast.textContent = message;
+container.appendChild(toast);
+​setTimeout(() => {
+toast.style.opacity = '0';
+toast.style.transform = 'translateY(6px)';
+toast.style.transition = 'all 0.2s ease';
+setTimeout(() => toast.remove(), 220);
+}, 2600);
+}
+​// Theme Controls
+function initTheme() {
+const saved = localStorage.getItem('linkpulse_theme');
+const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark = saved ? saved === 'dark' : prefersDark;
+document.documentElement.classList.toggle('dark', isDark);
+syncThemeIcon(isDark);
+}
+​function toggleTheme() {
+const isDark = document.documentElement.classList.toggle('dark');
+localStorage.setItem('linkpulse_theme', isDark ? 'dark' : 'light');
+syncThemeIcon(isDark);
+}
+​function syncThemeIcon(isDark) {
+const icon = document.getElementById('theme-icon');
+if (!icon) return;
+icon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+}
+​// Frame Preset & Custom Ratio Controls
+function setFramePreset(preset) {
+const presets = {
+'9:16': [9, 16],
+'1:1': [1, 1],
+'4:5': [4, 5],
+'16:9': [16, 9]
+};
+​state.framePreset = preset;
+const customBox = document.getElementById('custom-ratio-controls');
+​if (preset === 'custom') {
+if (customBox) {
+customBox.classList.remove('hidden');
+customBox.classList.add('grid');
+}
+applyCustomFrameRatio();
+} else {
+if (customBox) {
+customBox.classList.add('hidden');
+customBox.classList.remove('grid');
+}
+const [w, h] = presets[preset] || [9, 16];
+state.ratioW = w;
+state.ratioH = h;
+}
+​syncFrameSelectorUI();
+syncPreviewAspectRatio();
+}
+​function applyCustomFrameRatio() {
+const wInput = document.getElementById('custom-ratio-w');
+const hInput = document.getElementById('custom-ratio-h');
+const w = Math.max(1, Math.min(100, parseInt(wInput?.value, 10) || 3));
+const h = Math.max(1, Math.min(100, parseInt(hInput?.value, 10) || 4));
+if (wInput) wInput.value = w;
+if (hInput) hInput.value = h;
+state.ratioW = w;
+state.ratioH = h;
+syncPreviewAspectRatio();
+}
+​function syncFrameSelectorUI() {
+const map = {
+'9:16': 'frame-preset-9-16',
+'1:1': 'frame-preset-1-1',
+'4:5': 'frame-preset-4-5',
+'16:9': 'frame-preset-16-9',
+'custom': 'frame-preset-custom'
+};
+​Object.entries(map).forEach(([key, id]) => {
+const btn = document.getElementById(id);
+if (!btn) return;
+if (state.framePreset === key) {
+btn.className =
+'py-2.5 px-1.5 rounded-xl border border-brand-600 bg-brand-600 text-white shadow-sm flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer';
+} else {
+btn.className =
+'py-2.5 px-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-400 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer';
+}
+});
+}
+​function syncPreviewAspectRatio() {
+const box = document.getElementById('preview-aspect-box');
+const shell = document.getElementById('preview-frame-shell');
+const badge = document.getElementById('active-frame-ratio-badge');
+const tag = document.getElementById('preview-ratio-tag');
+​const ratioLabel = ${state.ratioW}:${state.ratioH};
+if (box) {
+box.style.aspectRatio = ${state.ratioW} / ${state.ratioH};
+}
+if (shell) {
+const isWide = state.ratioW > state.ratioH * 1.15;
+shell.style.maxWidth = isWide ? '380px' : '290px';
+}
+if (badge) badge.textContent = ratioLabel;
+if (tag) tag.textContent = ratioLabel;
+}
+​// Gallery Image Upload Controls
+function triggerGalleryUpload() {
+const input = document.getElementById('gallery-file-input');
+if (input) input.click();
+}
+​function handleFileInputChange(e) {
+const file = e.target.files && e.target.files[0];
+if (file) loadGalleryFile(file);
+}
+​function handleDragOver(e) {
+e.preventDefault();
+document.getElementById('gallery-dropzone')?.classList.add('border-brand-500', 'bg-brand-50/40');
+}
+​function handleDragLeave() {
+document.getElementById('gallery-dropzone')?.classList.remove('border-brand-500', 'bg-brand-50/40');
+}
+​function handleDrop(e) {
+e.preventDefault();
+handleDragLeave();
+const file = e.dataTransfer?.files && e.dataTransfer.files[0];
+if (file) loadGalleryFile(file);
+}
+​function applyPreviewImageDataUrl(src, fileName) {
+state.imageSrc = src;
+state.imageName = fileName;
+​const img = document.getElementById('preview-card-image');
+const empty = document.getElementById('preview-empty-state');
+const label = document.getElementById('gallery-file-label');
+​if (img) {
+img.src = src;
+img.classList.remove('hidden');
+img.style.display = 'block';
+img.style.opacity = '1';
+}
+if (empty) {
+empty.classList.add('hidden');
+}
+if (label) {
+label.textContent = fileName;
+}
+}
+​function loadGalleryFile(file) {
+if (!file.type || !file.type.startsWith('image/')) {
+showToast('Please select a valid image file.', 'error');
+return;
+}
+​const objectUrl = URL.createObjectURL ? URL.createObjectURL(file) : '';
+const reader = new FileReader();
+​reader.onload = (ev) => {
+const result = ev.target && ev.target.result;
+if (typeof result === 'string' && result.length > 0) {
+applyPreviewImageDataUrl(result, file.name);
+showToast('Gallery image loaded!', 'success');
+} else if (objectUrl) {
+applyPreviewImageDataUrl(objectUrl, file.name);
+showToast('Gallery image loaded!', 'success');
+}
+};
+​reader.onerror = () => {
+if (objectUrl) {
+applyPreviewImageDataUrl(objectUrl, file.name);
+showToast('Gallery image loaded!', 'success');
+} else {
+showToast('Failed to read image file.', 'error');
+}
+};
+​try {
+reader.readAsDataURL(file);
+} catch (_) {
+if (objectUrl) {
+applyPreviewImageDataUrl(objectUrl, file.name);
+showToast('Gallery image loaded!', 'success');
+}
+}
+}
+​function clearGalleryImage() {
+state.imageSrc = '';
+state.imageName = '';
+const input = document.getElementById('gallery-file-input');
+if (input) input.value = '';
+const img = document.getElementById('preview-card-image');
+const empty = document.getElementById('preview-empty-state');
+const label = document.getElementById('gallery-file-label');
+if (img) {
+img.src = '';
+img.classList.add('hidden');
+}
+if (empty) {
+empty.classList.remove('hidden');
+}
+if (label) {
+label.textContent = 'Choose from Gallery or drag & drop an image';
+}
+}
+​// Clean Circular Video Play Button Controls
+function togglePlayVisibility() {
+state.showPlayButton = !state.showPlayButton;
+syncPlayVisibilityUI();
+syncPlayButtonVisual();
+}
+​function syncPlayVisibilityUI() {
+const btn = document.getElementById('play-visibility-btn');
+const icon = document.getElementById('play-visibility-icon');
+const text = document.getElementById('play-visibility-text');
+const layer = document.getElementById('play-overlay-layer');
+​if (layer) {
+layer.classList.toggle('hidden', !state.showPlayButton);
+}
+if (text) {
+text.textContent = state.showPlayButton ? 'Play Button: ON' : 'Play Button: OFF';
+}
+if (icon) {
+icon.className = state.showPlayButton ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+}
+if (btn) {
+btn.className = state.showPlayButton
+? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-all flex items-center gap-1.5 cursor-pointer'
+: 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1.5 cursor-pointer';
+}
+}
+​function setPlayZoom(val) {
+const num = Math.max(60, Math.min(160, parseInt(val, 10) || 100));
+state.playZoom = num;
+const label = document.getElementById('zoom-percent-label');
+const input = document.getElementById('play-zoom-input');
+if (label) label.textContent = ${num}%;
+if (input && parseInt(input.value, 10) !== num) input.value = num;
+syncPlayButtonVisual();
+}
+​function setPlayColor(hex) {
+if (!hex) return;
+state.playColor = hex.toUpperCase();
+const hexLabel = document.getElementById('play-color-hex');
+const picker = document.getElementById('play-color-picker');
+if (hexLabel) hexLabel.textContent = state.playColor;
+if (picker && picker.value.toUpperCase() !== state.playColor) picker.value = state.playColor;
+syncPlayButtonVisual();
+}
+​function togglePlayAnimation() {
+state.playAnimation = !state.playAnimation;
+syncAnimationToggleUI();
+syncPlayButtonVisual();
+}
+​function syncAnimationToggleUI() {
+const btn = document.getElementById('animation-toggle-btn');
+const text = document.getElementById('animation-toggle-text');
+if (text) text.textContent = state.playAnimation ? 'Animation: ON' : 'Animation: OFF';
+if (btn) {
+btn.className = state.playAnimation
+? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-brand-500/40 bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 transition-all flex items-center gap-1.5 cursor-pointer'
+: 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1.5 cursor-pointer';
+}
+}
+​function syncPlayButtonVisual() {
+const wrapper = document.getElementById('play-scale-wrapper');
+const el = document.getElementById('play-button-element');
+const triangle = document.getElementById('play-triangle-shape');
+if (!wrapper || !el) return;
+​wrapper.style.transform = scale(${state.playZoom / 100});
+el.classList.toggle('play-pulse-active', state.playAnimation);
+if (triangle) {
+triangle.setAttribute('fill', state.playColor);
+}
+}
+​// Duration & YouTube Scrubber Controls
+function pad2(n) {
+return String(Math.max(0, parseInt(n, 10) || 0)).padStart(2, '0');
+}
+​function formatHMS(h, m, s) {
+return ${pad2(h)}:${pad2(m)}:${pad2(s)};
+}
+​function syncDurationAndScrubber() {
+const hInput = document.getElementById('duration-hours');
+const mInput = document.getElementById('duration-minutes');
+const sInput = document.getElementById('duration-seconds');
+const slider = document.getElementById('scrubber-slider');
+​const h = Math.max(0, Math.min(99, parseInt(hInput?.value, 10) || 0));
+const m = Math.max(0, Math.min(59, parseInt(mInput?.value, 10) || 0));
+const s = Math.max(0, Math.min(59, parseInt(sInput?.value, 10) || 0));
+const pct = Math.max(0, Math.min(100, parseInt(slider?.value, 10) || 0));
+​state.hours = h;
+state.minutes = m;
+state.seconds = s;
+state.scrubberPct = pct;
+​if (hInput) hInput.value = pad2(h);
+if (mInput) mInput.value = pad2(m);
+if (sInput) sInput.value = pad2(s);
+if (slider) slider.value = pct;
+​const timeDisplay = document.getElementById('duration-display-text');
+const pctLabel = document.getElementById('scrubber-pct-label');
+const fill = document.getElementById('yt-scrubber-fill');
+​if (timeDisplay) timeDisplay.textContent = formatHMS(h, m, s);
+if (pctLabel) pctLabel.textContent = ${pct}%;
+if (fill) fill.style.width = ${pct}%;
+}
+​// Interactive Drag/Click on Preview Scrubber Bar
+let isScrubbing = false;
+​function startScrubbing(e) {
+e.preventDefault();
+e.stopPropagation();
+isScrubbing = true;
+const track = document.getElementById('yt-scrubber-track');
+if (track) track.classList.add('scrubbing');
+updateScrubberFromPointer(e);
+window.addEventListener('mousemove', updateScrubberFromPointer);
+window.addEventListener('touchmove', updateScrubberFromPointer, { passive: false });
+window.addEventListener('mouseup', stopScrubbing);
+window.addEventListener('touchend', stopScrubbing);
+}
+​function updateScrubberFromPointer(e) {
+if (!isScrubbing) return;
+if (e.cancelable) e.preventDefault();
+const track = document.getElementById('yt-scrubber-track');
+if (!track) return;
+const rect = track.getBoundingClientRect();
+const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+const ratio = (clientX - rect.left) / Math.max(1, rect.width);
+const pct = Math.round(Math.max(0, Math.min(100, ratio * 100)));
+const slider = document.getElementById('scrubber-slider');
+if (slider) slider.value = pct;
+syncDurationAndScrubber();
+}
+​function stopScrubbing() {
+isScrubbing = false;
+const track = document.getElementById('yt-scrubber-track');
+if (track) track.classList.remove('scrubbing');
+window.removeEventListener('mousemove', updateScrubberFromPointer);
+window.removeEventListener('touchmove', updateScrubberFromPointer);
+window.removeEventListener('mouseup', stopScrubbing);
+window.removeEventListener('touchend', stopScrubbing);
+}
+​// Custom Card Title (Only visible when non-empty text is entered)
+function syncCardTitle() {
+const input = document.getElementById('card-title-input');
+const footer = document.getElementById('preview-title-footer');
+const output = document.getElementById('preview-title-output');
+const raw = input ? input.value : '';
+state.title = raw.trim();
+​if (state.title.length > 0) {
+if (output) output.textContent = state.title;
+if (footer) footer.classList.remove('hidden');
+} else {
+if (output) output.textContent = '';
+if (footer) footer.classList.add('hidden');
+}
+}
+​// Short .com URL Generation & Recent Links
+function randomCode(len = 6) {
+const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let out = '';
+for (let i = 0; i < len; i++) {
+out += chars.charAt(Math.floor(Math.random() * chars.length));
+}
+return out;
+}
+​function handleGenerateLink(e) {
+e.preventDefault();
+const destInput = document.getElementById('destination-url-input');
+const domainSelect = document.getElementById('domain-select');
+​const destUrl = destInput ? destInput.value.trim() : '';
+const domain = domainSelect ? domainSelect.value : 'linkpulse.com';
+​if (!destUrl) {
+showToast('Please enter a destination URL.', 'error');
+return;
+}
+​try {
+new URL(destUrl);
+} catch (_) {
+showToast('Enter a valid URL starting with https:// or http://', 'error');
+return;
+}
+​const shortUrl = https://${domain}/${randomCode(6)};
+state.activeShortUrl = shortUrl;
+​const resultBox = document.getElementById('short-link-result');
+const anchor = document.getElementById('generated-url-anchor');
+const domainBadge = document.getElementById('result-domain-badge');
+​if (anchor) {
+anchor.textContent = shortUrl;
+anchor.href = destUrl;
+}
+if (domainBadge) {
+domainBadge.textContent = domain;
+}
+if (resultBox) {
+resultBox.classList.remove('hidden');
+}
+​const item = {
+id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+shortUrl,
+destUrl,
+title: state.title || 'Untitled Card',
+duration: formatHMS(state.hours, state.minutes, state.seconds),
+ratio: ${state.ratioW}:${state.ratioH},
+clicks: 0
+};
+​state.recentLinks.unshift(item);
+if (state.recentLinks.length > 25) state.recentLinks.length = 25;
+saveRecentLinks();
+renderRecentLinks();
+copyTextFallback(shortUrl, 'Short .com link generated & copied!');
+}
+​function copyActiveShortUrl() {
+if (!state.activeShortUrl) return;
+copyTextFallback(state.activeShortUrl, 'Copied short URL!');
+}
+​function copyTextFallback(text, successMsg) {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+navigator.clipboard.writeText(text).then(
+() => showToast(successMsg, 'success'),
+() => execCopyFallback(text, successMsg)
+);
+} else {
+execCopyFallback(text, successMsg);
+}
+}
+​function execCopyFallback(text, successMsg) {
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try {
+document.execCommand('copy');
+showToast(successMsg, 'success');
+} catch (_) {
+showToast('Unable to copy automatically.', 'error');
+}
+document.body.removeChild(ta);
+}
+​function simulateClick(id) {
+const target = state.recentLinks.find((l) => l.id === id);
+if (!target) return;
+target.clicks += 1;
+saveRecentLinks();
+renderRecentLinks();
+showToast(+1 click recorded (${target.clicks} total), 'info');
+}
+​function clearRecentLinks() {
+state.recentLinks = [];
+saveRecentLinks();
+renderRecentLinks();
+showToast('Recent links cleared.', 'info');
+}
+​function saveRecentLinks() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state.recentLinks));
+} catch (_) {}
+}
+​function loadRecentLinks() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const parsed = JSON.parse(raw);
+if (Array.isArray(parsed)) state.recentLinks = parsed;
+}
+} catch (_) {
+state.recentLinks = [];
+}
+}
+​function renderRecentLinks() {
+const list = document.getElementById('recent-links-list');
+if (!list) return;
+​if (!state.recentLinks.length) {
+list.innerHTML = <li class="text-xs text-slate-400 dark:text-slate-500 text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl"> No links generated yet. Create a short .com link above. </li>;
+return;
+}
+​list.innerHTML = state.recentLinks
+.map((item) => {
+const safeShort = escapeHtml(item.shortUrl);
+const safeDest = escapeHtml(item.destUrl);
+const safeTitle = escapeHtml(item.title);
+const safeRatio = escapeHtml(item.ratio || '9:16');
+const safeDur = escapeHtml(item.duration || '01:30:00');
+return <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"> <div class="min-w-0 flex-1"> <div class="flex items-center gap-1.5"> <a href="${safeDest}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-xs text-brand-600 dark:text-brand-400 truncate hover:underline"> ${safeShort} </a> <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0"> ${safeRatio} </span> </div> <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5"> ${safeTitle} &middot; <span class="font-mono">${safeDur}</span> </p> </div> <div class="flex items-center gap-1.5 shrink-0"> <button type="button" onclick="simulateClick('${item.id}')" title="Simulate click" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 cursor-pointer" > +${item.clicks} </button> <button type="button" onclick="copyTextFallback('${safeShort}', 'Copied!')" title="Copy short link" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 flex items-center justify-center cursor-pointer" > <i class="fa-regular fa-copy text-xs"></i> </button> </div> </li>;
+})
+.join('');
+}
+​function escapeHtml(str) {
+return String(str)
+.replace(/&/g, '&')
+.replace(/</g, '<')
+.replace(/>/g, '>')
+.replace(/"/g, '"')
+.replace(/'/g, ''');
+}
+​// Export Customized Frame Card as PNG
+function drawRoundedRect(ctx, x, y, w, h, r) {
+const radius = Math.min(r, w / 2, h / 2);
+ctx.beginPath();
+ctx.moveTo(x + radius, y);
+ctx.arcTo(x + w, y, x + w, y + h, radius);
+ctx.arcTo(x + w, y + h, x, y + h, radius);
+ctx.arcTo(x, y + h, x, y, radius);
+ctx.arcTo(x, y, x + w, y, radius);
+ctx.closePath();
+}
+​function exportCardPng() {
+const baseW = 900;
+const aspectRatio = Math.max(0.35, Math.min(2.6, state.ratioW / Math.max(1, state.ratioH)));
+const IMG_W = baseW;
+const IMG_H = Math.round(IMG_W / aspectRatio);
+const hasTitle = state.title.trim().length > 0;
+const FOOTER_H = hasTitle ? 96 : 0;
+​const canvas = document.createElement('canvas');
+canvas.width = IMG_W;
+canvas.height = IMG_H + FOOTER_H;
+const ctx = canvas.getContext('2d');
+if (!ctx) return;
+​const renderFrame = (imgEl) => {
+ctx.fillStyle = '#0f172a';
+ctx.fillRect(0, 0, IMG_W, IMG_H);
+​if (imgEl) {
+const imgRatio = imgEl.naturalWidth / Math.max(1, imgEl.naturalHeight);
+const targetRatio = IMG_W / IMG_H;
+let drawW = IMG_W;
+let drawH = IMG_H;
+let dx = 0;
+let dy = 0;
+​if (imgRatio > targetRatio) {
+drawH = IMG_H;
+drawW = imgRatio * drawH;
+dx = (IMG_W - drawW) / 2;
+} else {
+drawW = IMG_W;
+drawH = drawW / imgRatio;
+dy = (IMG_H - drawH) / 2;
+}
+ctx.drawImage(imgEl, dx, dy, drawW, drawH);
+} else {
+const grad = ctx.createLinearGradient(0, 0, 0, IMG_H);
+grad.addColorStop(0, '#0f172a');
+grad.addColorStop(0.5, '#1e1b4b');
+grad.addColorStop(1, '#020617');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, IMG_W, IMG_H);
+}
+​// Bottom scrim
+const scrim = ctx.createLinearGradient(0, IMG_H - 180, 0, IMG_H);
+scrim.addColorStop(0, 'rgba(0,0,0,0)');
+scrim.addColorStop(1, 'rgba(0,0,0,0.78)');
+ctx.fillStyle = scrim;
+ctx.fillRect(0, IMG_H - 180, IMG_W, 180);
+​// Clean Circular Play Button (no social icons or extra badges)
+if (state.showPlayButton) {
+const s = state.playZoom / 100;
+const r = 74 * s;
+const cx = IMG_W / 2;
+const cy = IMG_H / 2;
+​ctx.save();
+ctx.translate(cx, cy);
+​// Soft outer ring
+ctx.beginPath();
+ctx.arc(0, 0, r + 6 * s, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+ctx.fill();
+​// Translucent dark circle
+ctx.beginPath();
+ctx.arc(0, 0, r, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+ctx.fill();
+ctx.lineWidth = 5 * s;
+ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+ctx.stroke();
+​// Centered clean play triangle
+const triR = 30 * s;
+ctx.beginPath();
+ctx.moveTo(-triR * 0.55 + 4 * s, -triR * 0.75);
+ctx.lineTo(triR * 0.85 + 4 * s, 0);
+ctx.lineTo(-triR * 0.55 + 4 * s, triR * 0.75);
+ctx.closePath();
+ctx.fillStyle = state.playColor;
+ctx.fill();
+​ctx.restore();
+}
+​// Clean rounded HH:MM:SS timestamp pill (no clock icon)
+const timeStr = formatHMS(state.hours, state.minutes, state.seconds);
+ctx.font = '600 28px Inter, monospace';
+const textW = ctx.measureText(timeStr).width;
+const padX = 16;
+const badgeW = textW + padX * 2;
+const badgeH = 42;
+const badgeX = IMG_W - badgeW - 32;
+const badgeY = IMG_H - badgeH - 36;
+​ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+ctx.fill();
+​ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText(timeStr, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+​// YouTube-style Red Scrubber Bar along bottom of image
+const barH = 14;
+const barY = IMG_H - barH;
+ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+ctx.fillRect(0, barY, IMG_W, barH);
+​const fillW = Math.max(0, Math.min(IMG_W, (state.scrubberPct / 100) * IMG_W));
+ctx.fillStyle = '#ff0000';
+ctx.fillRect(0, barY, fillW, barH);
+​ctx.beginPath();
+ctx.arc(fillW, barY + barH / 2, 12, 0, Math.PI * 2);
+ctx.fillStyle = '#ff0000';
+ctx.fill();
+ctx.lineWidth = 3.5;
+ctx.strokeStyle = '#ffffff';
+ctx.stroke();
+​// Optional Title Footer below frame
+if (hasTitle) {
+ctx.fillStyle = '#090d16';
+ctx.fillRect(0, IMG_H, IMG_W, FOOTER_H);
+​ctx.fillStyle = '#ffffff';
+ctx.font = '700 36px Inter, sans-serif';
+ctx.textAlign = 'left';
+ctx.textBaseline = 'middle';
+let displayTitle = state.title;
+const maxW = IMG_W - 84;
+while (displayTitle.length > 1 && ctx.measureText(displayTitle).width > maxW) {
+displayTitle = displayTitle.slice(0, -1);
+}
+if (displayTitle !== state.title) displayTitle += '…';
+ctx.fillText(displayTitle, 42, IMG_H + FOOTER_H / 2);
+}
+​try {
+const dataUrl = canvas.toDataURL('image/png');
+const a = document.createElement('a');
+a.download = linkpulse-${state.ratioW}x${state.ratioH}-${timeStr.replace(/:/g, '-')}.png;
+a.href = dataUrl;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+showToast('Card PNG exported!', 'success');
+} catch (_) {
+showToast('Could not export PNG for this image.', 'error');
+}
+};
+​if (state.imageSrc) {
+const img = new Image();
+img.onload = () => renderFrame(img);
+img.onerror = () => renderFrame(null);
+img.src = state.imageSrc;
+} else {
+renderFrame(null);
+}
+}
+​// Demo Auth Modal Controls
+function openAuthModal(mode) {
+state.authMode = mode === 'login' ? 'login' : 'signup';
+syncAuthModalUI();
+const modal = document.getElementById('auth-modal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+​function closeAuthModal() {
+const modal = document.getElementById('auth-modal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+​function switchAuthMode() {
+state.authMode = state.authMode === 'signup' ? 'login' : 'signup';
+syncAuthModalUI();
+}
+​function syncAuthModalUI() {
+const isSignup = state.authMode === 'signup';
+document.getElementById('auth-modal-heading').textContent = isSignup ? 'Create your account' : 'Log in to your account';
+document.getElementById('auth-name-field').style.display = isSignup ? 'block' : 'none';
+document.getElementById('auth-submit-button').textContent = isSignup ? 'Sign up (Demo)' : 'Log in (Demo)';
+document.getElementById('auth-toggle-copy').textContent = isSignup ? 'Already have a demo account?' : 'Need a demo account?';
+document.getElementById('auth-toggle-link').textContent = isSignup ? 'Log in' : 'Sign up';
+}
+​function submitDemoAuth(e) {
+e.preventDefault();
+closeAuthModal();
+showToast(
+state.authMode === 'signup'
+? 'Demo sign-up preview completed.'
+: 'Demo log-in preview completed.',
+'info'
+);
+}
+​// Boot
+document.addEventListener('DOMContentLoaded', () => {
+initTheme();
+loadRecentLinks();
+renderRecentLinks();
+syncFrameSelectorUI();
+syncPreviewAspectRatio();
+syncPlayVisibilityUI();
+syncAnimationToggleUI();
+setPlayZoom(state.playZoom);
+setPlayColor(state.playColor);
+syncDurationAndScrubber();
+syncCardTitle();
+});
+</script>
 </body>
 </html>

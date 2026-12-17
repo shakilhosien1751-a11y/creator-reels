@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidPreview Studio</title>
+
+  <!-- Dynamic Open Graph & Twitter Card Meta Tags (Updated on Submit) -->
+  <meta id="metaOgTitle" property="og:title" content="Watch Full Video HD" />
+  <meta id="metaOgImage" property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80" />
+  <meta property="og:type" content="video.other" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="metaTwTitle" name="twitter:title" content="Watch Full Video HD" />
+  <meta id="metaTwImage" name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070A12',
+            surface: '#0F1422',
+            neonCyan: '#00F2FE',
+            neonPurple: '#7C3AED',
+          },
+          boxShadow: {
+            cyanGlow: '0 0 28px -6px rgba(0, 242, 254, 0.5)',
+            purpleGlow: '0 0 32px -6px rgba(124, 58, 237, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Deep Obsidian Background with Subtle Neon Grid */
+    body {
+      background-color: #070A12;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 242, 254, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(0, 242, 254, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      color: #F3F4F6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 20, 34, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .glass-input {
+      background: rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      border-color: #00F2FE;
+      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.16);
+      outline: none;
+    }
+
+    /* Custom Neon Range Sliders */
+    input[type="range"].neon-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].neon-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #00F2FE;
+      border: 2px solid #070A12;
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].neon-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].neon-slider.purple::-webkit-slider-thumb {
+      background: #A78BFA;
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.85);
+    }
+
+    /* Frame Glows */
+    .frame-showcase-fb {
+      box-shadow: 0 22px 60px -16px rgba(0, 242, 254, 0.28), 0 0 0 1px rgba(0, 242, 254, 0.3);
+    }
+    .frame-showcase-tw {
+      box-shadow: 0 22px 60px -16px rgba(124, 58, 237, 0.38), 0 0 0 1px rgba(124, 58, 237, 0.36);
+    }
+
+    /* Toast Animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: slideUpFade 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neonCyan/30 selection:text-white">
+
+  <!-- Optional Redirect Splash Overlay (shown when opened with ?to=<url>&img=<img>) -->
+  <div id="redirectSplash" class="hidden fixed inset-0 z-50 bg-obsidian flex flex-col items-center justify-center p-6 text-center space-y-4">
+    <div class="w-full max-w-sm rounded-2xl overflow-hidden border border-neonCyan/30 shadow-cyanGlow bg-surface">
+      <img id="splashImg" src="" alt="Preview" class="w-full aspect-video object-cover" />
+    </div>
+    <div class="flex items-center gap-2.5 text-sm font-semibold text-neonCyan">
+      <span class="w-2.5 h-2.5 rounded-full bg-neonCyan animate-ping"></span>
+      <span>Redirecting to destination...</span>
+    </div>
+  </div>
+
+  <!-- Clean Single-Column Mobile-Friendly Workspace -->
+  <main class="max-w-lg mx-auto px-4 py-5 sm:py-8 space-y-5">
+
+    <!-- 1. TOP INPUT CARD -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4">
+      <div>
+        <label for="imageUrlInput" class="block text-xs font-semibold text-gray-200 mb-1.5">
+          Image Link (URL)
+        </label>
+        <input
+          id="imageUrlInput"
+          type="url"
+          placeholder="https://example.com/your-image.jpg"
+          class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder-gray-500"
+        />
+      </div>
+
+      <div>
+        <label for="targetUrlInput" class="block text-xs font-semibold text-gray-200 mb-1.5">
+          Target / Adsterra Link (URL)
+        </label>
+        <input
+          id="targetUrlInput"
+          type="url"
+          placeholder="https://your-adsterra-or-target-link.com"
+          class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder-gray-500"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label for="cardTitleInput" class="block text-xs font-semibold text-gray-200 mb-1.5">
+            Card Title <span class="text-gray-500 font-normal">(Optional)</span>
+          </label>
+          <input
+            id="cardTitleInput"
+            type="text"
+            maxlength="120"
+            value="Watch Full Video HD"
+            placeholder="Watch Full Video..."
+            class="glass-input w-full px-3.5 py-2 rounded-xl text-sm text-white placeholder-gray-500"
+          />
+        </div>
+        <div>
+          <label for="durationInput" class="block text-xs font-semibold text-gray-200 mb-1.5">
+            Duration
+          </label>
+          <input
+            id="durationInput"
+            type="text"
+            maxlength="12"
+            value="04:28"
+            placeholder="04:28"
+            class="glass-input w-full px-3.5 py-2 rounded-xl text-sm font-mono text-white placeholder-gray-500"
+          />
+        </div>
+      </div>
+
+      <!-- Prominent Glowing Submit Button -->
+      <button
+        type="button"
+        id="generateBtn"
+        class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide text-obsidian bg-gradient-to-r from-neonCyan via-cyan-300 to-purple-400 hover:brightness-110 active:scale-[0.99] transition shadow-cyanGlow flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <span>Submit / Generate Short Link</span>
+      </button>
+    </section>
+
+    <!-- 2. GENERATED CUSTOM SHORT LINK CARD (ONLY full-width Copy Link button) -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-gray-200">Custom Short Link</span>
+        <span id="syncStatusBadge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Preview Synced</span>
+        </span>
+      </div>
+
+      <input
+        id="generatedShortUrl"
+        type="text"
+        readonly
+        placeholder="Click Submit above to generate your short link..."
+        class="glass-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-neonCyan font-semibold placeholder-gray-500"
+      />
+
+      <button
+        type="button"
+        id="copyShortUrlBtn"
+        class="w-full py-2.5 px-4 rounded-xl bg-neonCyan text-obsidian font-extrabold text-xs hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <span id="copyBtnLabel">Copy Link</span>
+      </button>
+
+      <p class="text-[11px] leading-relaxed text-gray-400 pt-0.5">
+        Note: Client-side preview links require a real hosted backend server to display <span class="font-mono text-gray-300">og:image</span> previews on Facebook and Twitter/X.
+      </p>
+    </section>
+
+    <!-- 3. FRAME & OVERLAY CONTROLS CARD (Starts directly with Platform Switcher) -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-2xl space-y-5">
+      <!-- Platform Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-obsidian/85 border border-white/10">
+        <button
+          type="button"
+          id="tabFacebook"
+          class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-gradient-to-r from-[#1877F2]/95 to-[#00F2FE]/80 text-white shadow-lg"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span>Facebook 9:16</span>
+        </button>
+        <button
+          type="button"
+          id="tabTwitter"
+          class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-gray-400 hover:text-white"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>Twitter/X 16:9</span>
+        </button>
+      </div>
+
+      <!-- Play Button Zoom -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="playZoomSlider" class="text-xs font-semibold text-gray-200">
+            Play Button Zoom
+          </label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="playZoomOut" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center transition">−</button>
+            <span id="playZoomValue" class="w-11 text-center text-xs font-mono text-neonCyan font-semibold">100%</span>
+            <button type="button" id="playZoomIn" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center transition">+</button>
+          </div>
+        </div>
+        <input id="playZoomSlider" type="range" min="45" max="175" value="100" class="neon-slider" />
+      </div>
+
+      <!-- Background Image Zoom -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="imageZoomSlider" class="text-xs font-semibold text-gray-200">
+            Background Image Zoom
+          </label>
+          <span id="imageZoomValue" class="text-xs font-mono text-purple-300 font-semibold">100%</span>
+        </div>
+        <input id="imageZoomSlider" type="range" min="100" max="180" value="100" class="neon-slider purple" />
+      </div>
+
+      <!-- Timeline Progress Bar Toggle + Scrubber -->
+      <div class="p-3.5 rounded-xl bg-obsidian/65 border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-gray-200">Timeline Progress Bar</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="timelineToggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-9 h-5 bg-white/15 rounded-full peer peer-checked:bg-neonCyan transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+        <div id="timelineControlsBody" class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-gray-400">
+            <span>Scrubber Position</span>
+            <span id="timelineProgressValue" class="font-mono text-gray-200">38%</span>
+          </div>
+          <input id="timelineProgressSlider" type="range" min="5" max="95" value="38" class="neon-slider" />
+        </div>
+      </div>
+
+      <!-- Overlay Badge Controls -->
+      <div class="p-3.5 rounded-xl bg-obsidian/65 border border-purple-500/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-purple-200">Overlay Badge</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="overlayBadgeToggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-9 h-5 bg-white/15 rounded-full peer peer-checked:bg-neonPurple transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+
+        <div id="overlayBadgeBody" class="space-y-3">
+          <input
+            id="overlayBadgeTextInput"
+            type="text"
+            maxlength="20"
+            value="HD 1080p"
+            placeholder="HD 1080p"
+            class="glass-input w-full px-3 py-1.5 rounded-lg text-xs font-mono text-white placeholder-gray-500"
+          />
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-gray-300">Badge Zoom</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="badgeZoomOut" class="w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-bold">−</button>
+                <span id="badgeZoomValue" class="w-10 text-center font-mono text-purple-300">100%</span>
+                <button type="button" id="badgeZoomIn" class="w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-bold">+</button>
+              </div>
+            </div>
+            <input id="badgeZoomSlider" type="range" min="60" max="160" value="100" class="neon-slider purple" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-pos="top-left" class="badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-neonPurple/35 text-white border border-purple-400/60">Top L</button>
+            <button type="button" data-pos="top-right" class="badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10">Top R</button>
+            <button type="button" data-pos="bottom-left" class="badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10">Bot L</button>
+            <button type="button" data-pos="bottom-right" class="badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10">Bot R</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE PREVIEW FRAME CARD (No pill badges, no download button) -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-2xl">
+      <div class="w-full min-h-[340px] rounded-2xl bg-[#05070D] border border-white/5 flex items-center justify-center p-4 overflow-hidden">
+
+        <!-- STRICTLY CLIPPED PREVIEW FRAME -->
+        <div
+          id="previewFrame"
+          class="relative overflow-hidden rounded-2xl bg-gray-900 select-none transition-all duration-300 frame-showcase-fb w-[240px] sm:w-[270px] aspect-[9/16]"
+        >
+          <!-- Background Image -->
+          <img
+            id="previewImage"
+            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80"
+            alt="Video Preview"
+            class="w-full h-full object-cover transition-transform duration-150"
+          />
+
+          <!-- Contrast Gradient -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/35 pointer-events-none"></div>
+
+          <!-- Optional Card Title Inside Frame -->
+          <div id="previewTitleWrap" class="absolute top-3 left-3 right-3 z-10 pointer-events-none">
+            <span id="previewTitleText" class="inline-block max-w-full truncate px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold border border-white/10">
+              Watch Full Video HD
+            </span>
+          </div>
+
+          <!-- Customizable Corner Overlay Badge (Strictly Inside Frame) -->
+          <div
+            id="previewOverlayBadge"
+            class="absolute top-3 left-3 z-20 transition-transform duration-150 pointer-events-none"
+          >
+            <div class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-neonCyan/60 text-neonCyan text-[11px] font-extrabold tracking-wider shadow-lg whitespace-nowrap">
+              <span id="overlayBadgeLabel">HD 1080p</span>
+            </div>
+          </div>
+
+          <!-- CENTER PLAY BUTTON -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 overflow-hidden">
+            <div id="playButtonScaler" class="transition-transform duration-150">
+              <!-- Authentic Facebook 9:16 Play Button -->
+              <div id="fbPlayBtn" class="w-16 h-16 rounded-full bg-black/50 border-[2.5px] border-white/95 backdrop-blur-sm flex items-center justify-center shadow-2xl">
+                <svg class="w-7 h-7 text-white ml-1" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+              </div>
+              <!-- Authentic YouTube 16:9 Play Button -->
+              <div id="ytPlayBtn" class="hidden w-[72px] h-[50px] rounded-[13px] bg-[#FF0000] flex items-center justify-center shadow-2xl border border-white/20">
+                <svg class="w-7 h-7 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM TIMELINE PROGRESS BAR -->
+          <div id="previewTimeline" class="absolute bottom-0 left-0 right-0 px-3 pb-3 pt-6 bg-gradient-to-t from-black/85 to-transparent z-20 pointer-events-none">
+            <div class="flex items-center justify-between text-[10px] font-mono text-white/95 mb-1.5">
+              <span id="previewCurrentTime">01:41</span>
+              <span id="previewTotalDuration" class="px-1.5 py-0.5 rounded bg-black/60 font-semibold">04:28</span>
+            </div>
+            <div class="relative w-full h-1.5 rounded-full bg-white/30">
+              <div id="previewProgressFill" class="h-full rounded-full bg-neonCyan" style="width: 38%;"></div>
+              <div id="previewProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white shadow-md" style="left: 38%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-surface border border-neonCyan/50 text-white text-xs font-semibold shadow-cyanGlow toast-anim whitespace-nowrap">
+    Copied!
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80';
+
+      // Handle URL Parameter Redirect: ?to=<encoded_url>&img=<encoded_img>
+      const params = new URLSearchParams(window.location.search);
+      const redirectTo = params.get('to');
+      const redirectImg = params.get('img');
+      if (redirectTo) {
+        try {
+          const decodedTo = decodeURIComponent(redirectTo);
+          const splash = document.getElementById('redirectSplash');
+          const splashImg = document.getElementById('splashImg');
+          splashImg.src = redirectImg ? decodeURIComponent(redirectImg) : DEFAULT_IMAGE;
+          splash.classList.remove('hidden');
+          setTimeout(() => {
+            window.location.replace(decodedTo);
+          }, 900);
+          return;
+        } catch (err) {
+          console.error('Invalid redirect URL parameter:', err);
+        }
+      }
+
+      const state = {
+        platform: 'facebook',
+        imageUrl: DEFAULT_IMAGE,
+        targetUrl: '',
+        title: 'Watch Full Video HD',
+        duration: '04:28',
+        playZoom: 100,
+        imageZoom: 100,
+        showTimeline: true,
+        timelineProgress: 38,
+        showOverlayBadge: true,
+        overlayBadgeText: 'HD 1080p',
+        badgeZoom: 100,
+        badgePos: 'top-left',
+        lastShortUrl: '',
+        lastTargetUrl: ''
+      };
+
+      const el = {
+        metaOgTitle: document.getElementById('metaOgTitle'),
+        metaOgImage: document.getElementById('metaOgImage'),
+        metaTwTitle: document.getElementById('metaTwTitle'),
+        metaTwImage: document.getElementById('metaTwImage'),
+
+        imageUrlInput: document.getElementById('imageUrlInput'),
+        targetUrlInput: document.getElementById('targetUrlInput'),
+        cardTitleInput: document.getElementById('cardTitleInput'),
+        durationInput: document.getElementById('durationInput'),
+        generateBtn: document.getElementById('generateBtn'),
+
+        syncStatusBadge: document.getElementById('syncStatusBadge'),
+        generatedShortUrl: document.getElementById('generatedShortUrl'),
+        copyShortUrlBtn: document.getElementById('copyShortUrlBtn'),
+        copyBtnLabel: document.getElementById('copyBtnLabel'),
+
+        tabFacebook: document.getElementById('tabFacebook'),
+        tabTwitter: document.getElementById('tabTwitter'),
+        playZoomSlider: document.getElementById('playZoomSlider'),
+        playZoomValue: document.getElementById('playZoomValue'),
+        playZoomIn: document.getElementById('playZoomIn'),
+        playZoomOut: document.getElementById('playZoomOut'),
+        imageZoomSlider: document.getElementById('imageZoomSlider'),
+        imageZoomValue: document.getElementById('imageZoomValue'),
+
+        timelineToggle: document.getElementById('timelineToggle'),
+        timelineControlsBody: document.getElementById('timelineControlsBody'),
+        timelineProgressSlider: document.getElementById('timelineProgressSlider'),
+        timelineProgressValue: document.getElementById('timelineProgressValue'),
+
+        overlayBadgeToggle: document.getElementById('overlayBadgeToggle'),
+        overlayBadgeBody: document.getElementById('overlayBadgeBody'),
+        overlayBadgeTextInput: document.getElementById('overlayBadgeTextInput'),
+        badgeZoomSlider: document.getElementById('badgeZoomSlider'),
+        badgeZoomValue: document.getElementById('badgeZoomValue'),
+        badgeZoomIn: document.getElementById('badgeZoomIn'),
+        badgeZoomOut: document.getElementById('badgeZoomOut'),
+
+        previewFrame: document.getElementById('previewFrame'),
+        previewImage: document.getElementById('previewImage'),
+        previewTitleWrap: document.getElementById('previewTitleWrap'),
+        previewTitleText: document.getElementById('previewTitleText'),
+        previewOverlayBadge: document.getElementById('previewOverlayBadge'),
+        overlayBadgeLabel: document.getElementById('overlayBadgeLabel'),
+        playButtonScaler: document.getElementById('playButtonScaler'),
+        fbPlayBtn: document.getElementById('fbPlayBtn'),
+        ytPlayBtn: document.getElementById('ytPlayBtn'),
+        previewTimeline: document.getElementById('previewTimeline'),
+        previewCurrentTime: document.getElementById('previewCurrentTime'),
+        previewTotalDuration: document.getElementById('previewTotalDuration'),
+        previewProgressFill: document.getElementById('previewProgressFill'),
+        previewProgressThumb: document.getElementById('previewProgressThumb'),
+
+        toast: document.getElementById('toast')
+      };
+
+      el.imageUrlInput.value = DEFAULT_IMAGE;
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 2200);
+      }
+
+      function copyText(text) {
+        if (!text) return showToast('Generate a short link first.');
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copyBtnLabel.textContent = 'Copied!';
+          showToast('Short link copied!');
+          setTimeout(() => { el.copyBtnLabel.textContent = 'Copy Link'; }, 1600);
+        } catch {
+          showToast('Unable to copy link.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function calcElapsedTime(totalStr, pct) {
+        const parts = (totalStr || '04:28').split(':').map(n => parseInt(n, 10));
+        let totalSec = 268;
+        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+          totalSec = parts[0] * 60 + parts[1];
+        }
+        const elapsed = Math.floor((totalSec * pct) / 100);
+        return `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
+      }
+
+      function randomSlug(len = 6) {
+        const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let out = '';
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      function syncMetaTags() {
+        const title = state.title.trim() || 'Watch Full Video HD';
+        const img = state.imageUrl || DEFAULT_IMAGE;
+        document.title = title;
+        el.metaOgTitle.setAttribute('content', title);
+        el.metaOgImage.setAttribute('content', img);
+        el.metaTwTitle.setAttribute('content', title);
+        el.metaTwImage.setAttribute('content', img);
+      }
+
+      function updatePreview() {
+        const isFB = state.platform === 'facebook';
+
+        if (isFB) {
+          el.tabFacebook.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-gradient-to-r from-[#1877F2]/95 to-[#00F2FE]/80 text-white shadow-lg';
+          el.tabTwitter.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-gray-400 hover:text-white';
+          el.previewFrame.className = 'relative overflow-hidden rounded-2xl bg-gray-900 select-none transition-all duration-300 frame-showcase-fb w-[240px] sm:w-[270px] aspect-[9/16]';
+          el.fbPlayBtn.classList.remove('hidden');
+          el.ytPlayBtn.classList.add('hidden');
+          el.previewProgressFill.className = 'h-full rounded-full bg-neonCyan';
+        } else {
+          el.tabTwitter.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-gradient-to-r from-neonPurple to-[#FF0055]/85 text-white shadow-lg';
+          el.tabFacebook.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-gray-400 hover:text-white';
+          el.previewFrame.className = 'relative overflow-hidden rounded-2xl bg-gray-900 select-none transition-all duration-300 frame-showcase-tw w-full aspect-[16/9]';
+          el.fbPlayBtn.classList.add('hidden');
+          el.ytPlayBtn.classList.remove('hidden');
+          el.previewProgressFill.className = 'h-full rounded-full bg-[#FF0000]';
+        }
+
+        // Background image & zoom
+        el.previewImage.src = state.imageUrl || DEFAULT_IMAGE;
+        el.previewImage.style.transform = `scale(${state.imageZoom / 100})`;
+        el.imageZoomValue.textContent = `${state.imageZoom}%`;
+
+        // Overlay badge strictly inside frame
+        const showBadge = state.showOverlayBadge && state.overlayBadgeText.trim().length > 0;
+        el.previewOverlayBadge.classList.toggle('hidden', !showBadge);
+        if (showBadge) {
+          const posMap = {
+            'top-left': 'top-3 left-3 origin-top-left',
+            'top-right': 'top-3 right-3 origin-top-right',
+            'bottom-left': state.showTimeline ? 'bottom-12 left-3 origin-bottom-left' : 'bottom-3 left-3 origin-bottom-left',
+            'bottom-right': state.showTimeline ? 'bottom-12 right-3 origin-bottom-right' : 'bottom-3 right-3 origin-bottom-right'
+          };
+          el.previewOverlayBadge.className = `absolute z-20 transition-transform duration-150 pointer-events-none ${posMap[state.badgePos]}`;
+          el.previewOverlayBadge.style.transform = `scale(${state.badgeZoom / 100})`;
+          el.overlayBadgeLabel.textContent = state.overlayBadgeText.trim();
+        }
+        el.badgeZoomValue.textContent = `${state.badgeZoom}%`;
+
+        // Card title inside frame
+        if (state.title.trim()) {
+          el.previewTitleWrap.classList.remove('hidden');
+          el.previewTitleText.textContent = state.title.trim();
+          el.previewTitleWrap.style.left = (showBadge && state.badgePos === 'top-left') ? '108px' : '12px';
+        } else {
+          el.previewTitleWrap.classList.add('hidden');
+        }
+
+        // Play button zoom
+        el.playButtonScaler.style.transform = `scale(${state.playZoom / 100})`;
+        el.playZoomValue.textContent = `${state.playZoom}%`;
+
+        // Timeline bar
+        el.previewTimeline.classList.toggle('hidden', !state.showTimeline);
+        el.timelineControlsBody.classList.toggle('hidden', !state.showTimeline);
+        el.previewTotalDuration.textContent = state.duration || '04:28';
+        el.previewCurrentTime.textContent = calcElapsedTime(state.duration, state.timelineProgress);
+        el.previewProgressFill.style.width = `${state.timelineProgress}%`;
+        el.previewProgressThumb.style.left = `${state.timelineProgress}%`;
+        el.timelineProgressValue.textContent = `${state.timelineProgress}%`;
+      }
+
+      // Input Listeners
+      el.imageUrlInput.addEventListener('input', (e) => { state.imageUrl = e.target.value.trim(); updatePreview(); });
+      el.targetUrlInput.addEventListener('input', (e) => { state.targetUrl = e.target.value.trim(); });
+      el.cardTitleInput.addEventListener('input', (e) => { state.title = e.target.value; updatePreview(); });
+      el.durationInput.addEventListener('input', (e) => { state.duration = e.target.value; updatePreview(); });
+
+      // Platform Switcher
+      el.tabFacebook.addEventListener('click', () => { state.platform = 'facebook'; updatePreview(); });
+      el.tabTwitter.addEventListener('click', () => { state.platform = 'twitter'; updatePreview(); });
+
+      // Play Zoom
+      el.playZoomSlider.addEventListener('input', (e) => { state.playZoom = Number(e.target.value); updatePreview(); });
+      el.playZoomIn.addEventListener('click', () => { state.playZoom = Math.min(175, state.playZoom + 10); el.playZoomSlider.value = state.playZoom; updatePreview(); });
+      el.playZoomOut.addEventListener('click', () => { state.playZoom = Math.max(45, state.playZoom - 10); el.playZoomSlider.value = state.playZoom; updatePreview(); });
+
+      // Image Zoom
+      el.imageZoomSlider.addEventListener('input', (e) => { state.imageZoom = Number(e.target.value); updatePreview(); });
+
+      // Timeline
+      el.timelineToggle.addEventListener('change', (e) => { state.showTimeline = e.target.checked; updatePreview(); });
+      el.timelineProgressSlider.addEventListener('input', (e) => { state.timelineProgress = Number(e.target.value); updatePreview(); });
+
+      // Overlay Badge
+      el.overlayBadgeToggle.addEventListener('change', (e) => {
+        state.showOverlayBadge = e.target.checked;
+        el.overlayBadgeBody.classList.toggle('hidden', !e.target.checked);
+        updatePreview();
+      });
+      el.overlayBadgeTextInput.addEventListener('input', (e) => { state.overlayBadgeText = e.target.value; updatePreview(); });
+      el.badgeZoomSlider.addEventListener('input', (e) => { state.badgeZoom = Number(e.target.value); updatePreview(); });
+      el.badgeZoomIn.addEventListener('click', () => { state.badgeZoom = Math.min(160, state.badgeZoom + 10); el.badgeZoomSlider.value = state.badgeZoom; updatePreview(); });
+      el.badgeZoomOut.addEventListener('click', () => { state.badgeZoom = Math.max(60, state.badgeZoom - 10); el.badgeZoomSlider.value = state.badgeZoom; updatePreview(); });
+
+      document.querySelectorAll('.badge-pos-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.badgePos = btn.dataset.pos;
+          document.querySelectorAll('.badge-pos-btn').forEach((b) => {
+            b.className = 'badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10';
+          });
+          btn.className = 'badge-pos-btn py-1.5 rounded-md text-[10px] font-semibold bg-neonPurple/35 text-white border border-purple-400/60';
+          updatePreview();
+        });
+      });
+
+      // Submit / Generate Short Link
+      el.generateBtn.addEventListener('click', () => {
+        const target = (el.targetUrlInput.value || '').trim();
+        if (!target) {
+          showToast('Please enter a Target / Adsterra URL.');
+          el.targetUrlInput.focus();
+          return;
+        }
+        state.lastTargetUrl = target;
+        state.lastShortUrl = `https://vidpreview.cc/${randomSlug(6)}.mp4`;
+
+        syncMetaTags();
+        el.generatedShortUrl.value = state.lastShortUrl;
+        el.syncStatusBadge.classList.remove('hidden');
+        showToast('Short link generated!');
+      });
+
+      // Copy Action
+      el.copyShortUrlBtn.addEventListener('click', () => copyText(el.generatedShortUrl.value));
+
+      // Initial render
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>

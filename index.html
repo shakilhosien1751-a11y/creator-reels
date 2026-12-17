@@ -1,1514 +1,1776 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LinkPulse — 9:16 Image Card & URL Shortener Studio</title>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Google Fonts: Inter -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<!-- Font Awesome Icons (for UI & modal controls) -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-​<script>
-tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: { sans: ['Inter', 'sans-serif'] },
-colors: {
-brand: {
-50: '#eef2ff',
-100: '#e0e7ff',
-500: '#6366f1',
-600: '#4f46e5',
-700: '#4338ca',
-900: '#312e81'
-}
-}
-}
-}
-};
-</script>
-​<style>
-body {
-font-family: 'Inter', sans-serif;
-}
-​.studio-bg {
-background:
-radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.16), transparent 60%),
-radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.13), transparent 58%);
-}
-​.dark .studio-bg {
-background:
-radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.24), transparent 60%),
-radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.18), transparent 58%);
-}
-​@keyframes popIn {
-from {
-opacity: 0;
-transform: translateY(8px) scale(0.985);
-}
-to {
-opacity: 1;
-transform: translateY(0) scale(1);
-}
-}
-​.animate-pop {
-animation: popIn 0.22s ease-out forwards;
-}
-​@keyframes playPulse {
-0%, 100% {
-transform: scale(1);
-}
-50% {
-transform: scale(1.06);
-}
-}
-​.play-pulse-active {
-animation: playPulse 2.1s ease-in-out infinite;
-}
-​/* YouTube-style red scrubber track & thumb */
-.yt-scrubber-track {
-position: absolute;
-left: 0;
-right: 0;
-bottom: 0;
-height: 5px;
-background: rgba(255, 255, 255, 0.28);
-cursor: pointer;
-z-index: 25;
-transition: height 0.14s ease;
-}
-​.yt-scrubber-track:hover,
-.yt-scrubber-track.scrubbing {
-height: 8px;
-}
-​.yt-scrubber-fill {
-height: 100%;
-width: 35%;
-background: #ff0000;
-position: relative;
-}
-​.yt-scrubber-knob {
-position: absolute;
-right: -7px;
-top: 50%;
-transform: translateY(-50%) scale(0.85);
-width: 14px;
-height: 14px;
-border-radius: 9999px;
-background: #ff0000;
-box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
-transition: transform 0.14s ease;
-}
-​.yt-scrubber-track:hover .yt-scrubber-knob,
-.yt-scrubber-track.scrubbing .yt-scrubber-knob {
-transform: translateY(-50%) scale(1.12);
-}
-​/* Custom slider styling */
-input[type="range"].studio-slider {
--webkit-appearance: none;
-appearance: none;
-background: transparent;
-cursor: pointer;
-}
-​input[type="range"].studio-slider::-webkit-slider-runnable-track {
-height: 6px;
-border-radius: 9999px;
-background: rgba(148, 163, 184, 0.35);
-}
-​input[type="range"].studio-slider::-webkit-slider-thumb {
--webkit-appearance: none;
-appearance: none;
-width: 16px;
-height: 16px;
-border-radius: 9999px;
-background: #4f46e5;
-border: 2px solid #ffffff;
-box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
-margin-top: -5px;
-}
-​::-webkit-scrollbar {
-width: 8px;
-height: 8px;
-}
-​::-webkit-scrollbar-thumb {
-background: rgba(148, 163, 184, 0.45);
-border-radius: 9999px;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkPulse — 9:16 Image Card &amp; URL Shortener Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Original LinkPulse Slate & Indigo/Blue Studio Backdrop */
+    .studio-bg {
+      background:
+        radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.13), transparent 58%);
+    }
+
+    .dark .studio-bg {
+      background:
+        radial-gradient(650px circle at 15% 5%, rgba(99, 102, 241, 0.24), transparent 60%),
+        radial-gradient(600px circle at 88% 12%, rgba(24, 119, 242, 0.18), transparent 58%);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    @keyframes playPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .play-pulse-active {
+      animation: playPulse 2.1s ease-in-out infinite;
+    }
+
+    .play-pulse-paused {
+      animation: none;
+    }
+
+    /* YouTube-style bottom red scrubber bar */
+    .yt-scrubber-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      z-index: 30;
+      transition: height 0.14s ease;
+    }
+
+    .yt-scrubber-track:hover,
+    .yt-scrubber-track.scrubbing {
+      height: 8px;
+    }
+
+    .yt-scrubber-fill {
+      height: 100%;
+      width: 35%;
+      background: #ff0000;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .yt-scrubber-knob {
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.88);
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ff0000;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease;
+      pointer-events: none;
+    }
+
+    .yt-scrubber-track:hover .yt-scrubber-knob,
+    .yt-scrubber-track.scrubbing .yt-scrubber-knob {
+      transform: translateY(-50%) scale(1.14);
+    }
+
+    /* Custom slider styling */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      margin-top: -5px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-brand-600 selection:text-white">
-​<!-- Toast Notification Container (no alert/confirm) -->
-<div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-​<!-- Top Navigation Header -->
-<header class="sticky top-0 z-40 w-full border-b border-slate-200/85 dark:border-slate-800/85 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-<!-- Brand Logo -->
-<a href="#" class="flex items-center gap-2.5 shrink-0 group">
-<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
-<i class="fa-solid fa-play text-xs ml-0.5"></i>
-</div>
-<div class="leading-none">
-<span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
-Link<span class="text-brand-600 dark:text-brand-400">Pulse</span>
-</span>
-<span class="block text-[10px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400 mt-0.5">
-9:16 Card & URL Studio
-</span>
-</div>
-</a>
-​<!-- Right Controls: Theme Toggle + Log in / Sign up -->
-<div class="flex items-center gap-2 sm:gap-3">
-<button
-type="button"
-id="theme-toggle-btn"
-onclick="toggleTheme()"
-aria-label="Toggle Light or Dark Theme"
-class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
->
-<i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
-</button>
-​<button
-type="button"
-onclick="openAuthModal('login')"
-class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
->
-Log in
-</button>
-​<button
-type="button"
-onclick="openAuthModal('signup')"
-class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-sm shadow-brand-500/25 transition-all active:scale-95 cursor-pointer"
->
-Sign up
-</button>
-</div>
-</div>
-</header>
-​<!-- Main Workspace -->
-<main class="studio-bg py-7 sm:py-10">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-​<!-- Hero Summary -->
-<div class="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
-<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm mb-3">
-<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<span>Clean Video Play Button · Customizable Frame · .com Short Link</span>
-</div>
-<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-9:16 Play Card & <span class="text-brand-600 dark:text-brand-400">.com Short Link</span> Studio
-</h1>
-<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
-Upload a gallery photo, select a frame icon (<span class="font-semibold">9:16, 1:1, 4:5, 16:9, Custom</span>), customize the clean circular play button, set <span class="font-semibold">HH:MM:SS</span> duration with a red bottom scrubber, and generate a short <span class="font-semibold">.com</span> link.
-</p>
-</div>
-​<!-- Two-Column Studio Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-​<!-- Left Column: Controls & Link Form (7 cols) -->
-<section class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-5 sm:p-7">
-<form id="studio-form" onsubmit="handleGenerateLink(event)" class="space-y-5">
-​<!-- 1. Direct Gallery Upload -->
-<div>
-<div class="flex items-center justify-between gap-2 mb-1.5">
-<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-1. Upload Gallery Image
-</label>
-<button
-type="button"
-onclick="clearGalleryImage()"
-class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
->
-Clear Image
-</button>
-</div>
-​<div
-id="gallery-dropzone"
-onclick="triggerGalleryUpload()"
-ondragover="handleDragOver(event)"
-ondragleave="handleDragLeave()"
-ondrop="handleDrop(event)"
-class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-slate-50 dark:bg-slate-950/60 p-5 text-center transition-all group"
->
-<input
-type="file"
-id="gallery-file-input"
-accept="image/*"
-onchange="handleFileInputChange(event)"
-class="hidden"
-/>
-<div class="w-11 h-11 rounded-2xl bg-brand-100 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
-<i class="fa-solid fa-images text-lg"></i>
-</div>
-<p id="gallery-file-label" class="text-sm font-bold text-slate-800 dark:text-slate-200">
-Choose from Gallery or drag & drop an image
-</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-JPG, PNG, WEBP, GIF · Fits cleanly inside your chosen frame ratio
-</p>
-</div>
-</div>
-​<!-- 1B. Frame Selector with Dedicated Frame Icons & Custom Ratio -->
-<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
-<div class="flex items-center justify-between gap-2">
-<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-Frame Selector (Icon & Ratio)
-</label>
-<span id="active-frame-ratio-badge" class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">
-9:16
-</span>
-</div>
-​<div class="grid grid-cols-5 gap-1.5 sm:gap-2">
-<!-- 9:16 Vertical Frame Icon -->
-<button
-type="button"
-id="frame-preset-9-16"
-onclick="setFramePreset('9:16')"
-class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
->
-<span class="w-3.5 h-6 rounded-[3px] border-2 border-current inline-block"></span>
-<span class="text-[10px] sm:text-[11px] font-bold">9:16</span>
-</button>
-​<!-- 1:1 Square Frame Icon -->
-<button
-type="button"
-id="frame-preset-1-1"
-onclick="setFramePreset('1:1')"
-class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
->
-<span class="w-[18px] h-[18px] rounded-[3px] border-2 border-current inline-block"></span>
-<span class="text-[10px] sm:text-[11px] font-bold">1:1</span>
-</button>
-​<!-- 4:5 Portrait Frame Icon -->
-<button
-type="button"
-id="frame-preset-4-5"
-onclick="setFramePreset('4:5')"
-class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
->
-<span class="w-4 h-5 rounded-[3px] border-2 border-current inline-block"></span>
-<span class="text-[10px] sm:text-[11px] font-bold">4:5</span>
-</button>
-​<!-- 16:9 Landscape Frame Icon -->
-<button
-type="button"
-id="frame-preset-16-9"
-onclick="setFramePreset('16:9')"
-class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
->
-<span class="w-6 h-3.5 rounded-[3px] border-2 border-current inline-block"></span>
-<span class="text-[10px] sm:text-[11px] font-bold">16:9</span>
-</button>
-​<!-- Custom Frame Icon -->
-<button
-type="button"
-id="frame-preset-custom"
-onclick="setFramePreset('custom')"
-class="py-2.5 px-1.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
->
-<span class="w-5 h-4 rounded-[3px] border-2 border-dashed border-current flex items-center justify-center text-[9px] font-extrabold leading-none">+</span>
-<span class="text-[10px] sm:text-[11px] font-bold">Custom</span>
-</button>
-</div>
-​<!-- Custom Width & Height Ratio Inputs -->
-<div id="custom-ratio-controls" class="hidden grid-cols-2 gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
-<div>
-<label for="custom-ratio-w" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-Width Ratio
-</label>
-<input
-type="number"
-id="custom-ratio-w"
-min="1"
-max="100"
-value="3"
-oninput="applyCustomFrameRatio()"
-class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-<div>
-<label for="custom-ratio-h" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-Height Ratio
-</label>
-<input
-type="number"
-id="custom-ratio-h"
-min="1"
-max="100"
-value="4"
-oninput="applyCustomFrameRatio()"
-class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-</div>
-</div>
-​<!-- 2. Clean Video Play Button Customization -->
-<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-4">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-2. Clean Play Button Controls
-</label>
-​<div class="flex items-center gap-2">
-<!-- Play Button Show/Hide Toggle -->
-<button
-type="button"
-id="play-visibility-btn"
-onclick="togglePlayVisibility()"
-class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer"
->
-<i id="play-visibility-icon" class="fa-solid fa-eye"></i>
-<span id="play-visibility-text">Play Button: ON</span>
-</button>
-​<!-- Animation On/Off Toggle -->
-<button
-type="button"
-id="animation-toggle-btn"
-onclick="togglePlayAnimation()"
-class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer"
->
-<i id="animation-toggle-icon" class="fa-solid fa-wand-magic-sparkles"></i>
-<span id="animation-toggle-text">Animation: ON</span>
-</button>
-</div>
-</div>
-​<!-- Zoom Slider + Play Icon Color Picker & Presets -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-<!-- Zoom / Scale -->
-<div>
-<div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-<span>Zoom / Size</span>
-<span id="zoom-percent-label" class="font-mono text-brand-600 dark:text-brand-400">100%</span>
-</div>
-<input
-type="range"
-id="play-zoom-input"
-min="60"
-max="160"
-step="2"
-value="100"
-oninput="setPlayZoom(this.value)"
-class="studio-slider w-full"
-/>
-<div class="flex justify-between text-[10px] text-slate-400 mt-1">
-<span>60%</span>
-<span>110%</span>
-<span>160%</span>
-</div>
-</div>
-​<!-- Inner Play Triangle Color Picker & Presets -->
-<div>
-<div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-<span>Play Icon Color</span>
-<span id="play-color-hex" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">#FFFFFF</span>
-</div>
-<div class="flex items-center gap-2 flex-wrap">
-<button
-type="button"
-onclick="setPlayColor('#ffffff')"
-aria-label="Clean White"
-class="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-600 shadow cursor-pointer hover:scale-110 transition-transform"
-style="background-color: #ffffff;"
-></button>
-<button
-type="button"
-onclick="setPlayColor('#38bdf8')"
-aria-label="Sky Blue"
-class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
-style="background-color: #38bdf8;"
-></button>
-<button
-type="button"
-onclick="setPlayColor('#ff2e4c')"
-aria-label="Crimson Red"
-class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
-style="background-color: #ff2e4c;"
-></button>
-<button
-type="button"
-onclick="setPlayColor('#22c55e')"
-aria-label="Emerald Green"
-class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
-style="background-color: #22c55e;"
-></button>
-<button
-type="button"
-onclick="setPlayColor('#facc15')"
-aria-label="Amber Gold"
-class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-700 shadow cursor-pointer hover:scale-110 transition-transform"
-style="background-color: #facc15;"
-></button>
-<input
-type="color"
-id="play-color-picker"
-value="#ffffff"
-oninput="setPlayColor(this.value)"
-aria-label="Custom play triangle color"
-class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0.5"
-/>
-</div>
-</div>
-</div>
-</div>
-​<!-- 3. Custom Duration (Hours, Minutes, Seconds) & YouTube Scrubber Progress -->
-<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
-<div class="flex items-center justify-between gap-2">
-<label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-3. Video Duration & Red Scrubber Bar
-</label>
-<span id="scrubber-pct-label" class="text-xs font-mono font-bold text-red-600 dark:text-red-400">35%</span>
-</div>
-​<div class="grid grid-cols-3 gap-3">
-<div>
-<label for="duration-hours" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-Hours (ঘণ্টা)
-</label>
-<input
-type="number"
-id="duration-hours"
-min="0"
-max="99"
-value="01"
-oninput="syncDurationAndScrubber()"
-class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-​<div>
-<label for="duration-minutes" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-Minutes (মিনিট)
-</label>
-<input
-type="number"
-id="duration-minutes"
-min="0"
-max="59"
-value="30"
-oninput="syncDurationAndScrubber()"
-class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-​<div>
-<label for="duration-seconds" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-Seconds (সেকেন্ড)
-</label>
-<input
-type="number"
-id="duration-seconds"
-min="0"
-max="59"
-value="00"
-oninput="syncDurationAndScrubber()"
-class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-</div>
-​<div>
-<input
-type="range"
-id="scrubber-slider"
-min="0"
-max="100"
-value="35"
-oninput="syncDurationAndScrubber()"
-class="studio-slider w-full"
-/>
-</div>
-</div>
-​<!-- 4. Custom Card Title (Hidden unless user types text) -->
-<div>
-<label for="card-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-4. Card Title (Only shown below frame when typed)
-</label>
-<input
-type="text"
-id="card-title-input"
-value=""
-maxlength="110"
-placeholder="Enter your custom card title..."
-oninput="syncCardTitle()"
-class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
-/>
-</div>
-​<!-- 5. Destination / Adsterra URL & .com Domain Selector -->
-<div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-<div class="sm:col-span-7">
-<label for="destination-url-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-5. Adsterra / Destination URL
-</label>
-<input
-type="url"
-id="destination-url-input"
-required
-value="https://example.com/adsterra-direct-link"
-placeholder="https://your-destination-link.com/..."
-class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
-/>
-</div>
-​<div class="sm:col-span-5">
-<label for="domain-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-6. .com Domain
-</label>
-<select
-id="domain-select"
-class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
->
-<option value="linkpulse.com">linkpulse.com</option>
-<option value="clipjetz.com">clipjetz.com</option>
-<option value="reelstream.com">reelstream.com</option>
-<option value="mediapulse.com">mediapulse.com</option>
-</select>
-</div>
-</div>
-​<!-- Submit Button -->
-<button
-type="submit"
-class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
->
-<i class="fa-solid fa-link"></i>
-<span>Generate Short .com Link</span>
-</button>
-</form>
-</section>
-​<!-- Right Column: Live Frame Preview, Short Link & Recent Links (5 cols) -->
-<section class="lg:col-span-5 space-y-5">
-​<!-- Live Frame Preview Card -->
-<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-4 sm:p-5">
-<div class="flex items-center justify-between gap-2 mb-3">
-<div class="flex items-center gap-2">
-<span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-Live Card Preview
-</span>
-<span id="preview-ratio-tag" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
-9:16
-</span>
-</div>
-​<button
-type="button"
-onclick="exportCardPng()"
-class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
->
-<i class="fa-solid fa-download text-[11px]"></i>
-<span>Download PNG</span>
-</button>
-</div>
-​<!-- Dynamic Frame Container -->
-<div id="preview-frame-shell" class="max-w-[290px] mx-auto rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-lg transition-all duration-200">
-<div
-id="preview-aspect-box"
-style="aspect-ratio: 9 / 16;"
-class="relative w-full bg-slate-900 overflow-hidden select-none transition-all duration-200"
->
-<!-- Uploaded Image -->
-<img
-id="preview-card-image"
-src=""
-alt="Uploaded Card Preview"
-class="hidden w-full h-full object-cover"
-/>
-​<!-- Clean Placeholder Before Upload -->
-<div
-id="preview-empty-state"
-class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-900 via-indigo-950/60 to-slate-950 text-slate-300"
->
-<div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-3">
-<i class="fa-solid fa-photo-film text-2xl text-indigo-300"></i>
-</div>
-<p class="text-xs font-bold text-white">No Image Selected</p>
-<p class="text-[11px] text-slate-400 mt-1">Upload a gallery photo to preview inside your frame</p>
-</div>
-​<!-- Subtle Bottom Scrim for Timestamp & Red Scrubber Visibility -->
-<div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none"></div>
-​<!-- Clean Circular Video Play Button Overlay (No social logos or sub-badges) -->
-<div id="play-overlay-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-<div id="play-scale-wrapper" style="transform: scale(1);" class="transition-transform duration-150">
-<div
-id="play-button-element"
-class="w-20 h-20 rounded-full flex items-center justify-center play-pulse-active"
-style="background: rgba(15, 23, 42, 0.58); border: 2.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px);"
->
-<svg id="play-triangle-svg" width="32" height="32" viewBox="0 0 24 24" class="translate-x-0.5" aria-hidden="true">
-<polygon id="play-triangle-shape" points="6,4 20,12 6,20" fill="#FFFFFF" />
-</svg>
-</div>
-</div>
-</div>
-​<!-- Clean Rounded HH:MM:SS Timestamp Pill (No clock icon or heavy box) -->
-<div class="absolute bottom-3.5 right-3 z-20 pointer-events-none">
-<span
-id="duration-display-text"
-class="inline-block px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-[2px] text-[11px] font-mono font-semibold text-white/95 tracking-wide drop-shadow"
->01:30:00</span>
-</div>
-​<!-- YouTube-Style Red Scrubber Bar Along Bottom Edge -->
-<div
-id="yt-scrubber-track"
-onmousedown="startScrubbing(event)"
-ontouchstart="startScrubbing(event)"
-title="Drag or click to adjust progress"
-class="yt-scrubber-track"
->
-<div id="yt-scrubber-fill" class="yt-scrubber-fill" style="width: 35%;">
-<span class="yt-scrubber-knob"></span>
-</div>
-</div>
-</div>
-​<!-- Optional Title Footer Below Frame (Only visible when user types a title) -->
-<div
-id="preview-title-footer"
-class="hidden px-4 py-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800"
->
-<p id="preview-title-output" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-words"></p>
-</div>
-</div>
-</div>
-​<!-- Generated Short .com URL Result Card -->
-<div
-id="short-link-result"
-class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-5 space-y-3 animate-pop"
->
-<div class="flex items-center justify-between gap-2">
-<span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-<i class="fa-solid fa-circle-check"></i> Short .com Link Ready
-</span>
-<span id="result-domain-badge" class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400"></span>
-</div>
-​<div class="flex items-center gap-2 p-2 pl-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-<a
-id="generated-url-anchor"
-href="#"
-target="_blank"
-rel="noopener noreferrer"
-class="flex-1 font-mono font-bold text-xs sm:text-sm text-brand-600 dark:text-brand-400 truncate hover:underline"
-></a>
-<button
-type="button"
-onclick="copyActiveShortUrl()"
-class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors cursor-pointer"
->
-<i class="fa-regular fa-copy mr-1"></i> Copy
-</button>
-</div>
-</div>
-​<!-- Recent Links List -->
-<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5">
-<div class="flex items-center justify-between gap-2 mb-3">
-<div>
-<h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Links</h2>
-<p class="text-[11px] text-slate-500 dark:text-slate-400">Saved locally in your browser</p>
-</div>
-<button
-type="button"
-onclick="clearRecentLinks()"
-class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
->
-Clear All
-</button>
-</div>
-​<ul id="recent-links-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
-</div>
-​</section>
-</div>
-</div>
-</main>
-​<!-- Demo Sign Up / Log In Modal -->
-<div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-<div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 relative animate-pop">
-<button
-type="button"
-onclick="closeAuthModal()"
-aria-label="Close modal"
-class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
->
-<i class="fa-solid fa-xmark"></i>
-</button>
-​<div class="mb-4">
-<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 mb-2">
-Demo UI
-</span>
-<h3 id="auth-modal-heading" class="text-xl font-extrabold text-slate-900 dark:text-white">
-Create your account
-</h3>
-<p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-Interactive authentication preview. Full backend user accounts and database sync can be connected next.
-</p>
-</div>
-​<form onsubmit="submitDemoAuth(event)" class="space-y-3">
-<div id="auth-name-field">
-<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-<input
-type="text"
-placeholder="Your name"
-class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email</label>
-<input
-type="email"
-required
-placeholder="you@example.com"
-class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-<input
-type="password"
-required
-placeholder="••••••••"
-class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-/>
-</div>
-​<button
-type="submit"
-id="auth-submit-button"
-class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-md transition-all cursor-pointer mt-2"
->
-Sign up (Demo)
-</button>
-</form>
-​<div class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-<span id="auth-toggle-copy">Already have a demo account?</span>
-<button
-type="button"
-onclick="switchAuthMode()"
-id="auth-toggle-link"
-class="font-bold text-brand-600 dark:text-brand-400 hover:underline ml-1 cursor-pointer"
->
-Log in
-</button>
-</div>
-</div>
-</div>
-​<script>
-const STORAGE_KEY = 'linkpulse_studio_recent_v3';
-​const state = {
-imageSrc: '',
-imageName: '',
-framePreset: '9:16',   // '9:16' | '1:1' | '4:5' | '16:9' | 'custom'
-ratioW: 9,
-ratioH: 16,
-showPlayButton: true,
-playZoom: 100,         // 60..160
-playColor: '#FFFFFF',
-playAnimation: true,
-hours: 1,
-minutes: 30,
-seconds: 0,
-scrubberPct: 35,
-title: '',
-activeShortUrl: '',
-authMode: 'signup',
-recentLinks: []
-};
-​// Toast Notification Helper
-function showToast(message, type = 'info') {
-const container = document.getElementById('toast-container');
-if (!container) return;
-​const palette = {
-success: 'bg-emerald-600 text-white',
-error: 'bg-rose-600 text-white',
-info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-};
-​const toast = document.createElement('div');
-toast.className = pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 animate-pop ${palette[type] || palette.info};
-toast.textContent = message;
-container.appendChild(toast);
-​setTimeout(() => {
-toast.style.opacity = '0';
-toast.style.transform = 'translateY(6px)';
-toast.style.transition = 'all 0.2s ease';
-setTimeout(() => toast.remove(), 220);
-}, 2600);
-}
-​// Theme Controls
-function initTheme() {
-const saved = localStorage.getItem('linkpulse_theme');
-const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-const isDark = saved ? saved === 'dark' : prefersDark;
-document.documentElement.classList.toggle('dark', isDark);
-syncThemeIcon(isDark);
-}
-​function toggleTheme() {
-const isDark = document.documentElement.classList.toggle('dark');
-localStorage.setItem('linkpulse_theme', isDark ? 'dark' : 'light');
-syncThemeIcon(isDark);
-}
-​function syncThemeIcon(isDark) {
-const icon = document.getElementById('theme-icon');
-if (!icon) return;
-icon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
-}
-​// Frame Preset & Custom Ratio Controls
-function setFramePreset(preset) {
-const presets = {
-'9:16': [9, 16],
-'1:1': [1, 1],
-'4:5': [4, 5],
-'16:9': [16, 9]
-};
-​state.framePreset = preset;
-const customBox = document.getElementById('custom-ratio-controls');
-​if (preset === 'custom') {
-if (customBox) {
-customBox.classList.remove('hidden');
-customBox.classList.add('grid');
-}
-applyCustomFrameRatio();
-} else {
-if (customBox) {
-customBox.classList.add('hidden');
-customBox.classList.remove('grid');
-}
-const [w, h] = presets[preset] || [9, 16];
-state.ratioW = w;
-state.ratioH = h;
-}
-​syncFrameSelectorUI();
-syncPreviewAspectRatio();
-}
-​function applyCustomFrameRatio() {
-const wInput = document.getElementById('custom-ratio-w');
-const hInput = document.getElementById('custom-ratio-h');
-const w = Math.max(1, Math.min(100, parseInt(wInput?.value, 10) || 3));
-const h = Math.max(1, Math.min(100, parseInt(hInput?.value, 10) || 4));
-if (wInput) wInput.value = w;
-if (hInput) hInput.value = h;
-state.ratioW = w;
-state.ratioH = h;
-syncPreviewAspectRatio();
-}
-​function syncFrameSelectorUI() {
-const map = {
-'9:16': 'frame-preset-9-16',
-'1:1': 'frame-preset-1-1',
-'4:5': 'frame-preset-4-5',
-'16:9': 'frame-preset-16-9',
-'custom': 'frame-preset-custom'
-};
-​Object.entries(map).forEach(([key, id]) => {
-const btn = document.getElementById(id);
-if (!btn) return;
-if (state.framePreset === key) {
-btn.className =
-'py-2.5 px-1.5 rounded-xl border border-brand-600 bg-brand-600 text-white shadow-sm flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer';
-} else {
-btn.className =
-'py-2.5 px-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-400 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer';
-}
-});
-}
-​function syncPreviewAspectRatio() {
-const box = document.getElementById('preview-aspect-box');
-const shell = document.getElementById('preview-frame-shell');
-const badge = document.getElementById('active-frame-ratio-badge');
-const tag = document.getElementById('preview-ratio-tag');
-​const ratioLabel = ${state.ratioW}:${state.ratioH};
-if (box) {
-box.style.aspectRatio = ${state.ratioW} / ${state.ratioH};
-}
-if (shell) {
-const isWide = state.ratioW > state.ratioH * 1.15;
-shell.style.maxWidth = isWide ? '380px' : '290px';
-}
-if (badge) badge.textContent = ratioLabel;
-if (tag) tag.textContent = ratioLabel;
-}
-​// Gallery Image Upload Controls
-function triggerGalleryUpload() {
-const input = document.getElementById('gallery-file-input');
-if (input) input.click();
-}
-​function handleFileInputChange(e) {
-const file = e.target.files && e.target.files[0];
-if (file) loadGalleryFile(file);
-}
-​function handleDragOver(e) {
-e.preventDefault();
-document.getElementById('gallery-dropzone')?.classList.add('border-brand-500', 'bg-brand-50/40');
-}
-​function handleDragLeave() {
-document.getElementById('gallery-dropzone')?.classList.remove('border-brand-500', 'bg-brand-50/40');
-}
-​function handleDrop(e) {
-e.preventDefault();
-handleDragLeave();
-const file = e.dataTransfer?.files && e.dataTransfer.files[0];
-if (file) loadGalleryFile(file);
-}
-​function applyPreviewImageDataUrl(src, fileName) {
-state.imageSrc = src;
-state.imageName = fileName;
-​const img = document.getElementById('preview-card-image');
-const empty = document.getElementById('preview-empty-state');
-const label = document.getElementById('gallery-file-label');
-​if (img) {
-img.src = src;
-img.classList.remove('hidden');
-img.style.display = 'block';
-img.style.opacity = '1';
-}
-if (empty) {
-empty.classList.add('hidden');
-}
-if (label) {
-label.textContent = fileName;
-}
-}
-​function loadGalleryFile(file) {
-if (!file.type || !file.type.startsWith('image/')) {
-showToast('Please select a valid image file.', 'error');
-return;
-}
-​const objectUrl = URL.createObjectURL ? URL.createObjectURL(file) : '';
-const reader = new FileReader();
-​reader.onload = (ev) => {
-const result = ev.target && ev.target.result;
-if (typeof result === 'string' && result.length > 0) {
-applyPreviewImageDataUrl(result, file.name);
-showToast('Gallery image loaded!', 'success');
-} else if (objectUrl) {
-applyPreviewImageDataUrl(objectUrl, file.name);
-showToast('Gallery image loaded!', 'success');
-}
-};
-​reader.onerror = () => {
-if (objectUrl) {
-applyPreviewImageDataUrl(objectUrl, file.name);
-showToast('Gallery image loaded!', 'success');
-} else {
-showToast('Failed to read image file.', 'error');
-}
-};
-​try {
-reader.readAsDataURL(file);
-} catch (_) {
-if (objectUrl) {
-applyPreviewImageDataUrl(objectUrl, file.name);
-showToast('Gallery image loaded!', 'success');
-}
-}
-}
-​function clearGalleryImage() {
-state.imageSrc = '';
-state.imageName = '';
-const input = document.getElementById('gallery-file-input');
-if (input) input.value = '';
-const img = document.getElementById('preview-card-image');
-const empty = document.getElementById('preview-empty-state');
-const label = document.getElementById('gallery-file-label');
-if (img) {
-img.src = '';
-img.classList.add('hidden');
-}
-if (empty) {
-empty.classList.remove('hidden');
-}
-if (label) {
-label.textContent = 'Choose from Gallery or drag & drop an image';
-}
-}
-​// Clean Circular Video Play Button Controls
-function togglePlayVisibility() {
-state.showPlayButton = !state.showPlayButton;
-syncPlayVisibilityUI();
-syncPlayButtonVisual();
-}
-​function syncPlayVisibilityUI() {
-const btn = document.getElementById('play-visibility-btn');
-const icon = document.getElementById('play-visibility-icon');
-const text = document.getElementById('play-visibility-text');
-const layer = document.getElementById('play-overlay-layer');
-​if (layer) {
-layer.classList.toggle('hidden', !state.showPlayButton);
-}
-if (text) {
-text.textContent = state.showPlayButton ? 'Play Button: ON' : 'Play Button: OFF';
-}
-if (icon) {
-icon.className = state.showPlayButton ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
-}
-if (btn) {
-btn.className = state.showPlayButton
-? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-all flex items-center gap-1.5 cursor-pointer'
-: 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1.5 cursor-pointer';
-}
-}
-​function setPlayZoom(val) {
-const num = Math.max(60, Math.min(160, parseInt(val, 10) || 100));
-state.playZoom = num;
-const label = document.getElementById('zoom-percent-label');
-const input = document.getElementById('play-zoom-input');
-if (label) label.textContent = ${num}%;
-if (input && parseInt(input.value, 10) !== num) input.value = num;
-syncPlayButtonVisual();
-}
-​function setPlayColor(hex) {
-if (!hex) return;
-state.playColor = hex.toUpperCase();
-const hexLabel = document.getElementById('play-color-hex');
-const picker = document.getElementById('play-color-picker');
-if (hexLabel) hexLabel.textContent = state.playColor;
-if (picker && picker.value.toUpperCase() !== state.playColor) picker.value = state.playColor;
-syncPlayButtonVisual();
-}
-​function togglePlayAnimation() {
-state.playAnimation = !state.playAnimation;
-syncAnimationToggleUI();
-syncPlayButtonVisual();
-}
-​function syncAnimationToggleUI() {
-const btn = document.getElementById('animation-toggle-btn');
-const text = document.getElementById('animation-toggle-text');
-if (text) text.textContent = state.playAnimation ? 'Animation: ON' : 'Animation: OFF';
-if (btn) {
-btn.className = state.playAnimation
-? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-brand-500/40 bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 transition-all flex items-center gap-1.5 cursor-pointer'
-: 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1.5 cursor-pointer';
-}
-}
-​function syncPlayButtonVisual() {
-const wrapper = document.getElementById('play-scale-wrapper');
-const el = document.getElementById('play-button-element');
-const triangle = document.getElementById('play-triangle-shape');
-if (!wrapper || !el) return;
-​wrapper.style.transform = scale(${state.playZoom / 100});
-el.classList.toggle('play-pulse-active', state.playAnimation);
-if (triangle) {
-triangle.setAttribute('fill', state.playColor);
-}
-}
-​// Duration & YouTube Scrubber Controls
-function pad2(n) {
-return String(Math.max(0, parseInt(n, 10) || 0)).padStart(2, '0');
-}
-​function formatHMS(h, m, s) {
-return ${pad2(h)}:${pad2(m)}:${pad2(s)};
-}
-​function syncDurationAndScrubber() {
-const hInput = document.getElementById('duration-hours');
-const mInput = document.getElementById('duration-minutes');
-const sInput = document.getElementById('duration-seconds');
-const slider = document.getElementById('scrubber-slider');
-​const h = Math.max(0, Math.min(99, parseInt(hInput?.value, 10) || 0));
-const m = Math.max(0, Math.min(59, parseInt(mInput?.value, 10) || 0));
-const s = Math.max(0, Math.min(59, parseInt(sInput?.value, 10) || 0));
-const pct = Math.max(0, Math.min(100, parseInt(slider?.value, 10) || 0));
-​state.hours = h;
-state.minutes = m;
-state.seconds = s;
-state.scrubberPct = pct;
-​if (hInput) hInput.value = pad2(h);
-if (mInput) mInput.value = pad2(m);
-if (sInput) sInput.value = pad2(s);
-if (slider) slider.value = pct;
-​const timeDisplay = document.getElementById('duration-display-text');
-const pctLabel = document.getElementById('scrubber-pct-label');
-const fill = document.getElementById('yt-scrubber-fill');
-​if (timeDisplay) timeDisplay.textContent = formatHMS(h, m, s);
-if (pctLabel) pctLabel.textContent = ${pct}%;
-if (fill) fill.style.width = ${pct}%;
-}
-​// Interactive Drag/Click on Preview Scrubber Bar
-let isScrubbing = false;
-​function startScrubbing(e) {
-e.preventDefault();
-e.stopPropagation();
-isScrubbing = true;
-const track = document.getElementById('yt-scrubber-track');
-if (track) track.classList.add('scrubbing');
-updateScrubberFromPointer(e);
-window.addEventListener('mousemove', updateScrubberFromPointer);
-window.addEventListener('touchmove', updateScrubberFromPointer, { passive: false });
-window.addEventListener('mouseup', stopScrubbing);
-window.addEventListener('touchend', stopScrubbing);
-}
-​function updateScrubberFromPointer(e) {
-if (!isScrubbing) return;
-if (e.cancelable) e.preventDefault();
-const track = document.getElementById('yt-scrubber-track');
-if (!track) return;
-const rect = track.getBoundingClientRect();
-const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
-const ratio = (clientX - rect.left) / Math.max(1, rect.width);
-const pct = Math.round(Math.max(0, Math.min(100, ratio * 100)));
-const slider = document.getElementById('scrubber-slider');
-if (slider) slider.value = pct;
-syncDurationAndScrubber();
-}
-​function stopScrubbing() {
-isScrubbing = false;
-const track = document.getElementById('yt-scrubber-track');
-if (track) track.classList.remove('scrubbing');
-window.removeEventListener('mousemove', updateScrubberFromPointer);
-window.removeEventListener('touchmove', updateScrubberFromPointer);
-window.removeEventListener('mouseup', stopScrubbing);
-window.removeEventListener('touchend', stopScrubbing);
-}
-​// Custom Card Title (Only visible when non-empty text is entered)
-function syncCardTitle() {
-const input = document.getElementById('card-title-input');
-const footer = document.getElementById('preview-title-footer');
-const output = document.getElementById('preview-title-output');
-const raw = input ? input.value : '';
-state.title = raw.trim();
-​if (state.title.length > 0) {
-if (output) output.textContent = state.title;
-if (footer) footer.classList.remove('hidden');
-} else {
-if (output) output.textContent = '';
-if (footer) footer.classList.add('hidden');
-}
-}
-​// Short .com URL Generation & Recent Links
-function randomCode(len = 6) {
-const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-let out = '';
-for (let i = 0; i < len; i++) {
-out += chars.charAt(Math.floor(Math.random() * chars.length));
-}
-return out;
-}
-​function handleGenerateLink(e) {
-e.preventDefault();
-const destInput = document.getElementById('destination-url-input');
-const domainSelect = document.getElementById('domain-select');
-​const destUrl = destInput ? destInput.value.trim() : '';
-const domain = domainSelect ? domainSelect.value : 'linkpulse.com';
-​if (!destUrl) {
-showToast('Please enter a destination URL.', 'error');
-return;
-}
-​try {
-new URL(destUrl);
-} catch (_) {
-showToast('Enter a valid URL starting with https:// or http://', 'error');
-return;
-}
-​const shortUrl = https://${domain}/${randomCode(6)};
-state.activeShortUrl = shortUrl;
-​const resultBox = document.getElementById('short-link-result');
-const anchor = document.getElementById('generated-url-anchor');
-const domainBadge = document.getElementById('result-domain-badge');
-​if (anchor) {
-anchor.textContent = shortUrl;
-anchor.href = destUrl;
-}
-if (domainBadge) {
-domainBadge.textContent = domain;
-}
-if (resultBox) {
-resultBox.classList.remove('hidden');
-}
-​const item = {
-id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-shortUrl,
-destUrl,
-title: state.title || 'Untitled Card',
-duration: formatHMS(state.hours, state.minutes, state.seconds),
-ratio: ${state.ratioW}:${state.ratioH},
-clicks: 0
-};
-​state.recentLinks.unshift(item);
-if (state.recentLinks.length > 25) state.recentLinks.length = 25;
-saveRecentLinks();
-renderRecentLinks();
-copyTextFallback(shortUrl, 'Short .com link generated & copied!');
-}
-​function copyActiveShortUrl() {
-if (!state.activeShortUrl) return;
-copyTextFallback(state.activeShortUrl, 'Copied short URL!');
-}
-​function copyTextFallback(text, successMsg) {
-if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-navigator.clipboard.writeText(text).then(
-() => showToast(successMsg, 'success'),
-() => execCopyFallback(text, successMsg)
-);
-} else {
-execCopyFallback(text, successMsg);
-}
-}
-​function execCopyFallback(text, successMsg) {
-const ta = document.createElement('textarea');
-ta.value = text;
-ta.setAttribute('readonly', '');
-ta.style.position = 'fixed';
-ta.style.opacity = '0';
-document.body.appendChild(ta);
-ta.select();
-try {
-document.execCommand('copy');
-showToast(successMsg, 'success');
-} catch (_) {
-showToast('Unable to copy automatically.', 'error');
-}
-document.body.removeChild(ta);
-}
-​function simulateClick(id) {
-const target = state.recentLinks.find((l) => l.id === id);
-if (!target) return;
-target.clicks += 1;
-saveRecentLinks();
-renderRecentLinks();
-showToast(+1 click recorded (${target.clicks} total), 'info');
-}
-​function clearRecentLinks() {
-state.recentLinks = [];
-saveRecentLinks();
-renderRecentLinks();
-showToast('Recent links cleared.', 'info');
-}
-​function saveRecentLinks() {
-try {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(state.recentLinks));
-} catch (_) {}
-}
-​function loadRecentLinks() {
-try {
-const raw = localStorage.getItem(STORAGE_KEY);
-if (raw) {
-const parsed = JSON.parse(raw);
-if (Array.isArray(parsed)) state.recentLinks = parsed;
-}
-} catch (_) {
-state.recentLinks = [];
-}
-}
-​function renderRecentLinks() {
-const list = document.getElementById('recent-links-list');
-if (!list) return;
-​if (!state.recentLinks.length) {
-list.innerHTML = <li class="text-xs text-slate-400 dark:text-slate-500 text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl"> No links generated yet. Create a short .com link above. </li>;
-return;
-}
-​list.innerHTML = state.recentLinks
-.map((item) => {
-const safeShort = escapeHtml(item.shortUrl);
-const safeDest = escapeHtml(item.destUrl);
-const safeTitle = escapeHtml(item.title);
-const safeRatio = escapeHtml(item.ratio || '9:16');
-const safeDur = escapeHtml(item.duration || '01:30:00');
-return <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"> <div class="min-w-0 flex-1"> <div class="flex items-center gap-1.5"> <a href="${safeDest}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-xs text-brand-600 dark:text-brand-400 truncate hover:underline"> ${safeShort} </a> <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0"> ${safeRatio} </span> </div> <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5"> ${safeTitle} &middot; <span class="font-mono">${safeDur}</span> </p> </div> <div class="flex items-center gap-1.5 shrink-0"> <button type="button" onclick="simulateClick('${item.id}')" title="Simulate click" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 cursor-pointer" > +${item.clicks} </button> <button type="button" onclick="copyTextFallback('${safeShort}', 'Copied!')" title="Copy short link" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 flex items-center justify-center cursor-pointer" > <i class="fa-regular fa-copy text-xs"></i> </button> </div> </li>;
-})
-.join('');
-}
-​function escapeHtml(str) {
-return String(str)
-.replace(/&/g, '&')
-.replace(/</g, '<')
-.replace(/>/g, '>')
-.replace(/"/g, '"')
-.replace(/'/g, ''');
-}
-​// Export Customized Frame Card as PNG
-function drawRoundedRect(ctx, x, y, w, h, r) {
-const radius = Math.min(r, w / 2, h / 2);
-ctx.beginPath();
-ctx.moveTo(x + radius, y);
-ctx.arcTo(x + w, y, x + w, y + h, radius);
-ctx.arcTo(x + w, y + h, x, y + h, radius);
-ctx.arcTo(x, y + h, x, y, radius);
-ctx.arcTo(x, y, x + w, y, radius);
-ctx.closePath();
-}
-​function exportCardPng() {
-const baseW = 900;
-const aspectRatio = Math.max(0.35, Math.min(2.6, state.ratioW / Math.max(1, state.ratioH)));
-const IMG_W = baseW;
-const IMG_H = Math.round(IMG_W / aspectRatio);
-const hasTitle = state.title.trim().length > 0;
-const FOOTER_H = hasTitle ? 96 : 0;
-​const canvas = document.createElement('canvas');
-canvas.width = IMG_W;
-canvas.height = IMG_H + FOOTER_H;
-const ctx = canvas.getContext('2d');
-if (!ctx) return;
-​const renderFrame = (imgEl) => {
-ctx.fillStyle = '#0f172a';
-ctx.fillRect(0, 0, IMG_W, IMG_H);
-​if (imgEl) {
-const imgRatio = imgEl.naturalWidth / Math.max(1, imgEl.naturalHeight);
-const targetRatio = IMG_W / IMG_H;
-let drawW = IMG_W;
-let drawH = IMG_H;
-let dx = 0;
-let dy = 0;
-​if (imgRatio > targetRatio) {
-drawH = IMG_H;
-drawW = imgRatio * drawH;
-dx = (IMG_W - drawW) / 2;
-} else {
-drawW = IMG_W;
-drawH = drawW / imgRatio;
-dy = (IMG_H - drawH) / 2;
-}
-ctx.drawImage(imgEl, dx, dy, drawW, drawH);
-} else {
-const grad = ctx.createLinearGradient(0, 0, 0, IMG_H);
-grad.addColorStop(0, '#0f172a');
-grad.addColorStop(0.5, '#1e1b4b');
-grad.addColorStop(1, '#020617');
-ctx.fillStyle = grad;
-ctx.fillRect(0, 0, IMG_W, IMG_H);
-}
-​// Bottom scrim
-const scrim = ctx.createLinearGradient(0, IMG_H - 180, 0, IMG_H);
-scrim.addColorStop(0, 'rgba(0,0,0,0)');
-scrim.addColorStop(1, 'rgba(0,0,0,0.78)');
-ctx.fillStyle = scrim;
-ctx.fillRect(0, IMG_H - 180, IMG_W, 180);
-​// Clean Circular Play Button (no social icons or extra badges)
-if (state.showPlayButton) {
-const s = state.playZoom / 100;
-const r = 74 * s;
-const cx = IMG_W / 2;
-const cy = IMG_H / 2;
-​ctx.save();
-ctx.translate(cx, cy);
-​// Soft outer ring
-ctx.beginPath();
-ctx.arc(0, 0, r + 6 * s, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-ctx.fill();
-​// Translucent dark circle
-ctx.beginPath();
-ctx.arc(0, 0, r, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
-ctx.fill();
-ctx.lineWidth = 5 * s;
-ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-ctx.stroke();
-​// Centered clean play triangle
-const triR = 30 * s;
-ctx.beginPath();
-ctx.moveTo(-triR * 0.55 + 4 * s, -triR * 0.75);
-ctx.lineTo(triR * 0.85 + 4 * s, 0);
-ctx.lineTo(-triR * 0.55 + 4 * s, triR * 0.75);
-ctx.closePath();
-ctx.fillStyle = state.playColor;
-ctx.fill();
-​ctx.restore();
-}
-​// Clean rounded HH:MM:SS timestamp pill (no clock icon)
-const timeStr = formatHMS(state.hours, state.minutes, state.seconds);
-ctx.font = '600 28px Inter, monospace';
-const textW = ctx.measureText(timeStr).width;
-const padX = 16;
-const badgeW = textW + padX * 2;
-const badgeH = 42;
-const badgeX = IMG_W - badgeW - 32;
-const badgeY = IMG_H - badgeH - 36;
-​ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
-ctx.fill();
-​ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-ctx.textAlign = 'center';
-ctx.textBaseline = 'middle';
-ctx.fillText(timeStr, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
-​// YouTube-style Red Scrubber Bar along bottom of image
-const barH = 14;
-const barY = IMG_H - barH;
-ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-ctx.fillRect(0, barY, IMG_W, barH);
-​const fillW = Math.max(0, Math.min(IMG_W, (state.scrubberPct / 100) * IMG_W));
-ctx.fillStyle = '#ff0000';
-ctx.fillRect(0, barY, fillW, barH);
-​ctx.beginPath();
-ctx.arc(fillW, barY + barH / 2, 12, 0, Math.PI * 2);
-ctx.fillStyle = '#ff0000';
-ctx.fill();
-ctx.lineWidth = 3.5;
-ctx.strokeStyle = '#ffffff';
-ctx.stroke();
-​// Optional Title Footer below frame
-if (hasTitle) {
-ctx.fillStyle = '#090d16';
-ctx.fillRect(0, IMG_H, IMG_W, FOOTER_H);
-​ctx.fillStyle = '#ffffff';
-ctx.font = '700 36px Inter, sans-serif';
-ctx.textAlign = 'left';
-ctx.textBaseline = 'middle';
-let displayTitle = state.title;
-const maxW = IMG_W - 84;
-while (displayTitle.length > 1 && ctx.measureText(displayTitle).width > maxW) {
-displayTitle = displayTitle.slice(0, -1);
-}
-if (displayTitle !== state.title) displayTitle += '…';
-ctx.fillText(displayTitle, 42, IMG_H + FOOTER_H / 2);
-}
-​try {
-const dataUrl = canvas.toDataURL('image/png');
-const a = document.createElement('a');
-a.download = linkpulse-${state.ratioW}x${state.ratioH}-${timeStr.replace(/:/g, '-')}.png;
-a.href = dataUrl;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-showToast('Card PNG exported!', 'success');
-} catch (_) {
-showToast('Could not export PNG for this image.', 'error');
-}
-};
-​if (state.imageSrc) {
-const img = new Image();
-img.onload = () => renderFrame(img);
-img.onerror = () => renderFrame(null);
-img.src = state.imageSrc;
-} else {
-renderFrame(null);
-}
-}
-​// Demo Auth Modal Controls
-function openAuthModal(mode) {
-state.authMode = mode === 'login' ? 'login' : 'signup';
-syncAuthModalUI();
-const modal = document.getElementById('auth-modal');
-modal.classList.remove('hidden');
-modal.classList.add('flex');
-}
-​function closeAuthModal() {
-const modal = document.getElementById('auth-modal');
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-}
-​function switchAuthMode() {
-state.authMode = state.authMode === 'signup' ? 'login' : 'signup';
-syncAuthModalUI();
-}
-​function syncAuthModalUI() {
-const isSignup = state.authMode === 'signup';
-document.getElementById('auth-modal-heading').textContent = isSignup ? 'Create your account' : 'Log in to your account';
-document.getElementById('auth-name-field').style.display = isSignup ? 'block' : 'none';
-document.getElementById('auth-submit-button').textContent = isSignup ? 'Sign up (Demo)' : 'Log in (Demo)';
-document.getElementById('auth-toggle-copy').textContent = isSignup ? 'Already have a demo account?' : 'Need a demo account?';
-document.getElementById('auth-toggle-link').textContent = isSignup ? 'Log in' : 'Sign up';
-}
-​function submitDemoAuth(e) {
-e.preventDefault();
-closeAuthModal();
-showToast(
-state.authMode === 'signup'
-? 'Demo sign-up preview completed.'
-: 'Demo log-in preview completed.',
-'info'
-);
-}
-​// Boot
-document.addEventListener('DOMContentLoaded', () => {
-initTheme();
-loadRecentLinks();
-renderRecentLinks();
-syncFrameSelectorUI();
-syncPreviewAspectRatio();
-syncPlayVisibilityUI();
-syncAnimationToggleUI();
-setPlayZoom(state.playZoom);
-setPlayColor(state.playColor);
-syncDurationAndScrubber();
-syncCardTitle();
-});
-</script>
+
+  <!-- Toast Notification Container (no alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Mobile-First Vertical App Shell -->
+  <div class="w-full max-w-[480px] mx-auto min-h-screen flex flex-col border-x border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md shadow-xl shadow-slate-200/40 dark:shadow-black/40">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/85 dark:border-slate-800/85 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <div class="px-4 h-16 flex items-center justify-between gap-2">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-play text-xs ml-0.5"></i>
+          </div>
+          <div class="leading-none">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+              Link<span class="text-brand-600 dark:text-brand-400">Pulse</span>
+            </span>
+            <span class="block text-[10px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400 mt-0.5">
+              9:16 Card &amp; URL Studio
+            </span>
+          </div>
+        </a>
+
+        <!-- Right Controls: Theme Toggle + Log in / Sign up -->
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            onclick="toggleTheme()"
+            aria-label="Toggle Light or Dark Theme"
+            class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          >
+            <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="openAuthModal('login')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            Log in
+          </button>
+
+          <button
+            type="button"
+            onclick="openAuthModal('signup')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-sm shadow-brand-500/25 transition-all active:scale-95 cursor-pointer"
+          >
+            Sign up
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content Stack -->
+    <main class="studio-bg flex-1 px-4 py-5 space-y-5">
+
+      <!-- Compact Hero Summary -->
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Glass Ring Play &middot; Frame Ratios &middot; .com Short URL</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          9:16 Play Card &amp; <span class="text-brand-600 dark:text-brand-400">.com Short Link</span> Studio
+        </h1>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+          Tap the upload box, preview frame, or glass play button to pick a photo from your gallery, customize ratio and duration, and generate a short <span class="font-semibold">.com</span> link.
+        </p>
+      </div>
+
+      <!-- Shared Gallery File Input -->
+      <input
+        type="file"
+        id="gallery-file-input"
+        accept="image/*"
+        onchange="handleFileInputChange(event)"
+        class="hidden"
+      />
+
+      <!-- Live Frame Preview Card -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              Live Card Preview
+            </span>
+            <span id="preview-ratio-tag" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+              9:16
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onclick="exportCardPng()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-download text-[11px]"></i>
+            <span>Download PNG</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Frame Container -->
+        <div id="preview-frame-shell" class="max-w-[270px] mx-auto rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-lg transition-all duration-200">
+          <div
+            id="preview-aspect-box"
+            style="aspect-ratio: 9 / 16;"
+            class="relative w-full bg-slate-900 overflow-hidden select-none transition-all duration-200"
+          >
+            <!-- Clickable Frame Surface to Trigger Gallery Upload -->
+            <div
+              id="preview-gallery-surface"
+              role="button"
+              tabindex="0"
+              aria-label="Choose image from gallery"
+              onclick="triggerGalleryUpload(event)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){triggerGalleryUpload(event);}"
+              class="block absolute inset-0 w-full h-full cursor-pointer z-10"
+            >
+              <!-- Uploaded Image -->
+              <img
+                id="preview-card-image"
+                src=""
+                alt="Uploaded Card Preview"
+                class="hidden w-full h-full object-cover pointer-events-none"
+              />
+
+              <!-- Clean Placeholder Before Upload -->
+              <div
+                id="preview-empty-state"
+                class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-slate-900 via-indigo-950/60 to-slate-950 text-slate-300 pointer-events-none"
+              >
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-2.5">
+                  <i class="fa-solid fa-photo-film text-xl text-indigo-300"></i>
+                </div>
+                <p class="text-xs font-bold text-white">No Image Selected</p>
+                <p class="text-[11px] text-slate-400 mt-1">Tap frame or play button to pick from gallery</p>
+              </div>
+
+              <!-- Subtle Bottom Scrim for Timestamp & Red Scrubber Visibility -->
+              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Centered Clean Glass-Ring Video Play Button Overlay -->
+            <div id="play-overlay-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+              <div id="play-scale-wrapper" style="transform: scale(1);" class="transition-transform duration-150">
+                <button
+                  type="button"
+                  id="play-button-element"
+                  onclick="triggerGalleryUpload(event)"
+                  title="Tap play button to choose image from gallery"
+                  aria-label="Upload image from gallery"
+                  class="pointer-events-auto relative w-20 h-20 rounded-full flex items-center justify-center play-pulse-active transition-all duration-150 cursor-pointer overflow-hidden"
+                  style="background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04) 68%, rgba(255, 255, 255, 0.14) 100%); border: 2.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55); backdrop-filter: blur(2px);"
+                >
+                  <svg id="play-triangle-svg" width="32" height="32" viewBox="0 0 24 24" class="relative z-10 translate-x-0.5 pointer-events-none" aria-hidden="true">
+                    <polygon id="play-triangle-shape" points="6,4 20,12 6,20" fill="#FFFFFF" style="filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Clean Rounded HH:MM:SS Timestamp Pill -->
+            <div class="absolute bottom-3.5 right-3 z-20 pointer-events-none">
+              <span
+                id="duration-display-text"
+                class="inline-block px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-[2px] text-[11px] font-mono font-semibold text-white/95 tracking-wide drop-shadow"
+              >01:30:00</span>
+            </div>
+
+            <!-- YouTube-Style Red Scrubber Bar Along Bottom Edge -->
+            <div
+              id="yt-scrubber-track"
+              onmousedown="startScrubbing(event)"
+              ontouchstart="startScrubbing(event)"
+              title="Drag or click to adjust progress"
+              class="yt-scrubber-track"
+            >
+              <div id="yt-scrubber-fill" class="yt-scrubber-fill" style="width: 35%;">
+                <span class="yt-scrubber-knob"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Title Footer Below Frame (Only visible when user types a title) -->
+          <div
+            id="preview-title-footer"
+            class="hidden px-4 py-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800"
+          >
+            <p id="preview-title-output" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-words"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio Controls & Link Form -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30 p-4">
+        <form id="studio-form" onsubmit="handleGenerateLink(event)" class="space-y-4">
+
+          <!-- 1. Direct Gallery Upload Box -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                1. Gallery Image
+              </span>
+              <button
+                type="button"
+                onclick="clearGalleryImage()"
+                class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+              >
+                Clear Image
+              </button>
+            </div>
+
+            <div
+              id="gallery-dropzone"
+              role="button"
+              tabindex="0"
+              onclick="triggerGalleryUpload(event)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){triggerGalleryUpload(event);}"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave()"
+              ondrop="handleDrop(event)"
+              class="block cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-slate-50 dark:bg-slate-950/60 p-4 text-center transition-all group"
+            >
+              <div class="w-10 h-10 rounded-2xl bg-brand-100 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-1.5 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-images text-base"></i>
+              </div>
+              <p id="gallery-file-label" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+                Tap to choose from Gallery or drop an image
+              </p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                JPG, PNG, WEBP, GIF &middot; Fits your selected frame ratio
+              </p>
+            </div>
+          </div>
+
+          <!-- Frame Selector with Icons & Custom Ratio -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Frame Ratio
+              </span>
+              <span id="active-frame-ratio-badge" class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">
+                9:16
+              </span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5">
+              <button
+                type="button"
+                id="frame-preset-9-16"
+                onclick="setFramePreset('9:16')"
+                class="py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <span class="w-3 h-5 rounded-[2px] border-2 border-current inline-block"></span>
+                <span class="text-[10px] font-bold">9:16</span>
+              </button>
+
+              <button
+                type="button"
+                id="frame-preset-1-1"
+                onclick="setFramePreset('1:1')"
+                class="py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <span class="w-4 h-4 rounded-[2px] border-2 border-current inline-block"></span>
+                <span class="text-[10px] font-bold">1:1</span>
+              </button>
+
+              <button
+                type="button"
+                id="frame-preset-4-5"
+                onclick="setFramePreset('4:5')"
+                class="py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <span class="w-3.5 h-4 rounded-[2px] border-2 border-current inline-block"></span>
+                <span class="text-[10px] font-bold">4:5</span>
+              </button>
+
+              <button
+                type="button"
+                id="frame-preset-16-9"
+                onclick="setFramePreset('16:9')"
+                class="py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <span class="w-5 h-3 rounded-[2px] border-2 border-current inline-block"></span>
+                <span class="text-[10px] font-bold">16:9</span>
+              </button>
+
+              <button
+                type="button"
+                id="frame-preset-custom"
+                onclick="setFramePreset('custom')"
+                class="py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <span class="w-4 h-3.5 rounded-[2px] border-2 border-dashed border-current flex items-center justify-center text-[9px] font-extrabold leading-none">+</span>
+                <span class="text-[10px] font-bold">Custom</span>
+              </button>
+            </div>
+
+            <!-- Custom Width & Height Ratio Inputs -->
+            <div id="custom-ratio-controls" class="hidden grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+              <div>
+                <label for="custom-ratio-w" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Width Ratio
+                </label>
+                <input
+                  type="number"
+                  id="custom-ratio-w"
+                  min="1"
+                  max="100"
+                  value="3"
+                  oninput="applyCustomFrameRatio()"
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+              <div>
+                <label for="custom-ratio-h" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Height Ratio
+                </label>
+                <input
+                  type="number"
+                  id="custom-ratio-h"
+                  min="1"
+                  max="100"
+                  value="4"
+                  oninput="applyCustomFrameRatio()"
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Glass-Ring Play Button Controls -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                2. Glass Play Button
+              </span>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="play-visibility-btn"
+                  onclick="togglePlayVisibility()"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer"
+                >
+                  <span id="play-visibility-text">Play: ON</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="animation-toggle-btn"
+                  onclick="togglePlayAnimation()"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer"
+                >
+                  <span id="animation-toggle-text">Pulse: ON</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zoom Slider -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Zoom / Size</span>
+                <span id="zoom-percent-label" class="font-mono text-brand-600 dark:text-brand-400">100%</span>
+              </div>
+              <input
+                type="range"
+                id="play-zoom-input"
+                min="60"
+                max="160"
+                step="2"
+                value="100"
+                oninput="setPlayZoom(this.value)"
+                class="studio-slider w-full"
+              />
+            </div>
+
+            <!-- Single Clean Matte Black Fill Slider (0% = Clear Glass Center, 100% = Matte Black) -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Matte Black Fill</span>
+                <span id="matte-black-label" class="font-mono text-brand-600 dark:text-brand-400">0%</span>
+              </div>
+              <input
+                type="range"
+                id="play-matte-slider"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                oninput="setPlayMatteOpacity(this.value)"
+                class="studio-slider w-full"
+              />
+              <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 mt-1">
+                <span>0% Clear Glass</span>
+                <span>50%</span>
+                <span>100% Matte Black</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Duration (HH:MM:SS) & Bottom Red Scrubber Progress -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                3. Duration &amp; Red Scrubber
+              </span>
+              <span id="scrubber-pct-label" class="text-xs font-mono font-bold text-red-600 dark:text-red-400">35%</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="duration-hours" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Hours
+                </label>
+                <input
+                  type="number"
+                  id="duration-hours"
+                  min="0"
+                  max="99"
+                  value="01"
+                  oninput="syncDurationAndScrubber()"
+                  class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+
+              <div>
+                <label for="duration-minutes" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Minutes
+                </label>
+                <input
+                  type="number"
+                  id="duration-minutes"
+                  min="0"
+                  max="59"
+                  value="30"
+                  oninput="syncDurationAndScrubber()"
+                  class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+
+              <div>
+                <label for="duration-seconds" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Seconds
+                </label>
+                <input
+                  type="number"
+                  id="duration-seconds"
+                  min="0"
+                  max="59"
+                  value="00"
+                  oninput="syncDurationAndScrubber()"
+                  class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+            </div>
+
+            <div>
+              <input
+                type="range"
+                id="scrubber-slider"
+                min="0"
+                max="100"
+                value="35"
+                oninput="syncDurationAndScrubber()"
+                class="studio-slider w-full"
+              />
+            </div>
+          </div>
+
+          <!-- 4. Custom Card Title (Only shown below frame when non-empty text is entered) -->
+          <div>
+            <label for="card-title-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              4. Card Title (Shown below frame when typed)
+            </label>
+            <input
+              type="text"
+              id="card-title-input"
+              value=""
+              maxlength="110"
+              placeholder="Enter custom title..."
+              oninput="syncCardTitle()"
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+            />
+          </div>
+
+          <!-- 5. Destination / Adsterra URL & .com Domain Selector -->
+          <div class="space-y-3">
+            <div>
+              <label for="destination-url-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                5. Adsterra / Destination URL
+              </label>
+              <input
+                type="url"
+                id="destination-url-input"
+                required
+                value="https://example.com/adsterra-direct-link"
+                placeholder="https://your-destination-link.com/..."
+                class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+              />
+            </div>
+
+            <div>
+              <label for="domain-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                6. .com Domain
+              </label>
+              <select
+                id="domain-select"
+                class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+              >
+                <option value="linkpulse.com">linkpulse.com</option>
+                <option value="clipjetz.com">clipjetz.com</option>
+                <option value="reelstream.com">reelstream.com</option>
+                <option value="mediapulse.com">mediapulse.com</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Generate Button -->
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
+          >
+            <i class="fa-solid fa-link"></i>
+            <span>Generate Short .com Link</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Generated Short .com URL & Post Caption Result Card -->
+      <section
+        id="short-link-result"
+        class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-4 space-y-3 animate-pop"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i> Short .com Link Ready
+          </span>
+          <span id="result-domain-badge" class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400"></span>
+        </div>
+
+        <div class="flex items-center gap-2 p-2 pl-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <a
+            id="generated-url-anchor"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 font-mono font-bold text-xs text-brand-600 dark:text-brand-400 truncate hover:underline"
+          ></a>
+          <button
+            type="button"
+            onclick="copyActiveShortUrl()"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            <i class="fa-regular fa-copy mr-1"></i> Copy
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+          <p id="post-caption-preview" class="text-xs text-slate-600 dark:text-slate-300 truncate flex-1"></p>
+          <button
+            type="button"
+            onclick="copyPostCaption()"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors cursor-pointer"
+          >
+            Copy Post
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent Links List -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Links</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Saved locally in your browser</p>
+          </div>
+          <button
+            type="button"
+            onclick="clearRecentLinks()"
+            class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+
+        <ul id="recent-links-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Demo Sign Up / Log In Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-[400px] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 relative animate-pop">
+      <button
+        type="button"
+        onclick="closeAuthModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="mb-4">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 mb-2">
+          Demo UI
+        </span>
+        <h3 id="auth-modal-heading" class="text-xl font-extrabold text-slate-900 dark:text-white">
+          Create your account
+        </h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+          Interactive authentication preview for mobile &amp; desktop layout testing.
+        </p>
+      </div>
+
+      <form onsubmit="submitDemoAuth(event)" class="space-y-3">
+        <div id="auth-name-field">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+          <input
+            type="text"
+            placeholder="Your name"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email</label>
+          <input
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+          <input
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="auth-submit-button"
+          class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 shadow-md transition-all cursor-pointer mt-2"
+        >
+          Sign up (Demo)
+        </button>
+      </form>
+
+      <div class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <span id="auth-toggle-copy">Already have a demo account?</span>
+        <button
+          type="button"
+          onclick="switchAuthMode()"
+          id="auth-toggle-link"
+          class="font-bold text-brand-600 dark:text-brand-400 hover:underline ml-1 cursor-pointer"
+        >
+          Log in
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'linkpulse_studio_recent_v4';
+
+    const state = {
+      imageSrc: '',
+      imageName: '',
+      _fallbackObjectUrl: '',
+      framePreset: '9:16',
+      ratioW: 9,
+      ratioH: 16,
+      showPlayButton: true,
+      playZoom: 100,
+      playMatteOpacity: 0, // 0 = crystal-clear glass center, 100 = full matte black (#000000)
+      playAnimation: true,
+      hours: 1,
+      minutes: 30,
+      seconds: 0,
+      scrubberPct: 35,
+      title: '',
+      activeShortUrl: '',
+      activePostCaption: '',
+      authMode: 'signup',
+      recentLinks: []
+    };
+
+    // Toast notification helper (never uses alert/confirm)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold animate-pop ${palette[type] || palette.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2500);
+    }
+
+    // Theme management (original LinkPulse slate-50 / dark:slate-950 default)
+    function initTheme() {
+      const saved = localStorage.getItem('linkpulse_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      syncThemeIcon(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('linkpulse_theme', isDark ? 'dark' : 'light');
+      syncThemeIcon(isDark);
+    }
+
+    function syncThemeIcon(isDark) {
+      const icon = document.getElementById('theme-icon');
+      if (!icon) return;
+      icon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+    }
+
+    // Frame preset & custom aspect ratio logic
+    function setFramePreset(preset) {
+      const presets = {
+        '9:16': [9, 16],
+        '1:1': [1, 1],
+        '4:5': [4, 5],
+        '16:9': [16, 9]
+      };
+
+      state.framePreset = preset;
+      const customBox = document.getElementById('custom-ratio-controls');
+
+      if (preset === 'custom') {
+        if (customBox) {
+          customBox.classList.remove('hidden');
+          customBox.classList.add('grid');
+        }
+        applyCustomFrameRatio();
+      } else {
+        if (customBox) {
+          customBox.classList.add('hidden');
+          customBox.classList.remove('grid');
+        }
+        const [w, h] = presets[preset] || [9, 16];
+        state.ratioW = w;
+        state.ratioH = h;
+      }
+
+      syncFrameSelectorUI();
+      syncPreviewAspectRatio();
+    }
+
+    function applyCustomFrameRatio() {
+      const wInput = document.getElementById('custom-ratio-w');
+      const hInput = document.getElementById('custom-ratio-h');
+      const w = Math.max(1, Math.min(100, parseInt(wInput?.value, 10) || 3));
+      const h = Math.max(1, Math.min(100, parseInt(hInput?.value, 10) || 4));
+      if (wInput) wInput.value = w;
+      if (hInput) hInput.value = h;
+      state.ratioW = w;
+      state.ratioH = h;
+      syncPreviewAspectRatio();
+    }
+
+    function syncFrameSelectorUI() {
+      const map = {
+        '9:16': 'frame-preset-9-16',
+        '1:1': 'frame-preset-1-1',
+        '4:5': 'frame-preset-4-5',
+        '16:9': 'frame-preset-16-9',
+        'custom': 'frame-preset-custom'
+      };
+
+      Object.entries(map).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (state.framePreset === key) {
+          btn.className =
+            'py-2 px-1 rounded-xl border border-brand-600 bg-brand-600 text-white shadow-sm flex flex-col items-center justify-center gap-1 transition-all cursor-pointer';
+        } else {
+          btn.className =
+            'py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-400 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    function syncPreviewAspectRatio() {
+      const box = document.getElementById('preview-aspect-box');
+      const shell = document.getElementById('preview-frame-shell');
+      const badge = document.getElementById('active-frame-ratio-badge');
+      const tag = document.getElementById('preview-ratio-tag');
+
+      const ratioLabel = `${state.ratioW}:${state.ratioH}`;
+      if (box) {
+        box.style.aspectRatio = `${state.ratioW} / ${state.ratioH}`;
+      }
+      if (shell) {
+        const isWide = state.ratioW > state.ratioH * 1.15;
+        shell.style.maxWidth = isWide ? '360px' : '270px';
+      }
+      if (badge) badge.textContent = ratioLabel;
+      if (tag) tag.textContent = ratioLabel;
+    }
+
+    // Immediate gallery upload trigger for upload box, frame, and play button
+    function triggerGalleryUpload(ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      const input = document.getElementById('gallery-file-input');
+      if (!input) return;
+      try {
+        input.value = '';
+      } catch (_) {}
+      if (typeof input.showPicker === 'function') {
+        try {
+          input.showPicker();
+          return;
+        } catch (_) {}
+      }
+      input.click();
+    }
+
+    function handleFileInputChange(e) {
+      const file = e && e.target && e.target.files && e.target.files[0];
+      if (file) loadGalleryFile(file);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('gallery-dropzone')?.classList.add('border-brand-500', 'bg-brand-50/40');
+    }
+
+    function handleDragLeave() {
+      document.getElementById('gallery-dropzone')?.classList.remove('border-brand-500', 'bg-brand-50/40');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      handleDragLeave();
+      const file = e.dataTransfer?.files && e.dataTransfer.files[0];
+      if (file) loadGalleryFile(file);
+    }
+
+    function applyPreviewImageDataUrl(src, fileName) {
+      state.imageSrc = src;
+      state.imageName = fileName;
+
+      const img = document.getElementById('preview-card-image');
+      const empty = document.getElementById('preview-empty-state');
+      const label = document.getElementById('gallery-file-label');
+
+      if (img) {
+        img.onload = () => {
+          img.classList.remove('hidden');
+          img.style.display = 'block';
+          img.style.opacity = '1';
+          if (empty) empty.classList.add('hidden');
+        };
+        img.onerror = () => {
+          if (src.startsWith('data:') && state._fallbackObjectUrl) {
+            const fallback = state._fallbackObjectUrl;
+            state._fallbackObjectUrl = '';
+            img.src = fallback;
+          }
+        };
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.remove('hidden');
+          img.style.display = 'block';
+          img.style.opacity = '1';
+          if (empty) empty.classList.add('hidden');
+        }
+      }
+
+      if (label) {
+        label.textContent = fileName;
+      }
+    }
+
+    function loadGalleryFile(file) {
+      if (!file) return;
+      const isImageMime = file.type && file.type.startsWith('image/');
+      const hasImageExt = /\.(jpe?g|png|gif|webp|bmp|avif|heic|heif)$/i.test(file.name || '');
+      if (!isImageMime && !hasImageExt) {
+        showToast('Please select a valid image file.', 'error');
+        return;
+      }
+
+      const objectUrl = (window.URL && typeof window.URL.createObjectURL === 'function')
+        ? window.URL.createObjectURL(file)
+        : '';
+      state._fallbackObjectUrl = objectUrl;
+
+      let notified = false;
+      if (objectUrl) {
+        applyPreviewImageDataUrl(objectUrl, file.name || 'gallery-image');
+        notified = true;
+        showToast('Gallery image loaded!', 'success');
+      }
+
+      if (typeof FileReader !== 'undefined') {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const result = ev.target && ev.target.result;
+          if (typeof result === 'string' && result.startsWith('data:image')) {
+            state.imageSrc = result;
+            const img = document.getElementById('preview-card-image');
+            if (img) img.src = result;
+            if (!notified) {
+              notified = true;
+              showToast('Gallery image loaded!', 'success');
+            }
+          }
+        };
+        reader.onerror = () => {
+          if (!notified) {
+            showToast('Could not read the selected image.', 'error');
+          }
+        };
+        try {
+          reader.readAsDataURL(file);
+        } catch (_) {}
+      }
+    }
+
+    function clearGalleryImage() {
+      state.imageSrc = '';
+      state.imageName = '';
+      state._fallbackObjectUrl = '';
+      const input = document.getElementById('gallery-file-input');
+      if (input) input.value = '';
+      const img = document.getElementById('preview-card-image');
+      const empty = document.getElementById('preview-empty-state');
+      const label = document.getElementById('gallery-file-label');
+      if (img) {
+        img.src = '';
+        img.classList.add('hidden');
+      }
+      if (empty) {
+        empty.classList.remove('hidden');
+      }
+      if (label) {
+        label.textContent = 'Tap to choose from Gallery or drop an image';
+      }
+    }
+
+    // Glass-ring circular play button customization
+    function togglePlayVisibility() {
+      state.showPlayButton = !state.showPlayButton;
+      syncPlayVisibilityUI();
+      syncPlayButtonVisual();
+    }
+
+    function syncPlayVisibilityUI() {
+      const btn = document.getElementById('play-visibility-btn');
+      const text = document.getElementById('play-visibility-text');
+      const layer = document.getElementById('play-overlay-layer');
+
+      if (layer) {
+        layer.classList.toggle('hidden', !state.showPlayButton);
+      }
+      if (text) {
+        text.textContent = state.showPlayButton ? 'Play: ON' : 'Play: OFF';
+      }
+      if (btn) {
+        btn.className = state.showPlayButton
+          ? 'px-2.5 py-1 rounded-xl text-[11px] font-bold border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-all cursor-pointer'
+          : 'px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all cursor-pointer';
+      }
+    }
+
+    function setPlayZoom(val) {
+      const num = Math.max(60, Math.min(160, parseInt(val, 10) || 100));
+      state.playZoom = num;
+      const label = document.getElementById('zoom-percent-label');
+      const input = document.getElementById('play-zoom-input');
+      if (label) label.textContent = `${num}%`;
+      if (input && parseInt(input.value, 10) !== num) input.value = num;
+      syncPlayButtonVisual();
+    }
+
+    function setPlayMatteOpacity(val) {
+      const parsed = parseInt(val, 10);
+      const pct = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(100, parsed));
+      state.playMatteOpacity = pct;
+      const label = document.getElementById('matte-black-label');
+      const slider = document.getElementById('play-matte-slider');
+      if (label) label.textContent = `${pct}%`;
+      if (slider && parseInt(slider.value, 10) !== pct) slider.value = pct;
+      syncPlayButtonVisual();
+    }
+
+    function togglePlayAnimation() {
+      state.playAnimation = !state.playAnimation;
+      syncAnimationToggleUI();
+      syncPlayButtonVisual();
+    }
+
+    function syncAnimationToggleUI() {
+      const btn = document.getElementById('animation-toggle-btn');
+      const text = document.getElementById('animation-toggle-text');
+      if (text) text.textContent = state.playAnimation ? 'Pulse: ON' : 'Pulse: OFF';
+      if (btn) {
+        btn.className = state.playAnimation
+          ? 'px-2.5 py-1 rounded-xl text-[11px] font-bold border border-brand-500/40 bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 transition-all cursor-pointer'
+          : 'px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all cursor-pointer';
+      }
+    }
+
+    function syncPlayButtonVisual() {
+      const wrapper = document.getElementById('play-scale-wrapper');
+      const el = document.getElementById('play-button-element');
+      const triangle = document.getElementById('play-triangle-shape');
+      if (!wrapper || !el) return;
+
+      wrapper.style.transform = `scale(${state.playZoom / 100})`;
+      el.classList.toggle('play-pulse-active', state.playAnimation);
+      el.classList.toggle('play-pulse-paused', !state.playAnimation);
+
+      const alpha = Math.max(0, Math.min(1, state.playMatteOpacity / 100));
+
+      // At 0%, keep crystal-clear glass center so the photo shines through; up to 100%, fill matte black (#000000)
+      if (alpha === 0) {
+        el.style.background = 'radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 70%, rgba(255, 255, 255, 0.08) 100%)';
+        el.style.border = '2.5px solid rgba(255, 255, 255, 0.92)';
+        el.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.45)';
+        el.style.backdropFilter = 'blur(1.5px)';
+      } else {
+        const glassEdgeAlpha = (0.14 * (1 - alpha)).toFixed(3);
+        const rimAlpha = (0.92 - alpha * 0.35).toFixed(3);
+        el.style.background = `linear-gradient(180deg, rgba(0, 0, 0, ${alpha.toFixed(3)}), rgba(0, 0, 0, ${alpha.toFixed(3)})), radial-gradient(circle at 30% 25%, rgba(255, 255, 255, ${glassEdgeAlpha}), rgba(255, 255, 255, 0) 70%)`;
+        el.style.border = `2.5px solid rgba(255, 255, 255, ${rimAlpha})`;
+        el.style.boxShadow = `0 10px 26px rgba(0, 0, 0, ${(0.28 + alpha * 0.32).toFixed(3)})`;
+        el.style.backdropFilter = alpha < 0.5 ? 'blur(1.5px)' : 'none';
+      }
+
+      if (triangle) {
+        triangle.setAttribute('fill', '#FFFFFF');
+      }
+    }
+
+    // HH:MM:SS duration & bottom red scrubber bar
+    function pad2(n) {
+      return String(Math.max(0, parseInt(n, 10) || 0)).padStart(2, '0');
+    }
+
+    function formatHMS(h, m, s) {
+      return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+    }
+
+    function syncDurationAndScrubber() {
+      const hInput = document.getElementById('duration-hours');
+      const mInput = document.getElementById('duration-minutes');
+      const sInput = document.getElementById('duration-seconds');
+      const slider = document.getElementById('scrubber-slider');
+
+      const h = Math.max(0, Math.min(99, parseInt(hInput?.value, 10) || 0));
+      const m = Math.max(0, Math.min(59, parseInt(mInput?.value, 10) || 0));
+      const s = Math.max(0, Math.min(59, parseInt(sInput?.value, 10) || 0));
+      const pct = Math.max(0, Math.min(100, parseInt(slider?.value, 10) || 0));
+
+      state.hours = h;
+      state.minutes = m;
+      state.seconds = s;
+      state.scrubberPct = pct;
+
+      if (hInput) hInput.value = pad2(h);
+      if (mInput) mInput.value = pad2(m);
+      if (sInput) sInput.value = pad2(s);
+      if (slider) slider.value = pct;
+
+      const timeDisplay = document.getElementById('duration-display-text');
+      const pctLabel = document.getElementById('scrubber-pct-label');
+      const fill = document.getElementById('yt-scrubber-fill');
+
+      if (timeDisplay) timeDisplay.textContent = formatHMS(h, m, s);
+      if (pctLabel) pctLabel.textContent = `${pct}%`;
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    let isScrubbing = false;
+
+    function startScrubbing(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      isScrubbing = true;
+      const track = document.getElementById('yt-scrubber-track');
+      if (track) track.classList.add('scrubbing');
+      updateScrubberFromPointer(e);
+      window.addEventListener('mousemove', updateScrubberFromPointer);
+      window.addEventListener('touchmove', updateScrubberFromPointer, { passive: false });
+      window.addEventListener('mouseup', stopScrubbing);
+      window.addEventListener('touchend', stopScrubbing);
+    }
+
+    function updateScrubberFromPointer(e) {
+      if (!isScrubbing) return;
+      if (e.cancelable) e.preventDefault();
+      const track = document.getElementById('yt-scrubber-track');
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const ratio = (clientX - rect.left) / Math.max(1, rect.width);
+      const pct = Math.round(Math.max(0, Math.min(100, ratio * 100)));
+      const slider = document.getElementById('scrubber-slider');
+      if (slider) slider.value = pct;
+      syncDurationAndScrubber();
+    }
+
+    function stopScrubbing() {
+      isScrubbing = false;
+      const track = document.getElementById('yt-scrubber-track');
+      if (track) track.classList.remove('scrubbing');
+      window.removeEventListener('mousemove', updateScrubberFromPointer);
+      window.removeEventListener('touchmove', updateScrubberFromPointer);
+      window.removeEventListener('mouseup', stopScrubbing);
+      window.removeEventListener('touchend', stopScrubbing);
+    }
+
+    // Custom title below frame (hidden when empty, no default/extra title)
+    function syncCardTitle() {
+      const input = document.getElementById('card-title-input');
+      const footer = document.getElementById('preview-title-footer');
+      const output = document.getElementById('preview-title-output');
+      const raw = input ? input.value : '';
+      state.title = raw.trim();
+
+      if (state.title.length > 0) {
+        if (output) output.textContent = state.title;
+        if (footer) footer.classList.remove('hidden');
+      } else {
+        if (output) output.textContent = '';
+        if (footer) footer.classList.add('hidden');
+      }
+    }
+
+    // Short .com URL generation & localStorage history
+    function randomCode(len = 6) {
+      const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return out;
+    }
+
+    function handleGenerateLink(e) {
+      e.preventDefault();
+      const destInput = document.getElementById('destination-url-input');
+      const domainSelect = document.getElementById('domain-select');
+
+      const destUrl = destInput ? destInput.value.trim() : '';
+      const domain = domainSelect ? domainSelect.value : 'linkpulse.com';
+
+      if (!destUrl) {
+        showToast('Please enter a destination URL.', 'error');
+        return;
+      }
+
+      try {
+        new URL(destUrl);
+      } catch (_) {
+        showToast('Enter a valid URL starting with https:// or http://', 'error');
+        return;
+      }
+
+      const shortUrl = `https://${domain}/${randomCode(6)}`;
+      const captionText = state.title ? `${state.title}\n${shortUrl}` : shortUrl;
+
+      state.activeShortUrl = shortUrl;
+      state.activePostCaption = captionText;
+
+      const resultBox = document.getElementById('short-link-result');
+      const anchor = document.getElementById('generated-url-anchor');
+      const domainBadge = document.getElementById('result-domain-badge');
+      const captionPreview = document.getElementById('post-caption-preview');
+
+      if (anchor) {
+        anchor.textContent = shortUrl;
+        anchor.href = destUrl;
+      }
+      if (domainBadge) {
+        domainBadge.textContent = domain;
+      }
+      if (captionPreview) {
+        captionPreview.textContent = state.title ? `${state.title} — ${shortUrl}` : shortUrl;
+      }
+      if (resultBox) {
+        resultBox.classList.remove('hidden');
+      }
+
+      const item = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        shortUrl,
+        destUrl,
+        title: state.title || 'Untitled Card',
+        duration: formatHMS(state.hours, state.minutes, state.seconds),
+        ratio: `${state.ratioW}:${state.ratioH}`,
+        clicks: 0
+      };
+
+      state.recentLinks.unshift(item);
+      if (state.recentLinks.length > 25) state.recentLinks.length = 25;
+      saveRecentLinks();
+      renderRecentLinks();
+      copyTextFallback(shortUrl, 'Short .com link generated & copied!');
+    }
+
+    function copyActiveShortUrl() {
+      if (!state.activeShortUrl) return;
+      copyTextFallback(state.activeShortUrl, 'Copied short URL!');
+    }
+
+    function copyPostCaption() {
+      if (!state.activePostCaption) return;
+      copyTextFallback(state.activePostCaption, 'Copied post title & link!');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg, 'success'),
+          () => execCopyFallback(text, successMsg)
+        );
+      } else {
+        execCopyFallback(text, successMsg);
+      }
+    }
+
+    function execCopyFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (_) {
+        showToast('Unable to copy automatically.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function simulateClick(id) {
+      const target = state.recentLinks.find((l) => l.id === id);
+      if (!target) return;
+      target.clicks += 1;
+      saveRecentLinks();
+      renderRecentLinks();
+      showToast(`+1 click recorded (${target.clicks} total)`, 'info');
+    }
+
+    function clearRecentLinks() {
+      state.recentLinks = [];
+      saveRecentLinks();
+      renderRecentLinks();
+      showToast('Recent links cleared.', 'info');
+    }
+
+    function saveRecentLinks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.recentLinks));
+      } catch (_) {}
+    }
+
+    function loadRecentLinks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.recentLinks = parsed;
+        }
+      } catch (_) {
+        state.recentLinks = [];
+      }
+    }
+
+    function renderRecentLinks() {
+      const list = document.getElementById('recent-links-list');
+      if (!list) return;
+
+      if (!state.recentLinks.length) {
+        list.innerHTML = `
+          <li class="text-xs text-slate-400 dark:text-slate-500 text-center py-5 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+            No links generated yet. Create a short .com link above.
+          </li>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.recentLinks
+        .map((item) => {
+          const safeShort = escapeHtml(item.shortUrl);
+          const safeDest = escapeHtml(item.destUrl);
+          const safeTitle = escapeHtml(item.title);
+          const safeRatio = escapeHtml(item.ratio || '9:16');
+          const safeDur = escapeHtml(item.duration || '01:30:00');
+          return `
+            <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <a href="${safeDest}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-xs text-brand-600 dark:text-brand-400 truncate hover:underline">
+                    ${safeShort}
+                  </a>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                    ${safeRatio}
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                  ${safeTitle} &middot; <span class="font-mono">${safeDur}</span>
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="simulateClick('${item.id}')"
+                  title="Simulate click"
+                  class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 cursor-pointer"
+                >
+                  +${item.clicks}
+                </button>
+                <button
+                  type="button"
+                  onclick="copyTextFallback('${safeShort}', 'Copied!')"
+                  title="Copy short link"
+                  class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </li>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Export customized card as PNG via HTML5 Canvas
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function exportCardPng() {
+      const baseW = 900;
+      const aspectRatio = Math.max(0.35, Math.min(2.6, state.ratioW / Math.max(1, state.ratioH)));
+      const IMG_W = baseW;
+      const IMG_H = Math.round(IMG_W / aspectRatio);
+      const hasTitle = state.title.trim().length > 0;
+      const FOOTER_H = hasTitle ? 96 : 0;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = IMG_W;
+      canvas.height = IMG_H + FOOTER_H;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const renderFrame = (imgEl) => {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, IMG_W, IMG_H);
+
+        if (imgEl) {
+          const imgRatio = imgEl.naturalWidth / Math.max(1, imgEl.naturalHeight);
+          const targetRatio = IMG_W / IMG_H;
+          let drawW = IMG_W;
+          let drawH = IMG_H;
+          let dx = 0;
+          let dy = 0;
+
+          if (imgRatio > targetRatio) {
+            drawH = IMG_H;
+            drawW = imgRatio * drawH;
+            dx = (IMG_W - drawW) / 2;
+          } else {
+            drawW = IMG_W;
+            drawH = drawW / imgRatio;
+            dy = (IMG_H - drawH) / 2;
+          }
+          ctx.drawImage(imgEl, dx, dy, drawW, drawH);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, 0, IMG_H);
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(0.5, '#1e1b4b');
+          grad.addColorStop(1, '#020617');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, IMG_W, IMG_H);
+        }
+
+        // Bottom scrim
+        const scrim = ctx.createLinearGradient(0, IMG_H - 180, 0, IMG_H);
+        scrim.addColorStop(0, 'rgba(0,0,0,0)');
+        scrim.addColorStop(1, 'rgba(0,0,0,0.78)');
+        // Centered clean glass-to-matte-black play button
+        if (state.showPlayButton) {
+          const s = state.playZoom / 100;
+          const r = 74 * s;
+          const cx = IMG_W / 2;
+          const cy = IMG_H / 2;
+          const alpha = Math.max(0, Math.min(1, state.playMatteOpacity / 100));
+
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          if (alpha === 0) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.fill();
+            ctx.lineWidth = 5 * s;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+            ctx.fill();
+            ctx.lineWidth = 5 * s;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.92 - alpha * 0.35).toFixed(3)})`;
+            ctx.stroke();
+          }
+
+          const triR = 30 * s;
+          ctx.beginPath();
+          ctx.moveTo(-triR * 0.55 + 4 * s, -triR * 0.75);
+          ctx.lineTo(triR * 0.85 + 4 * s, 0);
+          ctx.lineTo(-triR * 0.55 + 4 * s, triR * 0.75);
+          ctx.closePath();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // HH:MM:SS timestamp pill
+        const timeStr = formatHMS(state.hours, state.minutes, state.seconds);
+        ctx.font = '600 28px Inter, monospace';
+        const textW = ctx.measureText(timeStr).width;
+        const padX = 16;
+        const badgeW = textW + padX * 2;
+        const badgeH = 42;
+        const badgeX = IMG_W - badgeW - 32;
+        const badgeY = IMG_H - badgeH - 36;
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(timeStr, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+
+        // Bottom YouTube-style red scrubber bar
+        const barH = 14;
+        const barY = IMG_H - barH;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.fillRect(0, barY, IMG_W, barH);
+
+        const fillW = Math.max(0, Math.min(IMG_W, (state.scrubberPct / 100) * IMG_W));
+        ctx.fillStyle = '#ff0000';
+        ctx.fillRect(0, barY, fillW, barH);
+
+        ctx.beginPath();
+        ctx.arc(fillW, barY + barH / 2, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff0000';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Optional title below frame
+        if (hasTitle) {
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, IMG_H, IMG_W, FOOTER_H);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 36px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          let displayTitle = state.title;
+          const maxW = IMG_W - 84;
+          while (displayTitle.length > 1 && ctx.measureText(displayTitle).width > maxW) {
+            displayTitle = displayTitle.slice(0, -1);
+          }
+          if (displayTitle !== state.title) displayTitle += '…';
+          ctx.fillText(displayTitle, 42, IMG_H + FOOTER_H / 2);
+        }
+
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.download = `linkpulse-${state.ratioW}x${state.ratioH}-${timeStr.replace(/:/g, '-')}.png`;
+          a.href = dataUrl;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Card PNG exported!', 'success');
+        } catch (_) {
+          showToast('Could not export PNG for this image.', 'error');
+        }
+      };
+
+      if (state.imageSrc) {
+        const img = new Image();
+        img.onload = () => renderFrame(img);
+        img.onerror = () => renderFrame(null);
+        img.src = state.imageSrc;
+      } else {
+        renderFrame(null);
+      }
+    }
+
+    // Demo Auth Modal controls
+    function openAuthModal(mode) {
+      state.authMode = mode === 'login' ? 'login' : 'signup';
+      syncAuthModalUI();
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthMode() {
+      state.authMode = state.authMode === 'signup' ? 'login' : 'signup';
+      syncAuthModalUI();
+    }
+
+    function syncAuthModalUI() {
+      const isSignup = state.authMode === 'signup';
+      document.getElementById('auth-modal-heading').textContent = isSignup ? 'Create your account' : 'Log in to your account';
+      document.getElementById('auth-name-field').style.display = isSignup ? 'block' : 'none';
+      document.getElementById('auth-submit-button').textContent = isSignup ? 'Sign up (Demo)' : 'Log in (Demo)';
+      document.getElementById('auth-toggle-copy').textContent = isSignup ? 'Already have a demo account?' : 'Need a demo account?';
+      document.getElementById('auth-toggle-link').textContent = isSignup ? 'Log in' : 'Sign up';
+    }
+
+    function submitDemoAuth(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast(
+        state.authMode === 'signup'
+          ? 'Demo sign-up preview completed.'
+          : 'Demo log-in preview completed.',
+        'info'
+      );
+    }
+
+    // Initialize app on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadRecentLinks();
+      renderRecentLinks();
+      syncFrameSelectorUI();
+      syncPreviewAspectRatio();
+      syncPlayVisibilityUI();
+      syncAnimationToggleUI();
+      setPlayZoom(state.playZoom);
+      setPlayMatteOpacity(state.playMatteOpacity);
+      syncDurationAndScrubber();
+      syncCardTitle();
+    });
+  </script>
 </body>
 </html>
